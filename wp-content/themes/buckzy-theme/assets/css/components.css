@@ -1,0 +1,424 @@
+/*
+ * Global components (Stage 1): header, footer, buttons, CTA band, stats strip.
+ *
+ * Measurements come from the Figma "Final" page at 1440px. Items marked
+ * PLACEHOLDER stand in for Figma assets that could not be exported yet
+ * (logo, icons, award badges) and must be replaced with the exported files.
+ */
+
+/* ---------------------------------------------------------------------------
+ * Buttons (core/button block styles)
+ * ------------------------------------------------------------------------- */
+.wp-block-button.is-style-bz-primary .wp-block-button__link,
+.wp-block-button.is-style-bz-white .wp-block-button__link,
+.wp-block-button.is-style-bz-outline .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	font-family: var(--bz-font);
+	font-size: 15px;
+	font-weight: var(--bz-fw-semibold);
+	line-height: normal;
+	text-decoration: none;
+	border-radius: var(--bz-radius-button);
+	border: 0;
+}
+
+.wp-block-button.is-style-bz-primary .wp-block-button__link {
+	padding: 15px 28px;
+	background: var(--bz-navy);
+	color: var(--bz-white);
+}
+
+.wp-block-button.is-style-bz-white .wp-block-button__link {
+	padding: 16px;
+	background: var(--bz-white);
+	color: var(--bz-blue-band);
+	font-size: 17px;
+	border-radius: 6.96px;
+}
+
+.wp-block-button.is-style-bz-outline .wp-block-button__link {
+	padding: 10px 25px;
+	background: var(--bz-white);
+	color: var(--bz-ink);
+	border: 1px solid var(--bz-border);
+}
+
+/* PLACEHOLDER: text arrow stands in for the Figma arrow icon (13 x 9.5px). */
+.wp-block-button.is-style-bz-primary .wp-block-button__link::after,
+.wp-block-button.is-style-bz-white .wp-block-button__link::after {
+	content: "\2192";
+	font-weight: var(--bz-fw-regular);
+}
+
+/* ---------------------------------------------------------------------------
+ * Header (89px bar)
+ * ------------------------------------------------------------------------- */
+.site-header {
+	background: var(--bz-white);
+	box-shadow: inset 0 -1px 0 var(--bz-header-border);
+}
+
+.site-header__inner {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	max-width: calc(var(--bz-container) + (2 * var(--bz-gutter)));
+	height: var(--bz-header-h);
+	margin-inline: auto;
+	padding-inline: var(--bz-gutter);
+}
+
+.site-header__brand {
+	flex: none;
+	width: 113px;
+	margin-right: 56px;
+}
+
+.site-header__brand .custom-logo-link {
+	display: block;
+}
+
+.site-header__brand .custom-logo {
+	width: 113px;
+	height: 49px;
+	object-fit: contain;
+}
+
+/* PLACEHOLDER: text name shown until the logo is uploaded in Site Identity. */
+.site-header__title {
+	color: var(--bz-navy);
+	font-size: 22px;
+	font-weight: var(--bz-fw-semibold);
+	text-decoration: none;
+}
+
+.site-nav__list,
+.site-actions__list {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-nav__list {
+	gap: 35px;
+}
+
+.site-nav__list a {
+	color: #191919;
+	font-size: 15px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 20px;
+	text-decoration: none;
+}
+
+/*
+ * Items that have child links in the WordPress menu show the chevron from the
+ * design. No dropdown panel is built (decision D4); children are not output.
+ * PLACEHOLDER: CSS chevron stands in for the Figma chevron icon (8 x 5px).
+ */
+.site-nav__list .bz-has-children > a::after,
+.lang-indicator__code::after {
+	content: "";
+	display: inline-block;
+	width: 5px;
+	height: 5px;
+	margin: 0 3px 0 6px;
+	border-right: 1.4px solid currentcolor;
+	border-bottom: 1.4px solid currentcolor;
+	transform: translateY(-3px) rotate(45deg);
+}
+
+.site-header__tools {
+	display: flex;
+	align-items: center;
+	margin-right: 1px; /* Figma places the Contact button 1px inside the column edge. */
+	margin-left: auto;
+}
+
+.lang-indicator {
+	display: flex;
+	align-items: center;
+	margin-right: 26px;
+	color: #191919;
+	font-size: 15px;
+	font-weight: var(--bz-fw-medium);
+}
+
+/* PLACEHOLDER: empty box reserves the 17px globe icon from Figma. */
+.lang-indicator__icon {
+	width: 17px;
+	height: 17px;
+	margin-right: 6px;
+}
+
+.site-actions__list {
+	gap: 10px;
+}
+
+.site-actions__list a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 96px;
+	height: 45px;
+	padding: 10px;
+	border: 1px solid var(--bz-border);
+	border-radius: var(--bz-radius-button);
+	background: var(--bz-white);
+	color: var(--bz-ink);
+	font-size: 15px;
+	font-weight: var(--bz-fw-semibold);
+	line-height: normal;
+	text-decoration: none;
+}
+
+/* The "is-primary" CSS class is set on the menu item in Appearance > Menus. */
+.site-actions__list .is-primary a {
+	min-width: 117px;
+	border-color: var(--bz-navy);
+	background: var(--bz-navy);
+	color: var(--bz-white);
+}
+
+/* PLACEHOLDER: text arrow stands in for the Figma arrow icon. */
+.site-actions__list .is-primary a::after {
+	content: "\2192";
+	font-weight: var(--bz-fw-regular);
+}
+
+/* ---------------------------------------------------------------------------
+ * CTA band
+ * ------------------------------------------------------------------------- */
+.bz-cta {
+	width: min(1064px, 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+	padding: 68px 20px 79px;
+	border-radius: var(--bz-radius-panel);
+	background: var(--bz-blue-band);
+	text-align: center;
+}
+
+.bz-cta .bz-cta__title {
+	max-width: 650px;
+	margin: 0 auto 16px;
+	color: var(--bz-white);
+	font-size: var(--wp--preset--font-size--display);
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.3;
+	/* -5% tracking inferred from the Figma render (not listed in the design data). */
+	letter-spacing: -0.05em;
+}
+
+.bz-cta .wp-block-buttons {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Stats strip
+ * ------------------------------------------------------------------------- */
+.bz-stats {
+	margin: 0;
+	padding: 28px 0 30px;
+	border-top: 1px solid var(--bz-divider);
+	/* Approximates the Figma gradient bitmap with CSS (sampled corner colors). */
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 85%),
+		linear-gradient(90deg, #c7c3e0 0%, #f2c7de 50%, #f6b6c7 100%);
+	background-clip: padding-box;
+}
+
+.bz-stats .bz-stats__grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 33px;
+	width: 100%;
+	max-width: calc(var(--bz-container) + (2 * var(--bz-gutter)));
+	margin-inline: auto;
+	padding-inline: calc(var(--bz-gutter) + 1px) calc(var(--bz-gutter) + 5px);
+}
+
+.bz-stat {
+	height: 160px;
+	padding: 41px 20px 40px;
+	border: 1px solid var(--bz-card-border);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.7);
+	box-shadow: 0 17px 35px rgba(2, 13, 110, 0.04);
+	text-align: center;
+}
+
+.bz-stat .bz-stat__value {
+	margin: 0;
+	color: var(--bz-navy-deep);
+	font-size: 40px;
+	font-weight: var(--bz-fw-semibold);
+	line-height: 50px;
+}
+
+.bz-stat .bz-stat__label {
+	margin: 0;
+	color: var(--bz-text-muted);
+	font-size: 16px;
+	line-height: 26px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Footer
+ * ------------------------------------------------------------------------- */
+.site-footer {
+	border-top: 1px solid var(--bz-divider);
+	background: var(--bz-white);
+}
+
+.site-footer__main {
+	padding-top: 58px;
+}
+
+.site-footer__columns {
+	position: relative;
+	display: grid;
+	grid-template-columns: 384px 404px 1fr;
+	padding-bottom: 28px;
+	padding-left: 4px;
+}
+
+.footer-col__title {
+	margin: 0;
+	color: var(--bz-navy);
+	font-size: 18px;
+	font-weight: var(--bz-fw-medium);
+	line-height: normal;
+}
+
+.footer-col__list,
+.footer-social__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.footer-col__list a {
+	color: var(--bz-text-muted);
+	font-size: 15px;
+	text-decoration: none;
+}
+
+/* Spacing differs between the Products column and the other two in Figma. */
+.footer-col--products .footer-col__title {
+	margin-bottom: 7.6px;
+}
+
+.footer-col--products .footer-col__list li {
+	margin-bottom: 9px;
+	line-height: 28.11px;
+}
+
+.footer-col--industries .footer-col__title,
+.footer-col--resources .footer-col__title {
+	margin-bottom: 3.6px;
+}
+
+.footer-col--industries .footer-col__list li,
+.footer-col--resources .footer-col__list li {
+	line-height: 35.1px;
+}
+
+/* PLACEHOLDER: the menu item text shows until the LinkedIn icon is exported. */
+.footer-social {
+	position: absolute;
+	top: 0;
+	right: 4px;
+}
+
+.footer-social a {
+	color: var(--bz-navy);
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.site-footer__legal {
+	border-top: 1px solid var(--bz-divider);
+}
+
+.site-footer__legal-grid {
+	display: grid;
+	grid-template-columns: 490px 1fr;
+	column-gap: 79px;
+	padding: 30px 0 47px 4px;
+}
+
+.site-footer__legal-text p {
+	margin: 0;
+	color: var(--bz-text-muted);
+	font-size: 13px;
+	line-height: 25.1px;
+}
+
+.site-footer__awards .widget {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+}
+
+.site-footer__awards img {
+	max-height: 67px;
+	width: auto;
+}
+
+.site-footer__bar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 23px;
+	background: var(--bz-navy);
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 12px;
+	line-height: 25.1px;
+	text-align: center;
+}
+
+.site-footer__bar p {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Narrow screens: NON-FINAL fallback so nothing overflows. The real tablet and
+ * mobile adaptations await approval (see docs/RESPONSIVE-PROPOSALS.md).
+ * ------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+	.site-header__inner {
+		flex-wrap: wrap;
+		height: auto;
+		padding-block: 12px;
+		row-gap: 8px;
+	}
+
+	.site-nav {
+		order: 3;
+		width: 100%;
+	}
+
+	.site-nav__list {
+		flex-wrap: wrap;
+		gap: 8px 24px;
+	}
+
+	.site-footer__columns {
+		grid-template-columns: 1fr;
+		row-gap: 24px;
+	}
+
+	.site-footer__legal-grid {
+		grid-template-columns: 1fr;
+		row-gap: 24px;
+	}
+
+	.bz-stats .bz-stats__grid {
+		grid-template-columns: 1fr;
+	}
+}

@@ -1,0 +1,56 @@
+/*
+ * Design tokens.
+ *
+ * Colors, font family and font sizes are defined once in theme.json, which
+ * WordPress exposes as --wp--preset--* variables. This file adds the tokens
+ * theme.json cannot express natively and gives short aliases for use in CSS.
+ *
+ * Values come from the Figma "Final" page (1440px desktop frames). Tokens
+ * marked "provisional" have not yet been confirmed across all sections.
+ */
+
+:root {
+	/* Colors (aliases of theme.json presets). */
+	--bz-navy: var(--wp--preset--color--navy);
+	--bz-navy-deep: var(--wp--preset--color--navy-deep);
+	--bz-blue-accent: var(--wp--preset--color--blue-accent);
+	--bz-blue-band: var(--wp--preset--color--blue-band);
+	--bz-sky-glow: var(--wp--preset--color--sky-glow);
+	--bz-ink: var(--wp--preset--color--ink);
+	--bz-slate: var(--wp--preset--color--slate);
+	--bz-border: var(--wp--preset--color--border);
+	--bz-white: var(--wp--preset--color--white);
+
+	/* Translucent tones seen in the design. */
+	--bz-text-muted: rgba(0, 34, 74, 0.6);
+	--bz-tint: rgba(0, 48, 105, 0.1);
+	--bz-on-dark-muted: rgba(255, 255, 255, 0.7);
+	--bz-header-border: rgba(0, 0, 0, 0.1);
+	--bz-divider: rgba(0, 0, 0, 0.05);
+	--bz-card-border: rgba(0, 34, 74, 0.06);
+
+	/* Typography. */
+	--bz-font: var(--wp--preset--font-family--dm-sans);
+	--bz-fw-regular: 400;
+	--bz-fw-medium: 500;
+	--bz-fw-semibold: 600;
+
+	/*
+	 * Layout. Design canvas is 1440px, content column 1300px (provisional, D10).
+	 * Single place to change the width. A PHP filter, buckzy_container_width,
+	 * can override it without touching CSS (see inc/enqueue.php).
+	 */
+	--bz-container: 1300px;
+	--bz-gutter: 70px;
+	--bz-header-h: 89px;
+
+	/* Radii. */
+	--bz-radius-chip: 4px;
+	--bz-radius-icon: 8px;
+	--bz-radius-button: 6px;
+	--bz-radius-panel: 12px;
+	--bz-radius-card: 15px;
+
+	/* Effects. */
+	--bz-glow-highlight: 0 0 12.6px 0 var(--bz-sky-glow);
+}

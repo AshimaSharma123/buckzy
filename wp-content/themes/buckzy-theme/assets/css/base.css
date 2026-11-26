@@ -1,0 +1,91 @@
+/*
+ * Base styles: reset essentials, typography defaults, layout container and
+ * accessibility helpers. Components are added in later stages.
+ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: var(--bz-font);
+	font-feature-settings: "liga" 0;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin-top: 0;
+}
+
+.container {
+	width: 100%;
+	max-width: calc(var(--bz-container) + (2 * var(--bz-gutter)));
+	margin-inline: auto;
+	padding-inline: var(--bz-gutter);
+}
+
+/* Accessibility helpers. */
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link:focus {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 100000;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 12px 20px;
+	clip-path: none;
+	background: var(--bz-white);
+	color: var(--bz-navy);
+	border-radius: var(--bz-radius-button);
+}
+
+:focus-visible {
+	outline: 2px solid var(--bz-navy);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

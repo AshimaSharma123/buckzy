@@ -1,0 +1,617 @@
+/*
+ * Homepage sections (Stage 2). Loaded on the front page only (inc/enqueue.php).
+ *
+ * Desktop geometry is for the 1440px Figma frame ("Final" > Home Page).
+ * Values marked VERIFIED come from Figma layer boxes. Values marked ESTIMATE
+ * come from the render and must be replaced with exact Figma values
+ * (see docs/HOMEPAGE-IMPLEMENTATION.md, section "Estimated values").
+ *
+ * Image slots (.bz-slot) are clearly labelled placeholders sized to the Figma
+ * layer. To replace one, delete its label paragraph and add an Image block
+ * inside the same group. No CSS change is needed.
+ */
+
+:is(.home, .editor-styles-wrapper) {
+	--bz-home-wrap: 1298px; /* VERIFIED: tile grid spans x71-1369 in the 1440 frame. */
+	--bz-tint-bg: #f7fcff; /* VERIFIED: sampled from the render. */
+	--bz-chip-bg: #e5eaef; /* VERIFIED: sampled. */
+	--bz-chip-bg-soft: #eff2f5; /* VERIFIED: sampled. */
+	--bz-pink: #f9f1f7; /* VERIFIED: sampled. */
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared pieces
+ * ------------------------------------------------------------------------- */
+:is(.home, .editor-styles-wrapper) .bz-wrap {
+	position: relative;
+	width: min(var(--bz-home-wrap), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-section-title {
+	max-width: 700px;
+	margin: 0;
+	color: var(--bz-navy-deep);
+	font-size: 40px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.3; /* VERIFIED: 104px box for two 40px lines. */
+	letter-spacing: -0.05em; /* ESTIMATE: matches the 671px Figma width of the API/Portal heading. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-section-title--center {
+	max-width: none;
+	text-align: center;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-section-title--light {
+	max-width: 794px;
+	color: var(--bz-white);
+}
+
+/* Decorative arrow chip (static). Arrow glyph is a placeholder for the Figma icon. */
+:is(.home, .editor-styles-wrapper) .bz-chip {
+	position: absolute;
+	width: 41px;
+	height: 41px;
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-chip-bg);
+	color: var(--bz-navy-deep);
+	text-align: center;
+	line-height: 41px;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-chip::before {
+	content: "\2192";
+	font-size: 18px;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-chip--prev::before {
+	content: "\2190";
+}
+
+:is(.home, .editor-styles-wrapper) .bz-chip--next {
+	background: var(--bz-chip-bg-soft);
+	color: var(--bz-slate);
+}
+
+/* Image placeholders. */
+:is(.home, .editor-styles-wrapper) .bz-slot {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	border: 1px dashed rgba(100, 119, 144, 0.55);
+	background: repeating-linear-gradient(135deg, rgba(100, 119, 144, 0.08) 0 8px, rgba(100, 119, 144, 0.16) 8px 16px);
+	text-align: center;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-slot .bz-slot__label {
+	max-width: 100%;
+	margin: 0;
+	padding: 8px;
+	color: var(--bz-slate);
+	font-size: 11px;
+	line-height: 1.35;
+	font-weight: var(--bz-fw-medium);
+}
+
+/* Once an Image block is placed in a slot, drop the placeholder look. */
+:is(.home, .editor-styles-wrapper) .bz-slot:has(img) {
+	border: 0;
+	background: none;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-slot .wp-block-image,
+:is(.home, .editor-styles-wrapper) .bz-slot figure {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-slot img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-slot .bz-slot__label,
+:is(.home, .editor-styles-wrapper) .bz-net-row .bz-slot .bz-slot__label {
+	padding: 0;
+	font-size: 0; /* Full file name stays in the markup; a short tag is shown instead. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-slot:not(:has(img))::after,
+:is(.home, .editor-styles-wrapper) .bz-net-row .bz-slot:not(:has(img))::after {
+	content: "ICON";
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--bz-slate);
+	font-size: 8px;
+	font-weight: var(--bz-fw-medium);
+	letter-spacing: 0.04em;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-band,
+:is(.home, .editor-styles-wrapper) .bz-hero,
+:is(.home, .editor-styles-wrapper) .bz-api-portal,
+:is(.home, .editor-styles-wrapper) .bz-industries {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Hero (y 89-653, 564px tall: VERIFIED)
+ * ------------------------------------------------------------------------- */
+:is(.home, .editor-styles-wrapper) .bz-hero {
+	position: relative;
+	height: 565px; /* 564px band (VERIFIED) + 1px divider line (Figma Line 2/3). */
+	overflow: hidden;
+	border-bottom: 1px solid var(--bz-divider); /* ESTIMATE: line colour not in cached data. */
+	/* Original hero background (1440x564, Figma "image 8" / overlay / mask composite).
+	   The gradient underneath is only a fallback while the image loads. */
+	background:
+		url("../img/home/hero-background.png") center / cover no-repeat,
+		linear-gradient(90deg, #fff 0, #fff 24%, #dfe3ec 40%, #a4b0c8 62%, #5d7aa3 80%, #35568a 100%);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__inner {
+	position: relative;
+	width: min(var(--bz-home-wrap), 100% - (2 * var(--bz-gutter)));
+	height: 100%;
+	margin-inline: auto;
+	padding-top: 135px; /* ESTIMATE: eyebrow top measured from the render (y 224 of the frame). */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__text {
+	max-width: 775px; /* VERIFIED: text instance 775x332. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__eyebrow {
+	margin: 0 0 11px; /* ESTIMATE */
+	color: var(--bz-slate);
+	font-size: var(--wp--preset--font-size--sm);
+	line-height: 20px;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__title {
+	margin: 0 0 25px; /* ESTIMATE */
+	color: var(--bz-navy-deep);
+	font-size: 48px; /* VERIFIED: 48px, no letter-spacing. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.3; /* ESTIMATE: 62.4px, three lines measure ~63px in the render. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .wp-block-buttons {
+	margin: 0;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__chips {
+	position: relative;
+	height: 41px;
+	margin-top: 57px; /* ESTIMATE: chips at y 574 of the frame. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__chips .bz-chip {
+	top: 0;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-chip--prev {
+	left: 0;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-chip--next {
+	left: 55px; /* VERIFIED: second chip at x126 vs 71. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-slot--hero-hex {
+	top: 58px; /* VERIFIED: y147 - 89. */
+	left: 835px; /* VERIFIED: x906 - 71. */
+	width: 463px;
+	height: 474px;
+	border-color: rgba(255, 255, 255, 0.7);
+	background: rgba(255, 255, 255, 0.12);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-slot--hero-hex .bz-slot__label {
+	color: var(--bz-white);
+}
+
+/* ---------------------------------------------------------------------------
+ * 2a. Tinted band start + Global Payments Network card (y 654-1482)
+ * ------------------------------------------------------------------------- */
+:is(.home, .editor-styles-wrapper) .bz-band {
+	background: var(--bz-tint-bg);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-band--top {
+	padding-top: 85px; /* VERIFIED: heading top at y739. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-band--top .bz-section-title {
+	margin-bottom: 18px; /* VERIFIED: heading bottom 843, card top 861. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net {
+	position: relative;
+	width: min(1296px, 100%); /* VERIFIED */
+	height: 621px; /* VERIFIED */
+	margin-inline: auto;
+	overflow: hidden;
+	border: 1px solid #f2f1f4; /* ESTIMATE: sampled colour. */
+	border-radius: var(--bz-radius-card); /* ESTIMATE */
+	background:
+		radial-gradient(ellipse 445px 384px at 90px 330px, rgba(249, 241, 247, 0.95), rgba(249, 241, 247, 0) 100%), /* ESTIMATE */
+		var(--bz-white);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net__intro {
+	padding: 36px 0 0 19px; /* VERIFIED: title at (20,37) incl. 1px border. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net__title {
+	margin: 0 0 6px;
+	color: var(--bz-navy-deep);
+	font-size: 28px; /* ESTIMATE: width-calibrated to the 309px Figma box. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 33px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net__desc {
+	max-width: 447px; /* VERIFIED */
+	margin: 0;
+	color: var(--bz-slate);
+	font-size: var(--wp--preset--font-size--sm); /* ESTIMATE */
+	line-height: 24px; /* VERIFIED: 48px box, two lines. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net__rows {
+	display: flex;
+	flex-direction: column;
+	gap: 14px; /* VERIFIED: rows at y147/262/372/482. */
+	width: 447px; /* VERIFIED */
+	margin: 23px 0 0 19px;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row {
+	position: relative;
+	height: 96px; /* VERIFIED */
+	padding: 17px 1px 0 63px;
+	border-radius: var(--bz-radius-panel); /* ESTIMATE */
+	background: var(--bz-white);
+	box-shadow: 0 1px 8px rgba(0, 34, 74, 0.06); /* ESTIMATE */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row:first-child {
+	height: 100px; /* VERIFIED */
+	margin-bottom: 1px;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row .bz-slot {
+	top: 25px; /* ESTIMATE */
+	left: 16px; /* ESTIMATE */
+	width: 35px; /* ESTIMATE */
+	height: 35px;
+	border: 0;
+	border-radius: var(--bz-radius-icon);
+	background: var(--bz-chip-bg);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row__desc {
+	max-width: 378px; /* VERIFIED: row 1 text box. */
+	margin: 0 0 4px;
+	color: var(--bz-slate);
+	font-size: var(--wp--preset--font-size--sm); /* ESTIMATE */
+	line-height: 21px; /* VERIFIED: 42px box, two lines (rows 1-2). */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row--b .bz-net-row__desc {
+	max-width: 383px; /* VERIFIED: rows 3-4 text boxes. */
+	font-size: var(--wp--preset--font-size--xs); /* ESTIMATE: wrap points match at 13px. */
+	line-height: 17px; /* VERIFIED: 34px box, two lines (rows 3-4). */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row:nth-child(2) .bz-net-row__desc {
+	max-width: 362px; /* ESTIMATE: Figma box is 357px but the longest line must fit "on named"; tuned to match the Figma wrap. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row__title {
+	margin: 0;
+	color: var(--bz-navy-deep);
+	font-size: 20px; /* ESTIMATE: width-calibrated. */
+	font-weight: var(--bz-fw-semibold);
+	line-height: 26px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-slot--net-map {
+	top: 94px; /* VERIFIED: y95 minus 1px card border. */
+	left: 495px; /* VERIFIED: x496 minus 1px card border. */
+	width: 738px; /* VERIFIED */
+	height: 442px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net > .bz-chip {
+	top: 31px; /* ESTIMATE */
+	right: 31px; /* ESTIMATE */
+}
+
+/* ---------------------------------------------------------------------------
+ * 2b. Product tiles (rows at y1502 and y1828, section ends y2369)
+ * ------------------------------------------------------------------------- */
+:is(.home, .editor-styles-wrapper) .bz-band--bottom {
+	padding: 20px 0 90px; /* VERIFIED: 1482 -> 1502; 2279 -> 2369. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tiles__row {
+	display: grid;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tiles__row--two {
+	grid-template-columns: 637px 637px; /* VERIFIED */
+	column-gap: 24px; /* VERIFIED: 708 -> 732. */
+	height: 306px; /* VERIFIED */
+	margin-bottom: 20px; /* VERIFIED: 1808 -> 1828. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tiles__row--three {
+	grid-template-columns: 419px 419px 420px; /* VERIFIED */
+	column-gap: 20px; /* VERIFIED */
+	height: 451px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--bz-card-border);
+	border-radius: var(--bz-radius-card);
+	background-color: var(--bz-white);
+	--bz-tx: 20px;
+	--bz-ty: 40px;
+	--bz-tw: 260px;
+	--bz-dw: 300px;
+	--bz-gap: 7px;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile .bz-tile__body {
+	padding: var(--bz-ty) 0 0 var(--bz-tx);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile .bz-tile__title {
+	max-width: var(--bz-tw);
+	margin: 0 0 var(--bz-gap);
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--card); /* ESTIMATE: 33px box -> 26px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 33px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile .bz-tile__desc {
+	max-width: var(--bz-dw);
+	margin: 0;
+	color: var(--bz-slate);
+	font-size: var(--wp--preset--font-size--sm); /* ESTIMATE */
+	line-height: 22px; /* ESTIMATE: 44/2, 65/3, 109/5. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile > .bz-chip {
+	top: 41px; /* ESTIMATE */
+	right: 21px; /* ESTIMATE */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tiles__row--two .bz-tile > .bz-chip {
+	top: 26px; /* ESTIMATE */
+}
+
+/* Per-tile text offsets (VERIFIED from Figma text layer positions) and glows (ESTIMATE). */
+:is(.home, .editor-styles-wrapper) .bz-tile--clearing {
+	--bz-tx: 30px; --bz-ty: 84px; --bz-tw: 198px; --bz-dw: 249px; --bz-gap: 4px;
+	background-image: radial-gradient(ellipse 220px 110px at 130px 214px, var(--bz-pink), rgba(249, 241, 247, 0) 100%);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile--embedded {
+	--bz-tx: 31px; --bz-ty: 62px; --bz-tw: 200px; --bz-dw: 245px; --bz-gap: 6px;
+	background-image: radial-gradient(ellipse 215px 126px at 13px 80px, var(--bz-pink), rgba(249, 241, 247, 0) 100%);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile--stable {
+	--bz-tx: 25px; --bz-ty: 39px; --bz-tw: 196px; --bz-dw: 307px; --bz-gap: 7px;
+	background-image: radial-gradient(ellipse 212px 224px at 390px -62px, var(--bz-pink), rgba(249, 241, 247, 0) 100%);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile--fx {
+	--bz-tx: 19px; --bz-ty: 40px; --bz-tw: 260px; --bz-dw: 322px; --bz-gap: 7px;
+	background-image: radial-gradient(ellipse 190px 190px at 358px -93px, var(--bz-pink), rgba(249, 241, 247, 0) 100%);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-tile--card {
+	--bz-tx: 17px; --bz-ty: 38px; --bz-tw: 280px; --bz-dw: 313px; --bz-gap: 8px;
+	background-image: radial-gradient(ellipse 185px 185px at 369px -15px, var(--bz-pink), rgba(249, 241, 247, 0) 100%);
+}
+
+/* Illustration slots (VERIFIED sizes/positions, relative to each tile). */
+:is(.home, .editor-styles-wrapper) .bz-slot--tile-clearing { left: 279px; top: -14px; width: 312px; height: 312px; }
+:is(.home, .editor-styles-wrapper) .bz-slot--tile-embedded { left: 275px; top: 13px; width: 294px; height: 288px; }
+:is(.home, .editor-styles-wrapper) .bz-slot--tile-stable { left: 55px; top: 175px; width: 307px; height: 250px; }
+:is(.home, .editor-styles-wrapper) .bz-slot--tile-fx { left: 66px; top: 166px; width: 274px; height: 242px; }
+:is(.home, .editor-styles-wrapper) .bz-slot--tile-card { left: 62px; top: 167px; width: 294px; height: 261px; }
+
+/* ---------------------------------------------------------------------------
+ * 3. API / Portal (y 2369-3108; heading y2454, cards y2536, 487px tall)
+ * ------------------------------------------------------------------------- */
+:is(.home, .editor-styles-wrapper) .bz-api-portal {
+	padding: 85px 0; /* VERIFIED: 2369 -> 2454; 3023 -> 3108. */
+	background: var(--bz-white);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-api-portal .bz-section-title {
+	margin-bottom: 30px; /* VERIFIED: heading bottom 2506, cards 2536. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-features {
+	display: grid;
+	grid-template-columns: 637px 637px; /* VERIFIED */
+	column-gap: 24px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-feature {
+	position: relative;
+	height: 487px; /* VERIFIED */
+	padding: 30px 32px 0; /* VERIFIED: text frame at (32,30). */
+	border-radius: var(--bz-radius-card); /* ESTIMATE */
+	background: #f5f5f7; /* VERIFIED: sampled. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-feature .bz-feature__title {
+	margin: 0 0 8px;
+	color: var(--bz-navy-deep);
+	font-size: 28px; /* ESTIMATE: width-calibrated to the 195px Figma box. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 31px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-feature .bz-feature__desc {
+	max-width: 480px; /* VERIFIED */
+	margin: 0;
+	color: var(--bz-slate);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 26px; /* VERIFIED: 78px box, three lines. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-feature .bz-slot {
+	top: 178px; /* VERIFIED */
+	left: 33px; /* VERIFIED */
+	width: 571px; /* VERIFIED */
+	height: 279px; /* VERIFIED */
+	border-radius: var(--bz-radius-panel); /* ESTIMATE */
+	background-color: #e1e8fc; /* VERIFIED: sampled. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-feature--portal .bz-slot {
+	left: 31px;
+	width: 575px;
+	height: 282px;
+	top: 177px; /* VERIFIED */
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Industries (y 3108, 893px tall: VERIFIED)
+ * ------------------------------------------------------------------------- */
+:is(.home, .editor-styles-wrapper) .bz-industries {
+	position: relative;
+	min-height: 893px; /* VERIFIED */
+	padding-top: 85px; /* VERIFIED: heading at y3193. */
+	overflow: hidden;
+	background: linear-gradient(180deg, #1a3669 0%, #193c7a 100%); /* ESTIMATE: sampled endpoints. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-industries .bz-ind-grid {
+	display: grid;
+	grid-template-columns: 456px 456px 340px; /* VERIFIED: item x 88/544/1000. */
+	grid-template-rows: 224px 210px auto; /* VERIFIED: icon tops 3324/3548, row-3 titles at 3810. */
+	margin: 27px 0 0 17px; /* VERIFIED: heading bottom 3297 -> icons 3324; x88 vs 71. */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-ind-item {
+	position: relative;
+	z-index: 1;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-slot {
+	position: relative;
+	width: 40px; /* ESTIMATE: Figma icon boxes are 33-39px. */
+	height: 40px;
+	margin-bottom: 12px;
+	border-radius: var(--bz-radius-icon);
+	border-color: rgba(255, 255, 255, 0.55);
+	background: rgba(255, 255, 255, 0.1);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-ind-item__title {
+	margin: 0 0 7px;
+	color: var(--bz-white);
+	font-size: var(--wp--preset--font-size--lg); /* VERIFIED: width-calibrated to 22px / 500. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 29px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-ind-item__desc {
+	max-width: var(--bz-iw, 310px);
+	margin: 0;
+	color: var(--bz-on-dark-muted);
+	font-size: var(--wp--preset--font-size--sm); /* ESTIMATE: wrap points / line counts checked against Figma boxes. */
+	line-height: 23px; /* ESTIMATE: 69/3, 46/2. */
+}
+
+/* VERIFIED: description text-box widths from Figma, item order as in the pattern. */
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(1) { --bz-iw: 306px; }
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(2) { --bz-iw: 279px; }
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(3) { --bz-iw: 291px; }
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(4) { --bz-iw: 325px; }
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(5) { --bz-iw: 281px; }
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(6) { --bz-iw: 301px; }
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(7) { --bz-iw: 308px; }
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(8) { --bz-iw: 332px; }
+:is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(9) { --bz-iw: 332px; }
+
+/* Default highlighted state seen in Figma (Frame 1116607435, 358x184). No hover behaviour. */
+:is(.home, .editor-styles-wrapper) .bz-ind-item--active::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	top: -12px; /* VERIFIED: card y3536 vs icon top 3548. */
+	left: -17px; /* VERIFIED: card x70 vs item x87. */
+	width: 358px; /* VERIFIED */
+	height: 184px; /* VERIFIED */
+	border: 1px solid rgba(255, 255, 255, 0.2); /* ESTIMATE: fill/stroke not in cached data. */
+	border-radius: var(--bz-radius-panel); /* ESTIMATE */
+	background: rgba(255, 255, 255, 0.08); /* ESTIMATE */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector {
+	top: 223px; /* VERIFIED: y3416 - 3108 - 85px band padding (slot is positioned inside the padded wrapper). */
+	left: 598px; /* VERIFIED: x669 - 71. */
+	width: 806px; /* VERIFIED */
+	height: 507px; /* VERIFIED */
+	border-color: rgba(255, 255, 255, 0.45);
+	background: rgba(255, 255, 255, 0.05);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector {
+	align-items: flex-end;
+	justify-content: flex-start;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector .bz-slot__label {
+	color: var(--bz-on-dark-muted);
+}
+
+/* ---------------------------------------------------------------------------
+ * Spacing between homepage sections and the existing CTA band / stats strip
+ * (industries end y4001 -> CTA y4086 -> stats y4544).
+ * ------------------------------------------------------------------------- */
+:is(.home, .editor-styles-wrapper) .bz-industries + .bz-cta {
+	margin-top: 85px; /* VERIFIED */
+}
+
+:is(.home, .editor-styles-wrapper) .bz-cta + .bz-stats {
+	margin-top: 85px; /* VERIFIED: CTA ends 4459, stats 4544. */
+}
+
+/* ---------------------------------------------------------------------------
+ * Non-final fallback below 1500px content width: prevents horizontal overflow only.
+ * Real tablet/mobile layouts need approval (docs/HOME-RESPONSIVE-PROPOSAL.md).
+ * ------------------------------------------------------------------------- */
+@media (max-width: 1439px) {
+	:is(.home, .editor-styles-wrapper) .bz-net {
+		overflow-x: auto;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two,
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three,
+	:is(.home, .editor-styles-wrapper) .bz-features,
+	:is(.home, .editor-styles-wrapper) .bz-ind-grid {
+		overflow-x: auto;
+	}
+}
