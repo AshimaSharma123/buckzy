@@ -1,6 +1,6 @@
-# Responsive proposals (awaiting approval)
+# Responsive layouts (implemented)
 
-No tablet or mobile designs exist in Figma. Stage 1 implements only a non-final fallback below 1100px so nothing overflows. The adaptations below are proposals and are **not implemented** until approved (decision D5).
+No tablet or mobile designs exist in Figma. Stage 1 implements only a non-final fallback below 1100px so nothing overflows. The adaptations below were proposals and are now implemented (header menu button in assets/js/header.js; styles in components.css and home.css).
 
 | Component | Needs design interpretation | Proposal |
 |---|---|---|

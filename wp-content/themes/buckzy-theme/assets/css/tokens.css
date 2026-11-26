@@ -54,3 +54,16 @@
 	/* Effects. */
 	--bz-glow-highlight: 0 0 12.6px 0 var(--bz-sky-glow);
 }
+
+/* Side gutter shrinks on smaller screens (desktop 1280px+ keeps the Figma 70px). */
+@media (max-width: 1279px) {
+	:root {
+		--bz-gutter: 40px;
+	}
+}
+
+@media (max-width: 767px) {
+	:root {
+		--bz-gutter: 20px;
+	}
+}

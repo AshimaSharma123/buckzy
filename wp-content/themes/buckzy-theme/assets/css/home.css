@@ -48,30 +48,38 @@
 	color: var(--bz-white);
 }
 
-/* Decorative arrow chip (static). Arrow glyph is a placeholder for the Figma icon. */
+/* Decorative arrow chip (static). Arrows are the exported Figma icons
+   (assets/img/icons/left-arrow.png, right-arrow.png: 2x files, 34x23, navy #003069),
+   drawn at 17 x 11.5px so they stay sharp on high-density screens. */
 :is(.home, .editor-styles-wrapper) .bz-chip {
 	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	width: 41px;
 	height: 41px;
 	border-radius: var(--bz-radius-chip);
 	background: var(--bz-chip-bg);
-	color: var(--bz-navy-deep);
-	text-align: center;
-	line-height: 41px;
 }
 
 :is(.home, .editor-styles-wrapper) .bz-chip::before {
-	content: "\2192";
-	font-size: 18px;
+	content: "";
+	width: 17px;
+	height: 11.5px;
+	background: url("../img/icons/right-arrow.png") center / 17px 11.5px no-repeat;
 }
 
 :is(.home, .editor-styles-wrapper) .bz-chip--prev::before {
-	content: "\2190";
+	background-image: url("../img/icons/left-arrow.png");
 }
 
+/* The hero's second chip is the lighter one in Figma (soft fill, slate arrow). */
 :is(.home, .editor-styles-wrapper) .bz-chip--next {
 	background: var(--bz-chip-bg-soft);
-	color: var(--bz-slate);
+}
+
+:is(.home, .editor-styles-wrapper) .bz-chip--next::before {
+	opacity: 0.6; /* Navy at 60% on #eff2f5 reads as the Figma slate (#647790). */
 }
 
 /* Image placeholders. */
@@ -219,6 +227,14 @@
 	color: var(--bz-white);
 }
 
+/* The exported hex graphic (463x474, transparent PNG) carries its own frosted
+   panel. The placeholder tint above out-ranks the generic .bz-slot:has(img)
+   reset and drew a lighter 463x474 box behind it that is not in Figma. */
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-slot--hero-hex:has(img) {
+	border: 0;
+	background: none;
+}
+
 /* ---------------------------------------------------------------------------
  * 2a. Tinted band start + Global Payments Network card (y 654-1482)
  * ------------------------------------------------------------------------- */
@@ -297,6 +313,18 @@
 	border: 0;
 	border-radius: var(--bz-radius-icon);
 	background: var(--bz-chip-bg);
+}
+
+/* Exported row icon (global-section-icon.png, 66x66 = 2x of 33px) carries its
+   own rounded tile, so the placeholder fill is dropped. */
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row .bz-slot:has(img) {
+	background: none;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row .bz-slot img {
+	width: 33px;
+	height: 33px;
+	object-fit: contain;
 }
 
 :is(.home, .editor-styles-wrapper) .bz-net .bz-net-row__desc {
@@ -433,7 +461,7 @@
 /* Illustration slots (VERIFIED sizes/positions, relative to each tile). */
 :is(.home, .editor-styles-wrapper) .bz-slot--tile-clearing { left: 279px; top: -14px; width: 312px; height: 312px; }
 :is(.home, .editor-styles-wrapper) .bz-slot--tile-embedded { left: 275px; top: 13px; width: 294px; height: 288px; }
-:is(.home, .editor-styles-wrapper) .bz-slot--tile-stable { left: 55px; top: 175px; width: 307px; height: 250px; }
+:is(.home, .editor-styles-wrapper) .bz-slot--tile-stable { left: 55px; top: 175px; width: 308px; height: 250px; } /* 308px: exported asset width, so it is drawn 1:1 instead of scaled to 307. */
 :is(.home, .editor-styles-wrapper) .bz-slot--tile-fx { left: 66px; top: 166px; width: 274px; height: 242px; }
 :is(.home, .editor-styles-wrapper) .bz-slot--tile-card { left: 62px; top: 167px; width: 294px; height: 261px; }
 
@@ -495,6 +523,14 @@
 	top: 177px; /* VERIFIED */
 }
 
+/* The exported screenshots (571x279, 575x282) include their own light panel
+   with ~10px rounded, transparent corners. Drop the placeholder fill and the
+   12px clip so the asset's own corners show, as in Figma. */
+:is(.home, .editor-styles-wrapper) .bz-feature .bz-slot:has(img) {
+	border-radius: 0;
+	background: none;
+}
+
 /* ---------------------------------------------------------------------------
  * 4. Industries (y 3108, 893px tall: VERIFIED)
  * ------------------------------------------------------------------------- */
@@ -503,7 +539,9 @@
 	min-height: 893px; /* VERIFIED */
 	padding-top: 85px; /* VERIFIED: heading at y3193. */
 	overflow: hidden;
-	background: linear-gradient(180deg, #1a3669 0%, #193c7a 100%); /* ESTIMATE: sampled endpoints. */
+	/* Sampled from the Figma render on a 7x6 grid: darkest top-left (#1b3566),
+	   lightest bottom-right (#19438d), so the fall-off is diagonal, not top-to-bottom. */
+	background: linear-gradient(115deg, #1a3567 0%, #19396f 35%, #193c7a 60%, #18438c 100%);
 }
 
 :is(.home, .editor-styles-wrapper) .bz-industries .bz-ind-grid {
@@ -526,6 +564,23 @@
 	border-radius: var(--bz-radius-icon);
 	border-color: rgba(255, 255, 255, 0.55);
 	background: rgba(255, 255, 255, 0.1);
+}
+
+/* Exported industry icons (33-39 x 34-41px PNGs). Figma shows them with no
+   tile behind them, at their own size, top-left aligned with the title. The
+   40px slot height is kept so the title positions do not move. */
+:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-slot:has(img) {
+	overflow: visible;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-slot img {
+	width: auto;
+	height: auto;
+	max-width: none;
+	object-fit: none;
 }
 
 :is(.home, .editor-styles-wrapper) .bz-ind-item .bz-ind-item__title {
@@ -564,9 +619,12 @@
 	left: -17px; /* VERIFIED: card x70 vs item x87. */
 	width: 358px; /* VERIFIED */
 	height: 184px; /* VERIFIED */
-	border: 1px solid rgba(255, 255, 255, 0.2); /* ESTIMATE: fill/stroke not in cached data. */
-	border-radius: var(--bz-radius-panel); /* ESTIMATE */
-	background: rgba(255, 255, 255, 0.08); /* ESTIMATE */
+	/* Figma render: no lighter fill (inside samples #19386f-#1a3a77 = the band
+	   colour), a thin sky-blue stroke and a soft sky-blue outer glow. */
+	border: 1px solid rgba(17, 163, 227, 0.85); /* --bz-sky-glow #11a3e3 */
+	border-radius: var(--bz-radius-panel);
+	background: transparent;
+	box-shadow: 0 0 12.6px 0 rgba(17, 163, 227, 0.35); /* --bz-glow-highlight, softened to match the render. */
 }
 
 :is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector {
@@ -587,6 +645,16 @@
 	color: var(--bz-on-dark-muted);
 }
 
+/* Exported map (blue-bg-map.png, 771x508): the part of Vector 1020:462 that
+   is visible inside the 1440px frame (x669-1440, y3416-3924). Drawn 1:1 from
+   the same top-left corner, so it ends at the frame's right edge as in Figma. */
+:is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector:has(img) {
+	width: 771px;
+	height: 508px;
+	border: 0;
+	background: none;
+}
+
 /* ---------------------------------------------------------------------------
  * Spacing between homepage sections and the existing CTA band / stats strip
  * (industries end y4001 -> CTA y4086 -> stats y4544).
@@ -600,18 +668,426 @@
 }
 
 /* ---------------------------------------------------------------------------
- * Non-final fallback below 1500px content width: prevents horizontal overflow only.
- * Real tablet/mobile layouts need approval (docs/HOME-RESPONSIVE-PROPOSAL.md).
+ * Desktop column at 1440px and wider.
+ * A 1440px browser window with a vertical scrollbar leaves ~1425px, which
+ * shrank the column to 1285px (100% - 2 x 70px gutter). The fixed-width
+ * product tiles and feature cards stayed 1298px, while the Payments Network
+ * card shrank to 1285px, so right edges no longer lined up. Keep the Figma
+ * 1298px column: left edge stays on the header gutter (x70-71) and the column
+ * centres on wider screens.
  * ------------------------------------------------------------------------- */
+@media (min-width: 1440px) {
+	:is(.home, .editor-styles-wrapper) .bz-wrap,
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__inner {
+		width: var(--bz-home-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-home-wrap)) / 2);
+	}
+}
+
+/* ===========================================================================
+ * Responsive layouts (below the 1440px Figma desktop)
+ *
+ * No tablet or mobile frames exist in Figma; these follow the team proposal
+ * (docs/HOME-RESPONSIVE-PROPOSAL.md, docs/RESPONSIVE-PROPOSALS.md):
+ *   1280-1439  desktop composition, made fluid (nothing fixed wider than the screen)
+ *   1024-1279  tiles and feature cards switch to text-then-image flow
+ *    768-1023  tablet: sections stack, industries 2 columns, map hidden
+ *      < 768  mobile: single column, smaller type, 20px gutters (tokens.css)
+ * Desktop (1440px and up) is untouched by everything below.
+ * ======================================================================== */
+
 @media (max-width: 1439px) {
-	:is(.home, .editor-styles-wrapper) .bz-net {
-		overflow-x: auto;
+
+	/* Hero: text keeps the left 58%, hex graphic scales into the right 40%. */
+	:is(.home, .editor-styles-wrapper) .bz-hero {
+		height: auto;
+		min-height: 565px;
 	}
 
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__inner {
+		padding-bottom: 60px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__text {
+		max-width: min(775px, 58%);
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-slot--hero-hex {
+		right: 0;
+		left: auto;
+		width: min(463px, 40%);
+		height: auto;
+		aspect-ratio: 463 / 474;
+	}
+
+	/* Payments Network card: two-column grid instead of absolute positions. */
+	:is(.home, .editor-styles-wrapper) .bz-net {
+		display: grid;
+		grid-template-columns: minmax(0, 447px) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		column-gap: 40px;
+		width: 100%;
+		height: auto;
+		padding: 36px 19px 30px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net__intro {
+		grid-column: 1;
+		padding: 0 60px 0 0;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net__rows {
+		grid-column: 1;
+		width: auto;
+		margin: 23px 0 0;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-slot--net-map {
+		position: static;
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: start;
+		width: 100%;
+		height: auto;
+		margin-top: 58px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-slot--net-map img,
+	:is(.home, .editor-styles-wrapper) .bz-feature .bz-slot img,
+	:is(.home, .editor-styles-wrapper) .bz-slot--hero-hex img {
+		height: auto;
+	}
+
+	/* Product tiles: fluid columns. Two-up images anchor right, three-up images centre. */
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	/* Two-up tiles are narrower than in Figma: the illustration scales into the
+	   space right of the text (text column ends ~280px in) and centres vertically. */
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two .bz-slot {
+		top: 50%;
+		left: auto;
+		height: auto;
+		transform: translateY(-50%);
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two .bz-slot--tile-clearing {
+		right: 46px;
+		width: min(312px, calc(100% - 340px));
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two .bz-slot--tile-embedded {
+		right: 68px;
+		width: min(294px, calc(100% - 362px));
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two .bz-slot img {
+		height: auto;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three .bz-slot {
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+	/* API / Portal: fluid cards, screenshot scales to the card width. */
+	:is(.home, .editor-styles-wrapper) .bz-features {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-feature {
+		height: auto;
+		padding-bottom: 30px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-feature .bz-slot,
+	:is(.home, .editor-styles-wrapper) .bz-feature--portal .bz-slot {
+		position: static;
+		width: 100%;
+		max-width: 575px;
+		height: auto;
+		margin-top: 30px;
+	}
+
+	/* Industries: fluid three columns, rows size to content. */
+	:is(.home, .editor-styles-wrapper) .bz-industries {
+		min-height: 0;
+		padding-bottom: 85px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-industries .bz-ind-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-rows: none;
+		row-gap: 48px;
+		column-gap: 24px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-ind-item__desc {
+		max-width: min(var(--bz-iw, 310px), 100%);
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-ind-item--active::before {
+		bottom: -28px;
+		width: min(358px, calc(100% + 34px));
+		height: auto;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector:has(img) {
+		right: calc(-1 * var(--bz-gutter));
+		left: auto;
+	}
+}
+
+@media (max-width: 1279px) {
+
+	/* Product tiles: text first, illustration below it. */
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two,
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three {
+		height: auto;
+		row-gap: 20px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tile {
+		display: flex;
+		flex-direction: column;
+		padding-bottom: 24px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tile .bz-tile__body {
+		padding-right: 72px; /* Keeps the title clear of the arrow chip. */
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tile .bz-tile__title,
+	:is(.home, .editor-styles-wrapper) .bz-tile .bz-tile__desc {
+		max-width: none;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tile .bz-slot,
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three .bz-slot {
+		position: static;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		margin: 24px auto 0;
+		overflow: visible;
+		transform: none;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tile .bz-slot img {
+		width: auto;
+		max-width: 100%;
+		height: auto;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two .bz-tile > .bz-chip {
+		top: 41px;
+	}
+}
+
+@media (max-width: 1023px) {
+
+	:is(.home, .editor-styles-wrapper) .bz-section-title {
+		font-size: 32px;
+	}
+
+	/* Hero: text, then the hex graphic centred below it. The background image is
+	   shifted to its blue (right) side so the white hex graphic stays visible,
+	   with a white wash over the top half where the text sits. */
+	:is(.home, .editor-styles-wrapper) .bz-hero {
+		min-height: 0;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 42%, rgba(255, 255, 255, 0) 62%),
+			url("../img/home/hero-background.png") 78% center / cover no-repeat,
+			#5d7aa3;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__inner {
+		display: flex;
+		flex-direction: column;
+		padding: 64px 0 48px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__text {
+		max-width: 640px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__title {
+		font-size: 40px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__chips {
+		margin-top: 32px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-slot--hero-hex {
+		position: relative;
+		top: auto;
+		right: auto;
+		align-self: center;
+		width: min(380px, 100%);
+		margin-top: 32px;
+	}
+
+	/* Section spacing 85px -> 64px. */
+	:is(.home, .editor-styles-wrapper) .bz-band--top { padding-top: 64px; }
+	:is(.home, .editor-styles-wrapper) .bz-band--bottom { padding-bottom: 64px; }
+	:is(.home, .editor-styles-wrapper) .bz-api-portal { padding: 64px 0; }
+	:is(.home, .editor-styles-wrapper) .bz-industries { padding: 64px 0; }
+	:is(.home, .editor-styles-wrapper) .bz-industries + .bz-cta,
+	:is(.home, .editor-styles-wrapper) .bz-cta + .bz-stats { margin-top: 64px; }
+
+	/* Payments Network: one column, map under the rows. */
+	:is(.home, .editor-styles-wrapper) .bz-net {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-slot--net-map {
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 32px;
+	}
+
+	/* Tiles: two columns; the fifth tile spans the row. */
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three .bz-tile:last-child {
+		grid-column: 1 / -1;
+	}
+
+	/* Industries: two columns; the background map is hidden (proposal). */
+	:is(.home, .editor-styles-wrapper) .bz-industries .bz-ind-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector,
+	:is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector:has(img) {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+
+	:is(.home, .editor-styles-wrapper) .bz-section-title {
+		font-size: 28px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__inner {
+		padding: 48px 0 40px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__title {
+		margin-bottom: 20px;
+		font-size: 32px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__eyebrow {
+		font-size: var(--wp--preset--font-size--xs);
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-hero .bz-slot--hero-hex {
+		width: min(300px, 100%);
+	}
+
+	/* Section spacing -> 48px. */
+	:is(.home, .editor-styles-wrapper) .bz-band--top { padding-top: 48px; }
+	:is(.home, .editor-styles-wrapper) .bz-band--bottom { padding-bottom: 48px; }
+	:is(.home, .editor-styles-wrapper) .bz-api-portal { padding: 48px 0; }
+	:is(.home, .editor-styles-wrapper) .bz-industries { padding: 48px 0; }
+	:is(.home, .editor-styles-wrapper) .bz-industries + .bz-cta,
+	:is(.home, .editor-styles-wrapper) .bz-cta + .bz-stats { margin-top: 48px; }
+
+	/* Payments Network rows grow with their text. */
+	:is(.home, .editor-styles-wrapper) .bz-net {
+		padding: 24px 16px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net__intro {
+		padding-right: 52px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net__title {
+		font-size: 24px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row,
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row:first-child {
+		height: auto;
+		padding: 16px 12px 16px 60px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row .bz-slot {
+		top: 18px;
+		left: 14px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row__desc,
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row:nth-child(2) .bz-net-row__desc,
+	:is(.home, .editor-styles-wrapper) .bz-net .bz-net-row--b .bz-net-row__desc {
+		max-width: none;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-net > .bz-chip {
+		top: 20px;
+		right: 16px;
+	}
+
+	/* Everything else: one column. */
 	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two,
 	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three,
 	:is(.home, .editor-styles-wrapper) .bz-features,
-	:is(.home, .editor-styles-wrapper) .bz-ind-grid {
-		overflow-x: auto;
+	:is(.home, .editor-styles-wrapper) .bz-industries .bz-ind-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tile {
+		--bz-tx: 20px;
+		--bz-ty: 28px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tile > .bz-chip,
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two .bz-tile > .bz-chip {
+		top: 24px;
+		right: 16px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tile .bz-tile__title {
+		font-size: 22px;
+		line-height: 29px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-features {
+		row-gap: 20px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-feature {
+		padding: 24px 20px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-feature .bz-feature__title {
+		font-size: 24px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-feature .bz-feature__desc {
+		font-size: 15px;
+		line-height: 24px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-industries .bz-ind-grid {
+		row-gap: 40px;
+		margin-left: 0;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-ind-item--active::before {
+		left: -12px;
+		width: calc(100% + 24px);
 	}
 }

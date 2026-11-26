@@ -4,7 +4,7 @@
  * Slug: buckzy/home-payments-network
  * Categories: buckzy
  * Keywords: home, payments, network, section heading
- * Description: Tinted section start: "Everything you need…" heading and the Global Payments Network card with four rows and world-map placeholder (Figma 1415:288 / 1415:432).
+ * Description: Tinted section start: "Everything you need…" heading and the Global Payments Network card with four rows and world map (Figma 1415:288 / 1415:432).
  *
  * @package Buckzy
  */
@@ -45,9 +45,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-net-row bz-net-row--a">
 
 <!-- wp:group {"className":"bz-slot bz-slot--net-icon-1","layout":{"type":"default"}} -->
-<div class="wp-block-group bz-slot bz-slot--net-icon-1"><!-- wp:paragraph {"className":"bz-slot__label"} -->
-<p class="bz-slot__label">PLACEHOLDER · net-row-icon-1.svg</p>
-<!-- /wp:paragraph --></div>
+<div class="wp-block-group bz-slot bz-slot--net-icon-1"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/icons/global-section-icon.png' ) ); ?>" alt=""/></figure>
+<!-- /wp:image --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"bz-net-row__desc"} -->
@@ -65,9 +65,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-net-row bz-net-row--a">
 
 <!-- wp:group {"className":"bz-slot bz-slot--net-icon-2","layout":{"type":"default"}} -->
-<div class="wp-block-group bz-slot bz-slot--net-icon-2"><!-- wp:paragraph {"className":"bz-slot__label"} -->
-<p class="bz-slot__label">PLACEHOLDER · net-row-icon-2.svg</p>
-<!-- /wp:paragraph --></div>
+<div class="wp-block-group bz-slot bz-slot--net-icon-2"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/icons/global-section-icon.png' ) ); ?>" alt=""/></figure>
+<!-- /wp:image --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"bz-net-row__desc"} -->
@@ -85,9 +85,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-net-row bz-net-row--b">
 
 <!-- wp:group {"className":"bz-slot bz-slot--net-icon-3","layout":{"type":"default"}} -->
-<div class="wp-block-group bz-slot bz-slot--net-icon-3"><!-- wp:paragraph {"className":"bz-slot__label"} -->
-<p class="bz-slot__label">PLACEHOLDER · net-row-icon-3.svg</p>
-<!-- /wp:paragraph --></div>
+<div class="wp-block-group bz-slot bz-slot--net-icon-3"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/icons/global-section-icon.png' ) ); ?>" alt=""/></figure>
+<!-- /wp:image --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"bz-net-row__desc"} -->
@@ -105,9 +105,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-net-row bz-net-row--b">
 
 <!-- wp:group {"className":"bz-slot bz-slot--net-icon-4","layout":{"type":"default"}} -->
-<div class="wp-block-group bz-slot bz-slot--net-icon-4"><!-- wp:paragraph {"className":"bz-slot__label"} -->
-<p class="bz-slot__label">PLACEHOLDER · net-row-icon-4.svg</p>
-<!-- /wp:paragraph --></div>
+<div class="wp-block-group bz-slot bz-slot--net-icon-4"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/img/icons/global-section-icon.png' ) ); ?>" alt=""/></figure>
+<!-- /wp:image --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"bz-net-row__desc"} -->

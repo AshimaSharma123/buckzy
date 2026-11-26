@@ -68,6 +68,18 @@ function buckzy_enqueue_assets() {
 		array( 'buckzy-base' ),
 		buckzy_asset_version( '/assets/css/components.css' )
 	);
+
+	// Header menu button (small screens).
+	wp_enqueue_script(
+		'buckzy-header',
+		BUCKZY_URI . '/assets/js/header.js',
+		array(),
+		buckzy_asset_version( '/assets/js/header.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_assets' );
 
@@ -86,5 +98,20 @@ function buckzy_enqueue_home_assets() {
 		array( 'buckzy-components' ),
 		buckzy_asset_version( '/assets/css/home.css' )
 	);
+
+	// Hero background is a CSS image. Use the 2x export on high-density
+	// screens once assets/img/home/hero-background@2x.png exists.
+	$hero_2x = buckzy_theme_image_2x_url( '/assets/img/home/hero-background.png' );
+	if ( $hero_2x ) {
+		$hero_1x = BUCKZY_URI . '/assets/img/home/hero-background.png';
+		wp_add_inline_style(
+			'buckzy-home',
+			sprintf(
+				':is(.home,.editor-styles-wrapper) .bz-hero{background-image:image-set(url("%1$s") 1x,url("%2$s") 2x),linear-gradient(90deg,#fff 0,#fff 24%%,#dfe3ec 40%%,#a4b0c8 62%%,#5d7aa3 80%%,#35568a 100%%);}',
+				esc_url_raw( $hero_1x ),
+				esc_url_raw( $hero_2x )
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_home_assets' );

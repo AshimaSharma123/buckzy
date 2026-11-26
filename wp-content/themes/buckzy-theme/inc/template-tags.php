@@ -52,6 +52,44 @@ function buckzy_mark_parent_items( $items, $args ) {
 add_filter( 'wp_nav_menu_objects', 'buckzy_mark_parent_items', 10, 2 );
 
 /**
+ * Footer social menu: show the network's icon instead of its text label.
+ *
+ * The link itself stays a normal menu item (Appearance > Menus), so editors
+ * change the URL there. An item is matched to an icon by its URL or label, and
+ * the label is kept for screen readers.
+ *
+ * @param string   $title     Menu item title.
+ * @param WP_Post  $menu_item Menu item.
+ * @param stdClass $args      wp_nav_menu() arguments.
+ * @return string
+ */
+function buckzy_social_menu_icons( $title, $menu_item, $args ) {
+	if ( empty( $args->theme_location ) || 'footer-social' !== $args->theme_location ) {
+		return $title;
+	}
+
+	$icons = array(
+		'linkedin' => array( 'file' => 'linkedin.svg', 'width' => 20, 'height' => 19 ),
+	);
+	$haystack = strtolower( $title . ' ' . $menu_item->url );
+
+	foreach ( $icons as $network => $icon ) {
+		if ( false === strpos( $haystack, $network ) || ! file_exists( BUCKZY_DIR . '/assets/img/icons/' . $icon['file'] ) ) {
+			continue;
+		}
+		return sprintf(
+			'<img class="footer-social__icon" src="%1$s" width="%2$d" height="%3$d" alt="" aria-hidden="true"><span class="screen-reader-text">%4$s</span>',
+			esc_url( get_theme_file_uri( 'assets/img/icons/' . $icon['file'] ) ),
+			$icon['width'],
+			$icon['height'],
+			esc_html( wp_strip_all_tags( $title ) )
+		);
+	}
+	return $title;
+}
+add_filter( 'nav_menu_item_title', 'buckzy_social_menu_icons', 10, 3 );
+
+/**
  * Name of the menu assigned to a location, or an empty string.
  *
  * Footer column headings come from the menu name, so editors change them in

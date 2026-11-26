@@ -1,6 +1,6 @@
-# Homepage responsive proposal (for approval, nothing implemented)
+# Homepage responsive layout (implemented)
 
-Desktop (1440px) is built from Figma. Below 1440px the CSS only prevents horizontal page overflow. The items below are proposals; none are in Figma.
+Desktop (1440px) is built from Figma. The layouts below are implemented in assets/css/home.css (no Figma frames exist for them). Breakpoints used: 1280 / 1024 / 768 (fluid desktop 1280-1439, tablet 768-1023, mobile below 768). Choices made: hex graphic kept on small screens (centred under the text), static chips kept, industries map hidden below 1024px, tiles keep Figma order when stacked.
 
 | Section | Proposal | Needs your decision |
 |---|---|---|

@@ -46,11 +46,19 @@
 	border: 1px solid var(--bz-border);
 }
 
-/* PLACEHOLDER: text arrow stands in for the Figma arrow icon (13 x 9.5px). */
+/*
+ * Figma arrow icon (13 x 9.5px). The uploaded right-arrow-vector.png is used as a
+ * mask so the arrow takes the button's text color (white on navy, blue on white).
+ */
 .wp-block-button.is-style-bz-primary .wp-block-button__link::after,
 .wp-block-button.is-style-bz-white .wp-block-button__link::after {
-	content: "\2192";
-	font-weight: var(--bz-fw-regular);
+	content: "";
+	flex: none;
+	width: 13px;
+	height: 9.5px;
+	background-color: currentcolor;
+	-webkit-mask: url("../img/icons/right-arrow-vector.png") center / contain no-repeat;
+	mask: url("../img/icons/right-arrow-vector.png") center / contain no-repeat;
 }
 
 /* ---------------------------------------------------------------------------
@@ -177,7 +185,12 @@
 	text-decoration: none;
 }
 
-/* The "is-primary" CSS class is set on the menu item in Appearance > Menus. */
+/*
+ * Figma: the last header button (Contact) is the filled navy one. The last item
+ * gets it automatically; the "is-primary" CSS class (Appearance > Menus) can
+ * still mark a different item.
+ */
+.site-actions__list > li:last-child > a,
 .site-actions__list .is-primary a {
 	min-width: 117px;
 	border-color: var(--bz-navy);
@@ -185,10 +198,14 @@
 	color: var(--bz-white);
 }
 
-/* PLACEHOLDER: text arrow stands in for the Figma arrow icon. */
+/* Figma arrow icon, 13 x 9.5px (right-arrow-vector.png is the white 2x export). */
+.site-actions__list > li:last-child > a::after,
 .site-actions__list .is-primary a::after {
-	content: "\2192";
-	font-weight: var(--bz-fw-regular);
+	content: "";
+	flex: none;
+	width: 13px;
+	height: 9.5px;
+	background: url("../img/icons/right-arrow-vector.png") center / contain no-repeat;
 }
 
 /* ---------------------------------------------------------------------------
@@ -328,7 +345,8 @@
 	line-height: 35.1px;
 }
 
-/* PLACEHOLDER: the menu item text shows until the LinkedIn icon is exported. */
+/* Social link: the LinkedIn icon (20 x 19, navy) replaces the menu text
+   (inc/template-tags.php); other networks fall back to their text label. */
 .footer-social {
 	position: absolute;
 	top: 0;
@@ -336,9 +354,20 @@
 }
 
 .footer-social a {
+	display: block;
 	color: var(--bz-navy);
 	font-size: 14px;
 	text-decoration: none;
+}
+
+.footer-social a:has(.footer-social__icon) {
+	line-height: 0;
+}
+
+.footer-social__icon {
+	display: block;
+	width: 20px;
+	height: 19px;
 }
 
 .site-footer__legal {
@@ -349,7 +378,8 @@
 	display: grid;
 	grid-template-columns: 490px 1fr;
 	column-gap: 79px;
-	padding: 30px 0 47px 4px;
+	align-items: start;
+	padding: 34px 0 46px 4px; /* Figma: text starts ~34px and badges ~37px below the divider; band 156px tall. */
 }
 
 .site-footer__legal-text p {
@@ -359,15 +389,29 @@
 	line-height: 25.1px;
 }
 
+/* Award badges (assets/img/global/footer-image-1..4.png, 155-169 x 62-67).
+   Figma centres the four badges on an even ~187.5px pitch starting at x643
+   (the start of this column), each drawn at its own size. */
+.site-footer__awards {
+	margin-top: 3px;
+}
+
 .site-footer__awards .widget {
-	display: flex;
+	display: grid;
+	grid-template-columns: repeat(4, 187.5px);
 	align-items: center;
-	gap: 24px;
+	justify-items: center;
+}
+
+.site-footer__awards .wp-block-image {
+	margin: 0;
 }
 
 .site-footer__awards img {
-	max-height: 67px;
+	display: block;
 	width: auto;
+	max-width: none;
+	height: auto;
 }
 
 .site-footer__bar {
@@ -386,39 +430,199 @@
 	margin: 0;
 }
 
+/* Menu button: only shown below 1024px (see below). */
+.site-header__toggle {
+	display: none;
+}
+
 /* ---------------------------------------------------------------------------
- * Narrow screens: NON-FINAL fallback so nothing overflows. The real tablet and
- * mobile adaptations await approval (see docs/RESPONSIVE-PROPOSALS.md).
+ * Responsive (no tablet/mobile frames in Figma; follows docs/RESPONSIVE-PROPOSALS.md).
+ * 1440px and up is the Figma desktop and is not affected.
  * ------------------------------------------------------------------------- */
-@media (max-width: 1100px) {
-	.site-header__inner {
-		flex-wrap: wrap;
-		height: auto;
-		padding-block: 12px;
-		row-gap: 8px;
+@media (max-width: 1439px) {
+	/* Award badges share the column instead of a fixed 750px row. */
+	.site-footer__awards .widget {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		column-gap: 12px;
 	}
 
-	.site-nav {
-		order: 3;
-		width: 100%;
+	.site-footer__awards img {
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 1279px) {
+	.site-header__brand {
+		margin-right: 32px;
 	}
 
 	.site-nav__list {
-		flex-wrap: wrap;
-		gap: 8px 24px;
+		gap: 24px;
+	}
+
+	.lang-indicator {
+		margin-right: 18px;
 	}
 
 	.site-footer__columns {
-		grid-template-columns: 1fr;
-		row-gap: 24px;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 24px;
+		padding-right: 40px; /* Room for the LinkedIn icon. */
 	}
 
 	.site-footer__legal-grid {
-		grid-template-columns: 1fr;
-		row-gap: 24px;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		column-gap: 40px;
+	}
+
+	.bz-cta .bz-cta__title {
+		font-size: 48px;
+	}
+}
+
+/* Header: logo, language indicator and a menu button; the menu and the two
+   buttons open in a full-width panel under the bar. */
+@media (max-width: 1023px) {
+	.site-header__inner {
+		flex-wrap: wrap;
+		height: auto;
+		min-height: var(--bz-header-h);
+	}
+
+	.site-header__brand {
+		display: flex;
+		align-items: center;
+		height: var(--bz-header-h);
+		margin-right: 0;
+	}
+
+	.site-header__toggle {
+		display: inline-flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		order: 2;
+		width: 44px;
+		height: 44px;
+		padding: 0 11px;
+		border: 1px solid var(--bz-border);
+		border-radius: var(--bz-radius-button);
+		background: var(--bz-white);
+		cursor: pointer;
+	}
+
+	.site-header__toggle-bar {
+		display: block;
+		height: 2px;
+		border-radius: 1px;
+		background: var(--bz-navy);
+		transition: transform 0.2s, opacity 0.2s;
+	}
+
+	.site-header.is-open .site-header__toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+	.site-header.is-open .site-header__toggle-bar:nth-child(2) { opacity: 0; }
+	.site-header.is-open .site-header__toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+	.site-header__tools {
+		display: contents;
+	}
+
+	.lang-indicator {
+		order: 1;
+		margin-left: auto;
+	}
+
+	.site-nav,
+	.site-actions {
+		display: none;
+		width: 100%;
+	}
+
+	.site-header.is-open .site-nav {
+		display: block;
+		order: 3;
+		border-top: 1px solid var(--bz-header-border);
+	}
+
+	.site-header.is-open .site-actions {
+		display: block;
+		order: 4;
+		padding: 16px 0 24px;
+	}
+
+	.site-nav__list {
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.site-nav__list a {
+		display: block;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--bz-header-border);
+	}
+
+	.site-footer__legal-grid {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 28px;
+	}
+
+	.site-footer__awards .widget {
+		max-width: 750px;
 	}
 
 	.bz-stats .bz-stats__grid {
-		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+
+	.bz-cta {
+		padding: 56px 24px 64px;
+	}
+
+	.bz-cta .bz-cta__title {
+		font-size: 40px;
+	}
+}
+
+@media (max-width: 767px) {
+	.site-footer__main {
+		padding-top: 40px;
+	}
+
+	.site-footer__columns {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 28px;
+		padding-left: 0;
+	}
+
+	.site-footer__legal-grid {
+		padding-left: 0;
+	}
+
+	.site-footer__awards .widget {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 16px;
+	}
+
+	.site-footer__bar {
+		height: auto;
+		padding: 6px var(--bz-gutter);
+	}
+
+	.bz-stats .bz-stats__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	.bz-stat {
+		height: auto;
+		padding: 28px 20px;
+	}
+
+	.bz-cta {
+		padding: 44px 20px 52px;
+	}
+
+	.bz-cta .bz-cta__title {
+		font-size: 32px;
 	}
 }
