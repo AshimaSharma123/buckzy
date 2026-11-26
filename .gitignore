@@ -1,0 +1,51 @@
+
+# WordPress core
+/wp-admin/
+/wp-includes/
+
+# WordPress configuration and sensitive files
+/wp-config.php
+/.htaccess
+
+# WordPress content uploads and generated files
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backup*
+/wp-content/ai1wm-backups/
+
+# Plugins (exclude if not intentionally version-controlled)
+/wp-content/plugins/
+
+# Themes: keep custom Buckzy theme, ignore other themes
+/wp-content/themes/*
+!/wp-content/themes/buckzy-theme/
+
+# WordPress logs
+/debug.log
+/error_log
+*.log
+
+# Database backups
+*.sql
+*.sql.gz
+*.dump
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
