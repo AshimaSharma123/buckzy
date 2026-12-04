@@ -1,0 +1,200 @@
+/*
+ * Newsletter band (reusable component, pattern buckzy/newsletter-band).
+ *
+ * Source: Figma "Buckzy (Copy)" > Final > "About Us" (1296:5370), y 4913-5131;
+ * the same band appears on the "Our Blogs" frames. Values are ESTIMATES from
+ * the view-only render (about +/-4px), see docs/ABOUT-IMPLEMENTATION.md.
+ *
+ * Loaded only where the band can appear (inc/enqueue.php): the About Us page
+ * template, any page or post whose content contains the band, and the block
+ * editor. Every class is prefixed bz-newsletter-, and no existing page uses
+ * that class, so the Home, Product and Industry pages are not affected.
+ *
+ * Sign-up form: block buckzy/newsletter-form (inc/newsletter.php) outputs
+ * .bz-newsletter__signup > form.bz-newsletter__form (email input + Subscribe
+ * button) and a status line under it.
+ */
+
+.bz-newsletter {
+	--bz-newsletter-wrap: 1294px; /* ESTIMATE: x 72-1366, same column as the page sections. */
+	margin-bottom: 0;
+	padding: 68px 0; /* ESTIMATE: band 218px tall. */
+	/* Same CSS approximation of the Figma gradient bitmap as the stats strip (components.css). */
+	background:
+		linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 85%),
+		linear-gradient(90deg, #c7c3e0 0%, #f2c7de 50%, #f6b6c7 100%);
+}
+
+.bz-newsletter .bz-newsletter__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 40px;
+	width: min(var(--bz-newsletter-wrap), 100% - (2 * var(--bz-gutter)));
+	margin: 0 auto;
+}
+
+.bz-newsletter :is(.bz-newsletter__text, .bz-newsletter__form, h2, p) {
+	margin: 0;
+}
+
+.bz-newsletter .bz-newsletter__text {
+	flex: 1 1 0; /* Takes the space left of the form and wraps heading and lead when the copy is long (translations). */
+	min-width: 0;
+}
+
+.bz-newsletter .bz-newsletter__title {
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE: tuned so the heading spans ~738px as in Figma. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 46px; /* ESTIMATE */
+	letter-spacing: -0.05em; /* ESTIMATE: same -5% as the other large headings (D18). */
+}
+
+.bz-newsletter .bz-newsletter__lead {
+	margin-top: 12px; /* ESTIMATE */
+	color: var(--bz-slate);
+	font-size: 17px; /* ESTIMATE: subtitle spans ~425px. */
+	line-height: 24px;
+}
+
+/* Form column: the white field plus the status line under it. */
+.bz-newsletter .bz-newsletter__signup {
+	flex: 0 0 438px; /* ESTIMATE. Never shrinks: the text column wraps instead. */
+	min-width: 0;
+	margin: 0;
+	scroll-margin-top: 180px; /* After submitting, the page returns to #bz-newsletter: keep the heading in view below the sticky header. */
+}
+
+/* White field with the navy button inside (438 x 54 in Figma). */
+.bz-newsletter .bz-newsletter__form {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 54px;
+	padding: 6px 6px 6px 17px; /* ESTIMATE */
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-white);
+	transition: box-shadow 0.2s ease;
+}
+
+/* Keyboard / typing focus: ring around the whole white field. */
+.bz-newsletter .bz-newsletter__form:focus-within {
+	box-shadow: 0 0 0 2px var(--bz-navy);
+}
+
+.bz-newsletter .bz-newsletter__input {
+	flex: 1 1 0;
+	width: auto;
+	min-width: 0;
+	height: 42px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--bz-navy-deep);
+	font: inherit;
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 20px;
+	outline: none; /* The focus ring is drawn on the white field (:focus-within). */
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.bz-newsletter .bz-newsletter__input::placeholder {
+	color: #95959f; /* ESTIMATE: sampled placeholder grey. */
+	opacity: 1;
+}
+
+/* Honeypot (spam trap): off screen, never shown or announced. */
+.bz-newsletter .bz-newsletter__hp {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* Status line under the field (after submitting). Empty: takes no space. */
+.bz-newsletter .bz-newsletter__message {
+	margin: 10px 0 0;
+	font-size: 14px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 20px;
+}
+
+.bz-newsletter .bz-newsletter__message:empty {
+	display: none;
+}
+
+.bz-newsletter .bz-newsletter__message.is-success {
+	color: var(--bz-navy-deep);
+}
+
+.bz-newsletter .bz-newsletter__message.is-error {
+	color: #b3261e;
+}
+
+.bz-newsletter .bz-newsletter__buttons {
+	flex: 0 0 auto; /* Keeps its natural width: a longer translation (e.g. "S'abonner") widens the button, never breaks the word. The input absorbs the difference. */
+	margin: 0;
+}
+
+.bz-newsletter .bz-newsletter__buttons .wp-block-button__link {
+	white-space: nowrap;
+	min-height: 42px; /* ESTIMATE: 132 x 42 button. */
+	padding: 11px 21px;
+	border: 0;
+	border-radius: var(--bz-radius-chip);
+	font-family: inherit;
+}
+
+/* Hand cursor and hover come from components.css (all buttons). */
+
+/* Desktop column at 1440px and wider (same fix as the page stylesheets):
+   keep the Figma column when a scrollbar leaves ~1425px. */
+@media (min-width: 1440px) {
+	.bz-newsletter .bz-newsletter__inner {
+		width: var(--bz-newsletter-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-newsletter-wrap)) / 2);
+	}
+}
+
+/* Below the desktop. PROPOSAL ONLY (no tablet or mobile frames, D5). */
+@media (max-width: 1023px) {
+	.bz-newsletter {
+		padding: 48px 0;
+	}
+
+	.bz-newsletter .bz-newsletter__inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 24px;
+	}
+
+	.bz-newsletter .bz-newsletter__text {
+		flex: none;
+	}
+
+	.bz-newsletter .bz-newsletter__signup {
+		flex: none;
+		width: min(438px, 100%);
+	}
+
+	.bz-newsletter .bz-newsletter__title {
+		font-size: 30px;
+		line-height: 38px;
+	}
+}
+
+@media (max-width: 767px) {
+	.bz-newsletter .bz-newsletter__title {
+		font-size: 26px;
+		line-height: 34px;
+	}
+
+	.bz-newsletter .bz-newsletter__lead {
+		font-size: 15px;
+	}
+}

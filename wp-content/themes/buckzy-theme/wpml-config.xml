@@ -1,0 +1,16 @@
+<wpml-config>
+	<!--
+		Read by WPML from the theme folder. The SEO title and meta description
+		(inc/seo.php) are translated per language: each translated page gets its
+		own values in the WPML translation editor. See docs/SEO-METADATA.md.
+	-->
+	<custom-fields>
+		<custom-field action="translate">_buckzy_seo_title</custom-field>
+		<custom-field action="translate">_buckzy_seo_description</custom-field>
+		<custom-field action="copy">_buckzy_news_url</custom-field>
+	</custom-fields>
+	<!-- News items (inc/news.php) are translatable; their title, excerpt and image are translated per language. -->
+	<custom-types>
+		<custom-type translate="1">buckzy_news</custom-type>
+	</custom-types>
+</wpml-config>

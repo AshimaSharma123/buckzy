@@ -1,0 +1,693 @@
+/*
+ * Product detail pages (template "Product detail page"). First page:
+ * Clearing and Settlement (Figma "Buckzy (Copy)" > Final > "Clearing and
+ * Settlement", 1440px). The Figma connector has no access to the file, so
+ * values come from the view-only render and are marked ESTIMATE (+/-4px).
+ *
+ * Loaded with this template and the "Global Accounts page" template (shared hero,
+ * slots, type), and in the editor. Every selector is scoped
+ * to the template and every class starts with bz-pd-. Buttons, the CTA band
+ * and the stats strip use the global components (components.css), including
+ * their hover, pointer and focus states.
+ */
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) {
+	--bz-pd-wrap: 1294px; /* ESTIMATE: x 72-1366, as on the other pages. */
+	--bz-pd-tint: #eef3fd; /* ESTIMATE: hero panel. */
+	--bz-pd-text: #62686d; /* Body grey (D25). */
+	--bz-pd-card: #f4f6f9; /* ESTIMATE: capability cards. */
+	--bz-pd-line: #e6eaf1; /* ESTIMATE: card outlines. */
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-wrap {
+	width: min(var(--bz-pd-wrap), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) :where(.bz-pd-hero, .bz-pd-network, .bz-pd-features, .bz-pd-capabilities, .bz-pd-payin) :where(h1, h2, h3, p, ul) {
+	margin: 0;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) :where(.bz-pd-hero, .bz-pd-network, .bz-pd-features, .bz-pd-capabilities, .bz-pd-payin) {
+	margin-block: 0;
+}
+
+/* Section headings: 40px, -4% tracking like the blog headings (D18). */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-title {
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 52px;
+	letter-spacing: -0.04em;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-title mark {
+	background: none;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-text {
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--base); /* 15px. ESTIMATE */
+	line-height: 29.5px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-eyebrow {
+	color: var(--bz-blue-accent);
+	font-size: var(--wp--preset--font-size--xs); /* 13px. ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 18px;
+}
+
+/* Image slots: the image when exported, otherwise a labelled placeholder. */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot {
+	display: flex;
+	position: relative;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	overflow: hidden;
+	border: 1px dashed rgba(100, 119, 144, 0.55);
+	background: repeating-linear-gradient(135deg, rgba(100, 119, 144, 0.08) 0 8px, rgba(100, 119, 144, 0.16) 8px 16px);
+	text-align: center;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot:has(img) {
+	border: 0;
+	background: none;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot :is(.wp-block-image, figure) {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot .bz-pd-slot__label {
+	max-width: 100%;
+	margin: 0;
+	padding: 8px;
+	color: var(--bz-slate);
+	font-size: 11px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Hero (panel y 107-594)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero {
+	padding-top: 18px; /* ESTIMATE: panel 18px below the header. */
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero__panel {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 590px);
+	column-gap: 40px;
+	align-items: center;
+	min-height: 486px; /* ESTIMATE */
+	padding: 36px 33px 36px 50px; /* ESTIMATE: text from x 122, image to x 1333. */
+	border-radius: 20px; /* ESTIMATE */
+	background: var(--bz-pd-tint);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero__text {
+	max-width: 540px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero .bz-pd-hero__title {
+	margin-top: 12px;
+	color: var(--bz-navy-deep);
+	font-size: 46px; /* ESTIMATE: "Payments Without Limits" spans ~533px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 57px;
+	letter-spacing: -0.02em;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero .bz-pd-text {
+	margin-top: 16px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero .wp-block-buttons {
+	margin: 24px 0 0;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--hero {
+	width: 100%;
+	aspect-ratio: 590 / 408; /* Figma export (banner-img.png). */
+	border-radius: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Pay out Network (y ~681-1209)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-network {
+	padding-top: 87px; /* ESTIMATE */
+}
+
+/* Heading left (x 72), paragraph right (x 503-1354). */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-split-head {
+	display: grid;
+	grid-template-columns: minmax(0, 391fr) minmax(0, 851fr);
+	column-gap: 40px;
+	align-items: start;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-network .bz-pd-network__title {
+	max-width: 300px; /* Breaks after "Pay out", as in Figma. */
+	font-size: 36px; /* ESTIMATE: "Buckzy Pay out" spans ~261px. */
+	line-height: 51px;
+	letter-spacing: -0.02em;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-map {
+	position: relative;
+	height: 364px; /* Figma: white card 1296 x 364 at y 841. */
+	margin-top: 46px; /* ESTIMATE */
+	overflow: hidden;
+	border-radius: 10px; /* Figma */
+	/* Figma: white card with a blurred pink-to-blue ellipse (1162 x 366 from x 679;
+	   #f6b3be, #edb2d2, #a0b9e2, layer blur 189) on its right half. */
+	background:
+		radial-gradient(ellipse 62% 95% at 96% 62%, rgba(246, 179, 190, 0.42) 0%, rgba(237, 178, 210, 0.3) 35%, rgba(160, 185, 226, 0.16) 62%, rgba(255, 255, 255, 0) 88%),
+		radial-gradient(ellipse 40% 70% at 70% 45%, rgba(160, 185, 226, 0.18) 0%, rgba(255, 255, 255, 0) 100%),
+		#ffffff;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--map {
+	position: absolute;
+	top: 9px; /* Figma: map image 765 x 369 at (-5, 9) in the card. */
+	left: -5px;
+	width: 765px;
+	height: 369px;
+}
+
+/* The map export has an opaque white background; multiply lets the card's glow show
+   through it, as in Figma (navy and grey countries are unchanged). */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--map img {
+	mix-blend-mode: multiply;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--lines {
+	position: absolute;
+	top: 126px; /* Figma: lines group 198 x 151 at (696, 126) in the card. */
+	left: 696px;
+	width: 198px;
+	height: 151px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-stat-card {
+	position: absolute;
+	top: 114px; /* Figma: card 264 x 150 at (909, 114) in the panel. */
+	left: 909px;
+	width: 264px;
+	min-height: 150px;
+	margin: 0;
+	padding: 20px 20px 18px;
+	border-radius: 15px; /* Figma */
+	background: var(--bz-white);
+	box-shadow: 0 17px 35px rgba(2, 13, 110, 0.06);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--stat-icon {
+	width: 52px; /* ESTIMATE */
+	height: 52px;
+	border-radius: 8px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-stat-card .bz-pd-stat-card__value {
+	margin-top: 10px;
+	color: var(--bz-navy-deep);
+	font-size: 28px; /* ESTIMATE */
+	font-weight: var(--bz-fw-semibold);
+	line-height: 34px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-stat-card .bz-pd-stat-card__label {
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--xs);
+	line-height: 18px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Everything You Need for Global Payouts (y ~1296-1868)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-features {
+	padding-top: 87px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-features .bz-pd-features__title {
+	max-width: 560px; /* Breaks before "Payouts", as in Figma. */
+	margin-inline: auto;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-features__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 74px 20px; /* ESTIMATE: rows 254px apart, columns 440px apart. */
+	margin-top: 63px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-feature {
+	min-width: 0;
+	margin: 0;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-feature .bz-pd-slot--icon {
+	justify-content: flex-start;
+	width: 48px; /* ESTIMATE */
+	height: 34px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-feature .bz-pd-slot--icon img {
+	width: auto;
+	max-width: 100%;
+	max-height: 100%;
+	object-position: left center;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-feature .bz-pd-feature__title {
+	margin-top: 20px; /* ESTIMATE */
+	color: var(--bz-navy-deep);
+	font-size: 20px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 30px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-feature .bz-pd-feature__text {
+	max-width: 400px;
+	margin-top: 8px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--base);
+	line-height: 29.5px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Advanced Payment Capabilities (y ~1978-2593)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-capabilities {
+	padding-top: 110px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel {
+	position: relative;
+	margin-top: 28px; /* ESTIMATE: cards from y ~2058. */
+}
+
+/* The row scrolls sideways; the arrows move it one card at a time. */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__track {
+	display: grid;
+	grid-auto-columns: calc((100% - 60px) / 3.27); /* ESTIMATE: 377px cards, the 4th shown in part, as in Figma. */
+	grid-auto-flow: column;
+	gap: 20px;
+	margin: 0;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__track::-webkit-scrollbar {
+	display: none;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-cap {
+	min-width: 0;
+	margin: 0;
+	padding: 0 33px 33px; /* ESTIMATE */
+	border: 1px solid var(--bz-pd-line);
+	border-radius: 12px; /* ESTIMATE */
+	background: var(--bz-pd-card);
+	scroll-snap-align: start;
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--cap {
+	width: calc(100% + 66px);
+	height: 330px; /* Figma: card image area 374 x 330. */
+	margin: 0 -33px;
+	border-radius: 12px 12px 0 0;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-cap .bz-pd-cap__title {
+	margin-top: 24px; /* Figma: title 24px below the image area. */
+	color: var(--bz-navy-deep);
+	font-size: 20px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 31px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-cap .bz-pd-cap__text {
+	margin-top: 12px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--base);
+	line-height: 29px;
+}
+
+/* Arrows: white squares on the row edges (buttons once the script runs). */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__arrow {
+	position: absolute;
+	z-index: 2;
+	top: 259px; /* ESTIMATE: middle of the illustrations. */
+	width: 30px;
+	height: 30px;
+	margin: 0;
+	border: 1px solid var(--bz-pd-line);
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-white) url("../img/icons/right-arrow.png") center / 14px 9.5px no-repeat;
+	box-shadow: 0 4px 12px rgba(0, 34, 74, 0.08);
+	cursor: pointer;
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__arrow--prev {
+	left: -15px;
+	background-image: url("../img/icons/left-arrow.png");
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__arrow--next {
+	right: -15px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__arrow.is-disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__arrow:not(.is-disabled):hover {
+		background-color: #e2efff; /* Icon chip blue, as the other hover states. */
+	}
+}
+
+
+/* Clearing exports (assets/img/clearing-settlement/, 2026-12-01): card image area tint as in
+   Figma (#f3f7ff, 11px top corners), images inset as their Figma layers. */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--cap:has(img) {
+	background: #f3f7ff;
+	border-radius: 11px 11px 0 0;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--cap:not(.bz-pd-slot--routing) img {
+	padding: 5% 6%;
+	box-sizing: border-box;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--routing {
+	align-items: center;
+	justify-content: center;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-routing {
+	position: relative;
+	height: 100%;
+	aspect-ratio: 374 / 330;
+	margin: 0 auto;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-routing figure {
+	position: absolute;
+	margin: 0;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-routing figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-routing .bz-pd-routing__globe {
+	top: 12.12%;
+	left: 12.57%;
+	width: 58.02%;
+	height: auto;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-routing .bz-pd-routing__card {
+	top: 38.18%;
+	left: 47.33%;
+	width: 49.73%;
+	height: auto;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-routing .bz-pd-routing__lines {
+	top: 16.36%;
+	left: 10.43%;
+	width: 40.11%;
+	height: auto;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--stat-icon:has(img) {
+	background: #e3effd; /* Figma square fill. */
+	border-radius: 6px;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--stat-icon img {
+	width: 30px;
+	height: 30px;
+}
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--stat-icon figure {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Pay-in Network (y ~2690-3165)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-payin {
+	padding: 97px 0 85px; /* ESTIMATE: CTA band from y ~3248. */
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-payin__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 609fr) minmax(0, 526fr);
+	column-gap: 134px; /* Figma: exported globe x 97-706, text from x 840. */
+	align-items: center;
+	padding-left: 25px;
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--globe {
+	width: 100%;
+	aspect-ratio: 609 / 483; /* Figma export (pay-in-network.png). */
+	border-radius: 12px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-payin .bz-pd-payin__title {
+	color: var(--bz-navy-deep);
+	font-size: 32px; /* ESTIMATE: heading spans ~399px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 44px;
+	letter-spacing: -0.02em;
+}
+
+/* Check-mark list: same blue tick as the Product page lists. */
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-checklist {
+	margin-top: 18px;
+	padding: 0;
+	list-style: none;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-checklist li {
+	position: relative;
+	margin: 0;
+	padding-left: 23px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 26px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-checklist li + li {
+	margin-top: 9px;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-checklist li::before {
+	content: "";
+	position: absolute;
+	top: 9px;
+	left: 0;
+	width: 11px;
+	height: 8px;
+	background: url("../img/icons/blue-tick.png") center / contain no-repeat;
+}
+
+:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-payin .wp-block-buttons {
+	margin: 26px 0 0;
+}
+
+/* Desktop column at 1440px and wider (same fix as the other pages). */
+@media (min-width: 1440px) {
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing) .bz-pd-wrap {
+		width: var(--bz-pd-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-pd-wrap)) / 2);
+	}
+}
+
+/* ===========================================================================
+ * Below the desktop. PROPOSAL ONLY (no tablet or mobile frames, D5).
+ * ========================================================================= */
+@media (max-width: 1279px) {
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero__panel {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+		padding-left: 40px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero .bz-pd-hero__title {
+		font-size: 40px;
+		line-height: 50px;
+	}
+
+	/* Map panel: the card sits on the map's right part. */
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--lines {
+		display: none;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-stat-card {
+		right: 32px;
+		left: auto;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-payin__inner {
+		column-gap: 60px;
+		padding-left: 0;
+	}
+}
+
+@media (max-width: 1023px) {
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero__panel {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 32px;
+		padding: 40px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero__text {
+		max-width: 640px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-network, .bz-pd-features) {
+		padding-top: 64px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-capabilities {
+		padding-top: 72px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-split-head {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 16px;
+	}
+
+	/* Keep the whole map inside the narrower panel (the card stays on its right). */
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--map {
+		width: min(728px, 100%);
+		height: auto;
+		aspect-ratio: 728 / 346;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-network .bz-pd-network__title {
+		max-width: none;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-title {
+		font-size: 32px;
+		line-height: 42px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-features__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 48px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__track {
+		grid-auto-columns: calc((100% - 20px) / 2.2);
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-payin {
+		padding: 64px 0;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-payin__inner {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 36px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--globe {
+		max-width: 609px;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero__panel {
+		padding: 28px 20px;
+		border-radius: 16px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-hero .bz-pd-hero__title {
+		font-size: 30px;
+		line-height: 38px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-title,
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-network .bz-pd-network__title,
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-payin .bz-pd-payin__title {
+		font-size: 26px;
+		line-height: 34px;
+	}
+
+	/* Map panel: map on top, the card below it. */
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-map {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		height: auto;
+		padding: 16px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--map {
+		position: static;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 728 / 346;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-stat-card {
+		position: static;
+		width: 100%;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-features__grid {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 36px;
+		margin-top: 36px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__track {
+		grid-auto-columns: 85%;
+		gap: 14px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-cap {
+		padding: 0 20px 24px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--cap {
+		width: calc(100% + 40px);
+		height: 220px;
+		margin: 0 -20px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__arrow--prev {
+		left: -10px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__arrow--next {
+		right: -10px;
+	}
+
+	:is(.page-template-template-product-detail, .page-template-template-global-accounts, .page-template-template-stablecoins, .page-template-template-fx-treasury, .page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-carousel__arrow {
+		top: 95px;
+	}
+}

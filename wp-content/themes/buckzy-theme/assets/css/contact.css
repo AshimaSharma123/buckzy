@@ -1,0 +1,511 @@
+/*
+ * Contact Us page (template "Contact Us page"; patterns buckzy/contact-hero,
+ * buckzy/stats-strip; form block buckzy/contact-form, inc/contact.php).
+ *
+ * Source: Figma "Buckzy (Copy)" > Final > "Contact Us" (1440px). The Figma
+ * connector has no access to the file, so values come from the view-only
+ * render (~92% zoom) and are marked ESTIMATE (about +/-4px).
+ *
+ * Loaded only with the Contact Us template (and in the editor). Every
+ * selector is scoped to the template and every class starts with
+ * bz-contact-, so other pages are not affected.
+ */
+
+:is(.page-template-template-contact, .editor-styles-wrapper) {
+	--bz-contact-wrap: 1294px; /* ESTIMATE: x 72-1366, as on the other pages. */
+	--bz-contact-card: 684px; /* ESTIMATE: form card x 679-1363. */
+	--bz-contact-text: #62686d; /* ESTIMATE: body grey (D25). */
+	--bz-contact-muted: #8b929a; /* ESTIMATE: small labels, placeholders. */
+	--bz-contact-line: #e3e8ef; /* ESTIMATE: card and field outlines, dividers. */
+	--bz-contact-field-bg: #fbfcfe; /* ESTIMATE: field fill. */
+	--bz-contact-pill-bg: #dfe8f9; /* Same as the About Us pill. */
+	--bz-contact-pill-dot: #2c55be;
+	--bz-contact-star: #e5484d; /* ESTIMATE: required asterisk. */
+	--bz-contact-error: #c0392b; /* PROPOSAL: error text and outline (4.9:1 on white). */
+	--bz-contact-ok-bg: #ecf7f0; /* PROPOSAL: success message. */
+	--bz-contact-ok: #1d6b3d;
+	--bz-contact-bad-bg: #fdf0ef; /* PROPOSAL: error message. */
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-wrap {
+	width: min(var(--bz-contact-wrap), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact :where(h1, p, .bz-contact__intro, .bz-contact-details, .bz-contact-detail) {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Section: intro (left) and form card (right), y 89 - ~1248
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact {
+	padding: 89px 0; /* ESTIMATE: pill and card top y 178; card ends 1159, stats strip 1248. */
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, var(--bz-contact-card));
+	column-gap: 40px;
+	align-items: start;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact__intro {
+	max-width: 520px;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact-pill {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: fit-content;
+	height: 30px; /* ESTIMATE */
+	padding: 0 12px 0 11px;
+	border-radius: 999px;
+	background: var(--bz-contact-pill-bg);
+	color: var(--bz-navy-deep);
+	font-size: 11px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 1;
+	letter-spacing: 0.02em;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact-pill::before {
+	content: "";
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--bz-contact-pill-dot);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact__title {
+	margin-top: 24px; /* ESTIMATE: heading y ~232. */
+	color: var(--bz-navy-deep);
+	font-size: 56px; /* ESTIMATE: "How can we help" spans ~445px (measured with the font). */
+	font-weight: var(--bz-fw-medium);
+	line-height: 67px; /* ESTIMATE */
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact__title mark {
+	background: none;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact__text {
+	max-width: 510px; /* Breaks after "with us?", as in Figma. */
+	margin-top: 14px; /* ESTIMATE */
+	color: var(--bz-contact-text);
+	font-size: 16px; /* ESTIMATE: first line ~503px. */
+	line-height: 28px;
+}
+
+/* Email and location rows, between thin dividers (column 360px). */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-details {
+	max-width: 360px; /* ESTIMATE: dividers x 72-432. */
+	margin-top: 36px; /* ESTIMATE: first divider y 467. */
+	border-top: 1px solid var(--bz-contact-line);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-detail {
+	position: relative;
+	min-height: 37px;
+	padding: 22px 0 22px 53px; /* ESTIMATE: rows 89px / 111px, 37px icon + 16px gap. */
+	border-bottom: 1px solid var(--bz-contact-line);
+}
+
+/* Navy square with a white glyph (inline SVG mask; Figma icons not exported). */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-detail::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 37px; /* ESTIMATE */
+	height: 37px;
+	margin-top: -18.5px;
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-navy) var(--bz-contact-icon) center / 16px 16px no-repeat;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-detail--email {
+	--bz-contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M1.5 3h13a.5.5 0 0 1 .5.5v.3L8 8.2 1 3.8v-.3a.5.5 0 0 1 .5-.5Zm-.5 2 6.7 4.2a.6.6 0 0 0 .6 0L15 5v7.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V5Z'/%3E%3C/svg%3E");
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-detail--location {
+	--bz-contact-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M8 1a5 5 0 0 0-5 5c0 3.6 5 9 5 9s5-5.4 5-9a5 5 0 0 0-5-5Zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z'/%3E%3C/svg%3E");
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact-detail__label {
+	color: var(--bz-contact-muted);
+	font-size: 10px; /* ESTIMATE */
+	line-height: 14px;
+	letter-spacing: 0.04em;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact-detail__value {
+	margin-top: 3px;
+	color: var(--bz-navy-deep);
+	font-size: 16px; /* ESTIMATE: the email spans ~234px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 26px;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-detail__value a {
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-detail__value a:hover {
+		color: var(--bz-blue-band);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Form card
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-card {
+	padding: 40px 41px 41px; /* ESTIMATE */
+	border: 1px solid var(--bz-contact-line);
+	border-radius: var(--bz-radius-panel); /* 12px. ESTIMATE */
+	background: var(--bz-white);
+	box-shadow: 0 17px 35px rgba(2, 13, 110, 0.04); /* Same soft shadow as the stat cards. */
+	scroll-margin-top: 110px; /* After a redirect to #bz-contact, keep the card below the sticky header. */
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 17px; /* ESTIMATE: labels 100px apart, columns 293 + 17 + 291. */
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-field {
+	grid-column: 1 / -1;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-field.is-half {
+	grid-column: auto;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-label {
+	display: block;
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--bz-navy-deep);
+	font-size: 13px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 20px;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-star {
+	margin-left: 1px;
+	color: var(--bz-contact-star);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-control {
+	display: block;
+	text-overflow: ellipsis; /* A long translated option is cut with an ellipsis in the closed field. */
+	width: 100%;
+	height: 48px; /* ESTIMATE */
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid var(--bz-contact-line);
+	border-radius: var(--bz-radius-button); /* 6px */
+	background: var(--bz-contact-field-bg);
+	color: var(--bz-navy-deep);
+	font: inherit;
+	font-size: 13px; /* ESTIMATE */
+	line-height: 20px;
+	box-sizing: border-box;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-control::placeholder {
+	color: var(--bz-contact-muted);
+	opacity: 1;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) select.bz-contact-control {
+	padding-right: 40px;
+	background-image: url("../img/icons/down-arrow.png");
+	background-position: right 16px center;
+	background-size: 12px 7px;
+	background-repeat: no-repeat;
+	cursor: pointer;
+}
+
+/* Placeholder option ("Select Company Type") shown in the placeholder grey. */
+:is(.page-template-template-contact, .editor-styles-wrapper) select.bz-contact-control:has(option[value=""]:checked) {
+	color: var(--bz-contact-muted);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) select.bz-contact-control option {
+	color: var(--bz-navy-deep);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) textarea.bz-contact-control {
+	height: 87px; /* ESTIMATE */
+	min-height: 87px;
+	padding: 12px 16px;
+	resize: vertical;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-control:hover {
+		border-color: #b9c6d8;
+	}
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-control:focus {
+	border-color: var(--bz-navy);
+	outline: none;
+	background-color: var(--bz-white);
+	box-shadow: 0 0 0 3px rgba(0, 48, 105, 0.15);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-control:focus-visible {
+	outline: 2px solid var(--bz-navy);
+	outline-offset: 1px;
+}
+
+/* Monthly volume: three outlined pill options (Figma: more air around this row). */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-field--radio {
+	padding-bottom: 14px; /* ESTIMATE: next label 104px below this one. */
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-field--radio .bz-contact-label {
+	margin-bottom: 11px; /* ESTIMATE */
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-option {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 35px; /* ESTIMATE */
+	padding: 0 12px 0 10px;
+	border: 1px solid var(--bz-contact-line);
+	border-radius: 999px;
+	background: var(--bz-white);
+	color: var(--bz-navy-deep);
+	font-size: 11.5px; /* ESTIMATE */
+	line-height: 16px;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-option input {
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	accent-color: var(--bz-navy);
+	cursor: pointer;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-option:has(input:checked) {
+	border-color: var(--bz-navy);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-option:has(input:focus-visible) {
+	outline: 2px solid var(--bz-navy);
+	outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-option:hover {
+		border-color: #b9c6d8;
+		background: #f3f7ff;
+	}
+}
+
+/* Errors next to the fields. */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-error {
+	margin: 6px 0 0;
+	color: var(--bz-contact-error);
+	font-size: 12px;
+	line-height: 17px;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-error[hidden] {
+	display: none;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .has-error .bz-contact-control,
+:is(.page-template-template-contact, .editor-styles-wrapper) .has-error .bz-contact-option {
+	border-color: var(--bz-contact-error);
+}
+
+/* Submit: the theme's primary button, full width (Figma 50px tall). */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-actions {
+	display: block;
+	margin: 33px 0 0; /* ESTIMATE */
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-actions .wp-block-button,
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-actions .wp-block-button__link {
+	width: 100%;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-actions .wp-block-button__link {
+	justify-content: center;
+	min-height: 50px; /* ESTIMATE */
+	border: 0;
+	border-radius: var(--bz-radius-button);
+	font-family: inherit;
+	font-size: 13px; /* ESTIMATE */
+}
+
+/* Spam trap: off screen, never shown or announced. */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-hp {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* Success / error message above the form (PROPOSAL: not in Figma). */
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-notice {
+	margin-bottom: 24px;
+	padding: 14px 16px;
+	border-left: 3px solid currentcolor;
+	border-radius: var(--bz-radius-chip);
+	font-size: 14px;
+	line-height: 22px;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-notice.is-success {
+	background: var(--bz-contact-ok-bg);
+	color: var(--bz-contact-ok);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-notice.is-error {
+	background: var(--bz-contact-bad-bg);
+	color: var(--bz-contact-error);
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-notice :is(p, ul) {
+	margin: 0;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-notice ul {
+	margin-top: 6px;
+	padding-left: 18px;
+	font-size: 13px;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-notice a {
+	color: inherit;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-notice:focus {
+	outline: none;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-again {
+	margin: 0;
+	font-size: 14px;
+}
+
+:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-again a {
+	color: var(--bz-navy);
+	font-weight: var(--bz-fw-medium);
+}
+
+/* ===========================================================================
+ * Desktop column at 1440px and wider (same fix as the other pages).
+ * ========================================================================= */
+@media (min-width: 1440px) {
+	.page-template-template-contact .bz-contact-wrap {
+		width: var(--bz-contact-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-contact-wrap)) / 2);
+	}
+}
+
+/* ===========================================================================
+ * Below the desktop. PROPOSAL ONLY (no tablet or mobile frames, D5).
+ * ========================================================================= */
+/* Below 1280px the two columns get too narrow: intro above the form. */
+@media (max-width: 1279px) {
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact {
+		padding: 64px 0;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact__inner {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 40px;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact__intro {
+		max-width: 640px;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-card {
+		max-width: 760px;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact__title {
+		font-size: 44px;
+		line-height: 56px;
+	}
+}
+
+@media (max-width: 1023px) {
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact {
+		padding: 56px 0;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact__title {
+		font-size: 36px;
+		line-height: 46px;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact {
+		padding: 44px 0 48px;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact .bz-contact__title {
+		margin-top: 18px;
+		font-size: 30px;
+		line-height: 38px;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-card {
+		padding: 24px 20px;
+	}
+
+	/* One field per row. */
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-grid {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 20px;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-field.is-half {
+		grid-column: 1 / -1;
+	}
+
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-option {
+		width: 100%;
+	}
+
+	/* 16px text in fields: stops iOS from zooming in on focus. */
+	:is(.page-template-template-contact, .editor-styles-wrapper) .bz-contact-control {
+		font-size: 16px;
+	}
+}

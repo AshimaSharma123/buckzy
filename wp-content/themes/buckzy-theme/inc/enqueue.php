@@ -69,6 +69,18 @@ function buckzy_enqueue_assets() {
 		buckzy_asset_version( '/assets/css/components.css' )
 	);
 
+	// Stats strip counter (every page with the strip; nothing happens elsewhere).
+	wp_enqueue_script(
+		'buckzy-stats',
+		BUCKZY_URI . '/assets/js/stats.js',
+		array(),
+		buckzy_asset_version( '/assets/js/stats.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
 	// Header menu button (small screens).
 	wp_enqueue_script(
 		'buckzy-header',
@@ -99,6 +111,18 @@ function buckzy_enqueue_home_assets() {
 		buckzy_asset_version( '/assets/css/home.css' )
 	);
 
+	// Hero image slider (no dependencies, deferred). The stats counter is in stats.js (all pages).
+	wp_enqueue_script(
+		'buckzy-home',
+		BUCKZY_URI . '/assets/js/home.js',
+		array(),
+		buckzy_asset_version( '/assets/js/home.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
 	// Hero background is a CSS image. Use the 2x export on high-density
 	// screens once assets/img/home/hero-background@2x.png exists.
 	$hero_2x = buckzy_theme_image_2x_url( '/assets/img/home/hero-background.png' );
@@ -115,3 +139,154 @@ function buckzy_enqueue_home_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_home_assets' );
+
+/**
+ * Product page section styles. Loaded only on pages that use the
+ * "Product page" template, so the homepage and other pages are not affected.
+ */
+function buckzy_enqueue_product_assets() {
+	if ( ! is_page_template( 'templates/template-product.php' ) ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'buckzy-product',
+		BUCKZY_URI . '/assets/css/product.css',
+		array( 'buckzy-components' ),
+		buckzy_asset_version( '/assets/css/product.css' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_product_assets' );
+
+/**
+ * Industry Solutions page section styles. Loaded only on pages that use the
+ * "Industry Solutions page" template, so the homepage, the Product page and
+ * other pages are not affected.
+ */
+function buckzy_enqueue_industry_assets() {
+	if ( ! is_page_template( 'templates/template-industry.php' ) ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'buckzy-industry',
+		BUCKZY_URI . '/assets/css/industry.css',
+		array( 'buckzy-components' ),
+		buckzy_asset_version( '/assets/css/industry.css' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_industry_assets' );
+
+/**
+ * About Us page section styles. Loaded only on pages that use the "About Us
+ * page" template, so the homepage, the Product and Industry pages and other
+ * pages are not affected.
+ */
+function buckzy_enqueue_about_assets() {
+	if ( ! is_page_template( 'templates/template-about.php' ) ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'buckzy-about',
+		BUCKZY_URI . '/assets/css/about.css',
+		array( 'buckzy-components' ),
+		buckzy_asset_version( '/assets/css/about.css' )
+	);
+
+	// Leadership team slider (no dependencies, deferred).
+	wp_enqueue_script(
+		'buckzy-about',
+		BUCKZY_URI . '/assets/js/about.js',
+		array(),
+		buckzy_asset_version( '/assets/js/about.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_about_assets' );
+
+/**
+ * Contact Us page styles and the optional inline form validation. Loaded only
+ * with the "Contact Us page" template.
+ */
+function buckzy_enqueue_contact_assets() {
+	if ( ! is_page_template( 'templates/template-contact.php' ) ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'buckzy-contact',
+		BUCKZY_URI . '/assets/css/contact.css',
+		array( 'buckzy-components' ),
+		buckzy_asset_version( '/assets/css/contact.css' )
+	);
+
+	wp_enqueue_script(
+		'buckzy-contact',
+		BUCKZY_URI . '/assets/js/contact.js',
+		array(),
+		buckzy_asset_version( '/assets/js/contact.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_contact_assets' );
+
+/**
+ * FAQ page styles and the accordion script. Loaded only with the "FAQ page"
+ * template.
+ */
+function buckzy_enqueue_faq_assets() {
+	if ( ! is_page_template( 'templates/template-faq.php' ) ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'buckzy-faq',
+		BUCKZY_URI . '/assets/css/faq.css',
+		array( 'buckzy-components' ),
+		buckzy_asset_version( '/assets/css/faq.css' )
+	);
+
+	wp_enqueue_script(
+		'buckzy-faq',
+		BUCKZY_URI . '/assets/js/faq.js',
+		array(),
+		buckzy_asset_version( '/assets/js/faq.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_faq_assets' );
+
+/**
+ * Newsletter band styles (reusable pattern buckzy/newsletter-band). Loaded on
+ * the About Us template, and on any other single page or post whose content
+ * contains the band (for example a future Blogs page), so pages without the
+ * band are not affected.
+ */
+function buckzy_enqueue_newsletter_assets() {
+	$load = is_page_template( 'templates/template-about.php' );
+	if ( ! $load && is_singular() ) {
+		$post = get_queried_object();
+		$load = $post instanceof WP_Post && false !== strpos( (string) $post->post_content, 'bz-newsletter' );
+	}
+	if ( ! $load ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'buckzy-newsletter',
+		BUCKZY_URI . '/assets/css/newsletter.css',
+		array( 'buckzy-components' ),
+		buckzy_asset_version( '/assets/css/newsletter.css' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'buckzy_enqueue_newsletter_assets' );

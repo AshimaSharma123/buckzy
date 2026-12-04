@@ -4,8 +4,11 @@
  *
  * Structure follows the Figma Final header (89px bar): logo, primary menu,
  * language indicator, then the two button links. All links come from WordPress
- * menus. Dropdown or mega-menu panels are NOT built: the design for them does
- * not exist yet (decision D4), so only top-level items render.
+ * menus. Primary menu items with child items open a dropdown (up to three
+ * levels); an item with the CSS class "bz-mega" (Appearance > Menus > Screen
+ * Options > CSS Classes) opens a wide multi-column panel instead. The dropdown
+ * look is a PROPOSAL: Figma has no dropdown design (decisions D4, D13, D34).
+ * Toggle buttons and keyboard handling: inc/template-tags.php, assets/js/header.js.
  *
  * @package Buckzy
  */
@@ -29,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endif; ?>
 		</div>
 
-		<?php /* Shown below 1024px only (components.css); assets/js/header.js opens the menu panel. */ ?>
+		<?php /* Shown below 1280px only (components.css); assets/js/header.js opens the menu panel. */ ?>
 		<button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav site-actions" aria-label="<?php esc_attr_e( 'Menu', 'buckzy' ); ?>">
 			<span class="site-header__toggle-bar" aria-hidden="true"></span>
 			<span class="site-header__toggle-bar" aria-hidden="true"></span>
@@ -43,7 +46,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					'theme_location' => 'primary',
 					'container'      => false,
 					'menu_class'     => 'site-nav__list',
-					'depth'          => 1,
+					'depth'          => 3,
 					'fallback_cb'    => false,
 				)
 			);

@@ -1,0 +1,82 @@
+/*
+ * News page (template "News page", inc/news.php). Loaded only there, after
+ * blog.css, whose hero, card grid and pagination it reuses (body class
+ * bz-blog-screen). Only what differs from the Blog listing is here.
+ * No Figma frame exists: all values are PROPOSAL, following the Blog.
+ */
+
+/* Intro (page content): heading + paragraph, same look as the Blog's section heading and hero text. */
+.bz-news-screen .bz-news-intro {
+	max-width: 760px;
+	margin: 0 0 48px;
+}
+
+.bz-news-screen .bz-news-intro > * {
+	margin: 0;
+}
+
+.bz-news-screen .bz-news-intro h2 {
+	color: var(--bz-navy-deep);
+	font-size: 40px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 52px;
+}
+
+.bz-news-screen .bz-news-intro p {
+	margin-top: 14px;
+	color: var(--bz-blog-text);
+	font-size: 16px;
+	line-height: 26px;
+}
+
+/* The source images are all 2:1 and carry their own headline text, so the box is 2:1 (the Blog's 422 x 254 would crop it). */
+.bz-news-screen .bz-news-card .bz-blog-card__media {
+	aspect-ratio: 2 / 1;
+}
+
+/* Blog cards have category pills above the title; News cards do not, so the title gets its own gap. */
+.bz-news-screen .bz-news-card .bz-blog-card__title {
+	margin-top: 22px;
+	overflow-wrap: anywhere;
+}
+
+.bz-news-screen .bz-news-card__excerpt {
+	margin: 10px 0 0;
+	color: var(--bz-blog-text);
+	font-size: var(--wp--preset--font-size--base); /* 15px */
+	line-height: 24px;
+	overflow-wrap: anywhere;
+
+	/* Description: at most 3 lines on the card; the full text stays in the page source. */
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+}
+
+.bz-news-screen .bz-news-card__more {
+	margin-top: 14px;
+}
+
+@media (max-width: 1023px) {
+	.bz-news-screen .bz-news-intro {
+		margin-bottom: 36px;
+	}
+
+	.bz-news-screen .bz-news-intro h2 {
+		font-size: 32px;
+		line-height: 42px;
+	}
+}
+
+@media (max-width: 767px) {
+	.bz-news-screen .bz-news-intro h2 {
+		font-size: 28px;
+		line-height: 36px;
+	}
+
+	.bz-news-screen .bz-news-card .bz-blog-card__title {
+		margin-top: 18px;
+	}
+}

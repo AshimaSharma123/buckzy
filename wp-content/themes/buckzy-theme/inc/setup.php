@@ -40,6 +40,17 @@ function buckzy_setup() {
 			'assets/css/base.css',
 			'assets/css/components.css',
 			'assets/css/home.css',
+			'assets/css/product.css',
+			'assets/css/industry.css',
+			'assets/css/about.css',
+			'assets/css/newsletter.css',
+			'assets/css/contact.css',
+			'assets/css/product-detail.css',
+			'assets/css/global-accounts.css',
+			'assets/css/stablecoins.css',
+			'assets/css/fx-treasury.css',
+			'assets/css/card-issuing.css',
+			'assets/css/faq.css',
 		)
 	);
 }

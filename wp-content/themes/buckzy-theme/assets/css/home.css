@@ -17,6 +17,7 @@
 	--bz-chip-bg: #e5eaef; /* VERIFIED: sampled. */
 	--bz-chip-bg-soft: #eff2f5; /* VERIFIED: sampled. */
 	--bz-pink: #f9f1f7; /* VERIFIED: sampled. */
+	--bz-chip-hover: #d6e2f0; /* PROPOSAL: hover fill for clickable chips (no Figma hover state). */
 }
 
 /* ---------------------------------------------------------------------------
@@ -155,7 +156,7 @@
  * ------------------------------------------------------------------------- */
 :is(.home, .editor-styles-wrapper) .bz-hero {
 	position: relative;
-	height: 565px; /* 564px band (VERIFIED) + 1px divider line (Figma Line 2/3). */
+	min-height: 565px; /* 564px band (VERIFIED) + 1px divider line (Figma Line 2/3); grows if translated text needs more room. */
 	overflow: hidden;
 	border-bottom: 1px solid var(--bz-divider); /* ESTIMATE: line colour not in cached data. */
 	/* Original hero background (1440x564, Figma "image 8" / overlay / mask composite).
@@ -168,9 +169,9 @@
 :is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__inner {
 	position: relative;
 	width: min(var(--bz-home-wrap), 100% - (2 * var(--bz-gutter)));
-	height: 100%;
 	margin-inline: auto;
-	padding-top: 135px; /* ESTIMATE: eyebrow top measured from the render (y 224 of the frame). */
+	padding-top: 135px;
+	padding-bottom: 24px; /* ESTIMATE: eyebrow top measured from the render (y 224 of the frame). */
 }
 
 :is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__text {
@@ -235,6 +236,175 @@
 	background: none;
 }
 
+/* Hero slider (assets/js/home.js). Each .bz-hero-slide holds a whole slide:
+   text (eyebrow, heading, CTA) and image (.bz-hero__media, the hex slot
+   above). The slider is a one-column grid; slides are display: contents, so
+   every slide's text sits in the same cell (row 1), the arrow chips stay in
+   row 2 and each image keeps the slot's Figma position (absolute on desktop,
+   row 3 on tablet). Hidden slides keep their space, so changing slides never
+   moves the layout. Without JavaScript only slide 1 shows.
+   Transition: a real horizontal slide (see below), text and image together. */
+.home .bz-hero .bz-hero-slider {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.home .bz-hero .bz-hero-slide {
+	display: contents;
+}
+
+.home .bz-hero .bz-hero-slide > .bz-hero__text {
+	grid-row: 1;
+	grid-column: 1;
+}
+
+.home .bz-hero .bz-hero-slider > .bz-hero__chips {
+	grid-row: 2;
+	grid-column: 1;
+}
+
+.home .bz-hero .bz-hero-slide ~ .bz-hero-slide > * {
+	visibility: hidden; /* No JavaScript: only slide 1 shows. */
+}
+
+/* Horizontal slide (assets/js/home.js sets the state classes). A slide's text
+   and image are moved by the same transform, duration and easing, so they always
+   travel together. Parked slides wait one full hero width to the right
+   (default) or to the left (.is-before); .bz-hero clips the overflow. The
+   active slide sits at 0. Forward: the old slide leaves left, the new one comes
+   in from the right; backward is the mirror. .is-snap repositions a slide
+   without animating, so the incoming slide starts on the correct side. */
+.home .bz-hero .bz-hero-slider.is-ready {
+	--bz-slide-distance: 100vw;
+	--bz-slide-time: 0.75s;
+}
+
+.home .bz-hero .bz-hero-slider.is-ready .bz-hero-slide > * {
+	visibility: hidden;
+	transform: translate3d(var(--bz-slide-distance), 0, 0);
+	transition: transform var(--bz-slide-time) cubic-bezier(0.65, 0, 0.35, 1), visibility 0s linear var(--bz-slide-time);
+	will-change: transform;
+}
+
+.home .bz-hero .bz-hero-slider.is-ready .bz-hero-slide.is-before > * {
+	transform: translate3d(calc(var(--bz-slide-distance) * -1), 0, 0);
+}
+
+.home .bz-hero .bz-hero-slider.is-ready .bz-hero-slide.is-active > * {
+	visibility: visible;
+	transform: none;
+	transition: transform var(--bz-slide-time) cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
+}
+
+.home .bz-hero .bz-hero-slider.is-ready .bz-hero-slide.is-snap > * {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	/* Reduced motion: no travel; the slide changes instantly (and does not autoplay). */
+	.home .bz-hero .bz-hero-slider.is-ready .bz-hero-slide > *,
+	.home .bz-hero .bz-hero-slider.is-ready .bz-hero-slide.is-active > * {
+		transform: none;
+		transition: none;
+	}
+}
+
+/* Slides waiting for their approved image: labelled placeholder, same box. */
+:is(.home, .editor-styles-wrapper) .bz-hero .bz-hero__media:not(:has(img)) {
+	border-radius: var(--bz-radius-panel);
+}
+
+/* Block editor: slides one under another (each with its image on the right). */
+.editor-styles-wrapper .bz-hero {
+	height: auto;
+}
+
+.editor-styles-wrapper .bz-hero .bz-hero-slide {
+	position: relative;
+	min-height: 532px;
+	margin-bottom: 24px;
+	border-bottom: 1px dashed rgba(100, 119, 144, 0.55);
+}
+
+.editor-styles-wrapper .bz-hero .bz-hero-slide .bz-hero__media {
+	top: 0;
+}
+
+/* Hero arrow chips become <button>s once the slider script runs. */
+.home .bz-chip--button {
+	padding: 0;
+	border: 0;
+	font: inherit;
+	cursor: pointer;
+	transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home .bz-chip--button::before {
+	transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.home .bz-chip--button:hover {
+		background: var(--bz-chip-hover);
+		box-shadow: inset 0 0 0 1px rgba(0, 48, 105, 0.25);
+	}
+
+	.home .bz-chip--button:hover::before {
+		opacity: 1;
+	}
+}
+
+.home .bz-chip--button:active {
+	background: var(--bz-chip-hover);
+}
+
+/* ---------------------------------------------------------------------------
+ * Linked cards: Payments Network card and product tiles link to the Products
+ * page through their title; the link is stretched over the whole card. Hover
+ * (pointer devices only) lifts the shadow and highlights the arrow chip;
+ * nothing changes size or position.
+ * ------------------------------------------------------------------------- */
+:is(.home, .editor-styles-wrapper) :is(.bz-net__title, .bz-tile__title) a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.home :is(.bz-net__title, .bz-tile__title) a::after {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.home :is(.bz-net__title, .bz-tile__title) a:focus-visible {
+	outline: 0;
+}
+
+.home :is(.bz-net, .bz-tile) {
+	transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.home :is(.bz-net, .bz-tile) > .bz-chip {
+	transition: background-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.home :is(.bz-net, .bz-tile):has(> * a[href]):hover {
+		border-color: rgba(0, 48, 105, 0.16);
+		box-shadow: 0 12px 32px rgba(0, 34, 74, 0.09);
+	}
+
+	.home :is(.bz-net, .bz-tile):has(> * a[href]):hover > .bz-chip {
+		background: var(--bz-chip-hover);
+	}
+}
+
+.home :is(.bz-net, .bz-tile):has(a:focus-visible) {
+	outline: 2px solid var(--bz-navy);
+	outline-offset: 2px;
+}
+
 /* ---------------------------------------------------------------------------
  * 2a. Tinted band start + Global Payments Network card (y 654-1482)
  * ------------------------------------------------------------------------- */
@@ -253,7 +423,8 @@
 :is(.home, .editor-styles-wrapper) .bz-net {
 	position: relative;
 	width: min(1296px, 100%); /* VERIFIED */
-	height: 621px; /* VERIFIED */
+	min-height: 621px; /* VERIFIED; grows with translated text. */
+	padding-bottom: 30px;
 	margin-inline: auto;
 	overflow: hidden;
 	border: 1px solid #f2f1f4; /* ESTIMATE: sampled colour. */
@@ -293,15 +464,15 @@
 
 :is(.home, .editor-styles-wrapper) .bz-net .bz-net-row {
 	position: relative;
-	height: 96px; /* VERIFIED */
-	padding: 17px 1px 0 63px;
+	min-height: 96px; /* VERIFIED; grows with translated text. */
+	padding: 17px 1px 12px 63px;
 	border-radius: var(--bz-radius-panel); /* ESTIMATE */
 	background: var(--bz-white);
 	box-shadow: 0 1px 8px rgba(0, 34, 74, 0.06); /* ESTIMATE */
 }
 
 :is(.home, .editor-styles-wrapper) .bz-net .bz-net-row:first-child {
-	height: 100px; /* VERIFIED */
+	min-height: 100px; /* VERIFIED */
 	margin-bottom: 1px;
 }
 
@@ -379,14 +550,14 @@
 :is(.home, .editor-styles-wrapper) .bz-tiles__row--two {
 	grid-template-columns: 637px 637px; /* VERIFIED */
 	column-gap: 24px; /* VERIFIED: 708 -> 732. */
-	height: 306px; /* VERIFIED */
+	min-height: 306px; /* VERIFIED; grows with translated text. */
 	margin-bottom: 20px; /* VERIFIED: 1808 -> 1828. */
 }
 
 :is(.home, .editor-styles-wrapper) .bz-tiles__row--three {
 	grid-template-columns: 419px 419px 420px; /* VERIFIED */
 	column-gap: 20px; /* VERIFIED */
-	height: 451px; /* VERIFIED */
+	min-height: 451px; /* VERIFIED; grows with translated text. */
 }
 
 :is(.home, .editor-styles-wrapper) .bz-tile {
@@ -444,17 +615,17 @@
 }
 
 :is(.home, .editor-styles-wrapper) .bz-tile--stable {
-	--bz-tx: 25px; --bz-ty: 39px; --bz-tw: 196px; --bz-dw: 307px; --bz-gap: 7px;
+	--bz-tx: 25px; --bz-ty: 39px; --bz-tw: 196px; --bz-dw: 307px; --bz-gap: 7px; --bz-st: 175px; --bz-sl: 55px;
 	background-image: radial-gradient(ellipse 212px 224px at 390px -62px, var(--bz-pink), rgba(249, 241, 247, 0) 100%);
 }
 
 :is(.home, .editor-styles-wrapper) .bz-tile--fx {
-	--bz-tx: 19px; --bz-ty: 40px; --bz-tw: 260px; --bz-dw: 322px; --bz-gap: 7px;
+	--bz-tx: 19px; --bz-ty: 40px; --bz-tw: 260px; --bz-dw: 322px; --bz-gap: 7px; --bz-st: 166px; --bz-sl: 66px;
 	background-image: radial-gradient(ellipse 190px 190px at 358px -93px, var(--bz-pink), rgba(249, 241, 247, 0) 100%);
 }
 
 :is(.home, .editor-styles-wrapper) .bz-tile--card {
-	--bz-tx: 17px; --bz-ty: 38px; --bz-tw: 280px; --bz-dw: 313px; --bz-gap: 8px;
+	--bz-tx: 17px; --bz-ty: 38px; --bz-tw: 280px; --bz-dw: 313px; --bz-gap: 8px; --bz-st: 167px; --bz-sl: 62px;
 	background-image: radial-gradient(ellipse 185px 185px at 369px -15px, var(--bz-pink), rgba(249, 241, 247, 0) 100%);
 }
 
@@ -464,6 +635,45 @@
 :is(.home, .editor-styles-wrapper) .bz-slot--tile-stable { left: 55px; top: 175px; width: 308px; height: 250px; } /* 308px: exported asset width, so it is drawn 1:1 instead of scaled to 307. */
 :is(.home, .editor-styles-wrapper) .bz-slot--tile-fx { left: 66px; top: 166px; width: 274px; height: 242px; }
 :is(.home, .editor-styles-wrapper) .bz-slot--tile-card { left: 62px; top: 167px; width: 294px; height: 261px; }
+
+/* Three-up tiles (1280px and up): the illustration follows the text in the flow
+   instead of sitting at a fixed offset. --bz-st is the Figma offset of the
+   illustration from the tile top and --bz-sl its left offset: the text block is
+   at least that tall, so the picture sits exactly where Figma has it, and a
+   longer translated title or description pushes it down instead of running
+   into it. Below 1280px the tiles already stack (text, then picture). */
+@media (min-width: 1280px) {
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--two .bz-tile .bz-tile__body {
+		padding-bottom: 24px; /* A longer translation keeps clear of the tile's bottom edge. */
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three .bz-tile {
+		display: flex;
+		flex-direction: column;
+		padding-bottom: 21px; /* Figma gap under the picture (tile 451px, text block 175px, picture ~253px, 2px border); keeps a long translation from running the picture into the card's bottom edge. */
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three .bz-tile .bz-tile__body {
+		min-height: var(--bz-st);
+		padding-bottom: 12px;
+	}
+
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three .bz-tile .bz-slot {
+		position: relative;
+		top: auto;
+		left: auto;
+		flex: none;
+		max-width: 100%;
+		margin-left: var(--bz-sl);
+		transform: none;
+	}
+}
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+	:is(.home, .editor-styles-wrapper) .bz-tiles__row--three .bz-tile .bz-slot {
+		margin-inline: auto;
+	}
+}
 
 /* ---------------------------------------------------------------------------
  * 3. API / Portal (y 2369-3108; heading y2454, cards y2536, 487px tall)
@@ -485,8 +695,8 @@
 
 :is(.home, .editor-styles-wrapper) .bz-feature {
 	position: relative;
-	height: 487px; /* VERIFIED */
-	padding: 30px 32px 0; /* VERIFIED: text frame at (32,30). */
+	min-height: 487px; /* VERIFIED; grows with translated text. */
+	padding: 30px 32px 28px; /* VERIFIED: text frame at (32,30); 28px below the screenshot. */
 	border-radius: var(--bz-radius-card); /* ESTIMATE */
 	background: #f5f5f7; /* VERIFIED: sampled. */
 }
@@ -508,19 +718,23 @@
 }
 
 :is(.home, .editor-styles-wrapper) .bz-feature .bz-slot {
-	top: 178px; /* VERIFIED */
-	left: 33px; /* VERIFIED */
+	/* In the text flow (not absolute), so a longer translated description pushes
+	   the screenshot down instead of running into it. 178px / 33px in Figma =
+	   the text block's end + 31px, +1px inside the card padding. */
+	position: static;
+	margin: 31px 0 0 1px;
 	width: 571px; /* VERIFIED */
-	height: 279px; /* VERIFIED */
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 571 / 279; /* VERIFIED: 279px tall at 571px wide. */
 	border-radius: var(--bz-radius-panel); /* ESTIMATE */
 	background-color: #e1e8fc; /* VERIFIED: sampled. */
 }
 
 :is(.home, .editor-styles-wrapper) .bz-feature--portal .bz-slot {
-	left: 31px;
+	margin: 30px 0 0 -1px; /* VERIFIED: 177px / 31px. */
 	width: 575px;
-	height: 282px;
-	top: 177px; /* VERIFIED */
+	aspect-ratio: 575 / 282;
 }
 
 /* The exported screenshots (571x279, 575x282) include their own light panel
@@ -538,6 +752,7 @@
 	position: relative;
 	min-height: 893px; /* VERIFIED */
 	padding-top: 85px; /* VERIFIED: heading at y3193. */
+	padding-bottom: 48px; /* Room under the last row when translated text makes the grid taller. */
 	overflow: hidden;
 	/* Sampled from the Figma render on a 7x6 grid: darkest top-left (#1b3566),
 	   lightest bottom-right (#19438d), so the fall-off is diagonal, not top-to-bottom. */
@@ -547,7 +762,7 @@
 :is(.home, .editor-styles-wrapper) .bz-industries .bz-ind-grid {
 	display: grid;
 	grid-template-columns: 456px 456px 340px; /* VERIFIED: item x 88/544/1000. */
-	grid-template-rows: 224px 210px auto; /* VERIFIED: icon tops 3324/3548, row-3 titles at 3810. */
+	grid-template-rows: minmax(224px, auto) minmax(210px, auto) auto; /* VERIFIED: icon tops 3324/3548, row-3 titles at 3810. */
 	margin: 27px 0 0 17px; /* VERIFIED: heading bottom 3297 -> icons 3324; x88 vs 71. */
 }
 
@@ -610,21 +825,82 @@
 :is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(8) { --bz-iw: 332px; }
 :is(.home, .editor-styles-wrapper) .bz-ind-item:nth-child(9) { --bz-iw: 332px; }
 
-/* Default highlighted state seen in Figma (Frame 1116607435, 358x184). No hover behaviour. */
-:is(.home, .editor-styles-wrapper) .bz-ind-item--active::before {
+/* Highlight card (Figma Frame 1116607435, 358x184, drawn on Corporates in the
+   design; reference screenshot 8l2FvYwQNj3h). Shown only on the one item under
+   the pointer, or the item whose link has keyboard focus; every other item
+   stays plain. Touch screens get no hover state (it would stay stuck on after
+   a tap). The card geometry is shared with the item's stretched link
+   (custom properties, overridden in the responsive blocks below). */
+:is(.home, .editor-styles-wrapper) .bz-ind-item {
+	--bz-card-top: -12px; /* VERIFIED: card y3536 vs icon top 3548. */
+	--bz-card-left: -17px; /* VERIFIED: card x70 vs item x87. */
+	--bz-card-width: 358px; /* VERIFIED */
+	--bz-card-bottom: -12px; /* Same as the top offset, so the card wraps its content evenly and never reaches the next row (gap fix, 2026-11-30). */
+	align-self: start; /* Item is as tall as its content, so the card fits every description length. */
+}
+
+/* Desktop grid (1440px and up): rows are minimum heights, so a longer translated
+   description needs space below it. The padding keeps clear of the next row; the
+   hover card's bottom offset is reduced by the same amount, so the card keeps its
+   Figma size. */
+@media (min-width: 1440px) {
+	:is(.home, .editor-styles-wrapper) .bz-ind-item {
+		padding-bottom: 28px;
+		--bz-card-bottom: 16px; /* -12px card overhang + 28px padding. */
+	}
+}
+
+:is(.home, .editor-styles-wrapper) .bz-ind-item::before {
 	content: "";
 	position: absolute;
 	z-index: -1;
-	top: -12px; /* VERIFIED: card y3536 vs icon top 3548. */
-	left: -17px; /* VERIFIED: card x70 vs item x87. */
-	width: 358px; /* VERIFIED */
-	height: 184px; /* VERIFIED */
-	/* Figma render: no lighter fill (inside samples #19386f-#1a3a77 = the band
-	   colour), a thin sky-blue stroke and a soft sky-blue outer glow. */
+	top: var(--bz-card-top);
+	bottom: var(--bz-card-bottom);
+	left: var(--bz-card-left);
+	width: var(--bz-card-width);
+	/* Figma render: a thin sky-blue stroke and a soft sky-blue outer glow, with a
+	   very light lift of the fill (reference screenshot). */
 	border: 1px solid rgba(17, 163, 227, 0.85); /* --bz-sky-glow #11a3e3 */
 	border-radius: var(--bz-radius-panel);
-	background: transparent;
+	background: rgba(255, 255, 255, 0.03);
 	box-shadow: 0 0 12.6px 0 rgba(17, 163, 227, 0.35); /* --bz-glow-highlight, softened to match the render. */
+	opacity: 0;
+	transition: opacity 0.25s ease, box-shadow 0.25s ease;
+	pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.home .bz-ind-item:hover::before {
+		opacity: 1;
+	}
+}
+
+.home .bz-ind-item:has(a:focus-visible)::before {
+	opacity: 1;
+	outline: 2px solid var(--bz-white);
+	outline-offset: 2px;
+}
+
+/* Item title links to its section on the Industries page; the link covers the
+   whole card area, so the full card is clickable. */
+:is(.home, .editor-styles-wrapper) .bz-ind-item .bz-ind-item__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.home .bz-ind-item .bz-ind-item__title a::after {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	top: var(--bz-card-top);
+	bottom: var(--bz-card-bottom);
+	left: var(--bz-card-left);
+	width: var(--bz-card-width);
+	border-radius: var(--bz-radius-panel);
+}
+
+.home .bz-ind-item .bz-ind-item__title a:focus-visible {
+	outline: 0; /* The card outline above marks focus instead. */
 }
 
 :is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector {
@@ -832,10 +1108,8 @@
 		max-width: min(var(--bz-iw, 310px), 100%);
 	}
 
-	:is(.home, .editor-styles-wrapper) .bz-ind-item--active::before {
-		bottom: -28px;
-		width: min(358px, calc(100% + 34px));
-		height: auto;
+	:is(.home, .editor-styles-wrapper) .bz-ind-item {
+		--bz-card-width: min(358px, calc(100% + 34px));
 	}
 
 	:is(.home, .editor-styles-wrapper) .bz-industries .bz-slot--ind-vector:has(img) {
@@ -932,6 +1206,12 @@
 		align-self: center;
 		width: min(380px, 100%);
 		margin-top: 32px;
+	}
+
+	.home .bz-hero .bz-hero-slide > .bz-hero__media {
+		grid-row: 3;
+		grid-column: 1;
+		justify-self: center;
 	}
 
 	/* Section spacing 85px -> 64px. */
@@ -1086,8 +1366,17 @@
 		margin-left: 0;
 	}
 
-	:is(.home, .editor-styles-wrapper) .bz-ind-item--active::before {
-		left: -12px;
-		width: calc(100% + 24px);
+	:is(.home, .editor-styles-wrapper) .bz-ind-item {
+		--bz-card-left: -12px;
+		--bz-card-width: calc(100% + 24px);
+	}
+
+	/* Reference screenshot 1SN_MdWMM7QW: the hero image area (hex graphic) is
+	   not shown on mobile, and the arrow chips are hidden with it (approved
+	   2026-11-30). Each slide's text and button stay; slides change by swipe
+	   and autoplay (assets/js/home.js). */
+	.home .bz-hero .bz-slot--hero-hex,
+	.home .bz-hero .bz-hero__chips {
+		display: none;
 	}
 }

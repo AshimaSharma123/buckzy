@@ -1,0 +1,852 @@
+/*
+ * About Us page sections (Stage 5). Loaded only on pages that use the
+ * "About Us page" template (templates/template-about.php, see inc/enqueue.php)
+ * and in the block editor.
+ *
+ * Source: Figma "Buckzy (Copy)" > Final > "About Us" (1296:5370), 1440 x 5736.
+ * The Figma file could only be viewed, not inspected (no edit or Dev Mode
+ * access): every value below was measured from 50% and 100% zoom renders and
+ * is an ESTIMATE (about +/-4px) unless it is marked otherwise. y values are
+ * positions in the 1440px frame. See docs/ABOUT-IMPLEMENTATION.md.
+ *
+ * Every selector is scoped to the template body class or the editor canvas,
+ * and every class is prefixed bz-about-, so the homepage, the Product and
+ * Industry pages and other templates are not affected. The newsletter band is
+ * a reusable component with its own file (newsletter.css, prefix bz-newsletter).
+ *
+ * Image and icon slots (.bz-about-slot) are labelled placeholders at the
+ * Figma size until the exports are supplied. To use an export: add the file
+ * to assets/img/about/ (new pages then get an Image block), or on an existing
+ * page delete the PLACEHOLDER paragraph and add an Image block inside the same
+ * group. No CSS change is needed.
+ *
+ * Breakpoints follow the theme (tokens.css, components.css, product.css, industry.css):
+ *   1440 and up  Figma desktop (column held at the Figma width)
+ *   1280-1439    same composition, fluid (nothing wider than the screen)
+ *   1024-1279    PROPOSAL: the two four-card grids go to two columns
+ *    768-1023    tablet PROPOSAL: other grids go to two columns, split rows stack
+ *       < 768    mobile PROPOSAL: single column, smaller headings
+ */
+
+:is(.page-template-template-about, .editor-styles-wrapper) {
+	--bz-about-wrap: 1294px; /* ESTIMATE: content spans x 72-1366, as on the Product and Industry pages. */
+	--bz-about-text: #62686d; /* ESTIMATE: body grey, same value as the Product and Industry pages (D25). */
+	--bz-about-tint: #f3f6ff; /* ESTIMATE: sampled hero, Vision/Mission and Join bands (same as Industry --tint-blue). */
+	--bz-about-card-bg: #f3f7ff; /* ESTIMATE: sampled Powering card fill. */
+	--bz-about-card-border: #e4e9f2; /* ESTIMATE: sampled card outline. */
+	--bz-about-eyebrow: #2f56a6; /* ESTIMATE: sampled "OUR VISION" / "OUR MISSION" blue. */
+	--bz-about-pill-bg: #dfe8f9; /* ESTIMATE: sampled. */
+	--bz-about-pill-dot: #2c55be; /* ESTIMATE: sampled. */
+	--bz-about-tile: #e2f0fd; /* ESTIMATE: sampled Join icon square. */
+	--bz-about-photo-bg: #dee2eb; /* ESTIMATE: sampled portrait background. */
+	--bz-about-arrow-bg: #dce0e8; /* ESTIMATE: sampled carousel arrow square. */
+	--bz-about-badge: #1c73fe; /* ESTIMATE: sampled "Head Quarters" badge. */
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared pieces
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-wrap {
+	position: relative;
+	width: min(var(--bz-about-wrap), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-hero, .bz-about-powering, .bz-about-story, .bz-about-leaders, .bz-about-licensed, .bz-about-join) {
+	margin: 0;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-hero, .bz-about-powering, .bz-about-story, .bz-about-leaders, .bz-about-licensed, .bz-about-join) :is(h1, h2, h3, p) {
+	margin: 0;
+}
+
+/* Layout groups: no block-gap margins from the flow layout. */
+:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-split-head, .bz-about-split-head__text, .bz-about-story__text, .bz-about-leaders__head) {
+	margin: 0;
+}
+
+/* Section headings: 40px with the -5% tracking used by the other section headings (D18). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-title {
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE: tuned on line widths. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.3; /* 52px pitch. ESTIMATE */
+	letter-spacing: -0.05em;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-text {
+	color: var(--bz-about-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 26px; /* ESTIMATE */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-text + .bz-about-text {
+	margin-top: 16px; /* ESTIMATE: Join intro paragraphs. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-eyebrow {
+	color: var(--bz-about-eyebrow);
+	font-size: var(--wp--preset--font-size--xs); /* 13px. ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 18px;
+	letter-spacing: 0.02em; /* ESTIMATE */
+}
+
+/* Heading on the left, text column on the right (Powering, Join Buckzy). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-split-head {
+	display: grid;
+	/* Proportional, so both columns shrink together below 1440px. At 1294px:
+	   Powering 627 + 40 + 627 (text from x ~738), Join 777 + 40 + 477. */
+	grid-template-columns: minmax(0, 1fr) minmax(0, var(--bz-about-split-text, 1fr));
+	column-gap: 40px;
+	align-items: start;
+}
+
+/* Image and icon placeholders (same look as the Product and Industry page slots). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	overflow: hidden;
+	border: 1px dashed rgba(100, 119, 144, 0.55);
+	background: repeating-linear-gradient(135deg, rgba(100, 119, 144, 0.08) 0 8px, rgba(100, 119, 144, 0.16) 8px 16px);
+	text-align: center;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot .bz-about-slot__label {
+	max-width: 100%;
+	margin: 0;
+	padding: 8px;
+	color: var(--bz-slate);
+	font-size: 11px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.35;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot:has(img) {
+	border: 0;
+	background: none;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot :is(.wp-block-image, figure) {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Icon and flag slots: the glyph keeps its own size (2x exports drawn at half size). */
+:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-slot--icon, .bz-about-slot--flag) img {
+	object-fit: scale-down;
+}
+
+/* Small slots: the placeholder text is a hint only, kept legible but tiny. */
+:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-slot--icon, .bz-about-slot--flag) .bz-about-slot__label {
+	padding: 1px;
+	font-size: 5px;
+	line-height: 1.1;
+	overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Hero (y 89-526)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero {
+	padding: 66px 0 90px; /* ESTIMATE: pill top y 155; last intro line ends ~436. */
+	background: var(--bz-about-tint);
+	text-align: center;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero .bz-about-pill {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	width: fit-content;
+	height: 31px; /* ESTIMATE */
+	margin-inline: auto;
+	padding: 0 13px 0 12px;
+	border-radius: 999px;
+	background: var(--bz-about-pill-bg);
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--xs); /* 13px. ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 1;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero .bz-about-pill::before {
+	content: "";
+	flex: none;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--bz-about-pill-dot);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero .bz-about-hero__title {
+	max-width: 900px; /* Breaks after "Embedded", as in Figma. */
+	margin: 16px auto 0; /* ESTIMATE */
+	color: var(--bz-navy-deep);
+	font-size: 60px; /* ESTIMATE: tuned so "Real-Time Payments. Embedded" spans ~842px as in Figma. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 69px; /* ESTIMATE: line centres y 237 and 306. */
+	letter-spacing: -0.05em; /* ESTIMATE: same -5% as the other large headings (D18). */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero .bz-about-hero__lead {
+	max-width: 790px; /* Line breaks after "real-time" and "grown to", as in Figma. */
+	margin: 7px auto 0; /* ESTIMATE */
+	color: var(--bz-about-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 29.5px; /* ESTIMATE: line centres y 362, 391, 421. */
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Powering Modern Financial Infrastructure (y 526-1126)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-powering {
+	padding: 86px 0; /* ESTIMATE: heading top y 612, cards end 1040. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-powering .bz-about-split-head__text {
+	padding-top: 4px; /* ESTIMATE: text starts ~4px below the heading. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-powering__title {
+	max-width: 560px; /* Breaks after "Ser", as in Figma. */
+}
+
+/* Four-card grids (Powering, Join Buckzy). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px; /* ESTIMATE: cards ~308px wide. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-card {
+	margin: 0;
+	border: 1px solid var(--bz-about-card-border);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-card .bz-about-card__title {
+	margin: 0;
+	color: var(--bz-navy-deep);
+	font-weight: var(--bz-fw-medium);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-card .bz-about-card__text {
+	margin: 0;
+	color: var(--bz-about-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 29px; /* ESTIMATE: line pitch ~29px. */
+}
+
+/* Pale-blue cards (Powering). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--tinted {
+	margin-top: 46px; /* ESTIMATE: cards y 766-1040 (the text column ends ~4px below the heading). */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--tinted .bz-about-card {
+	min-height: 274px; /* ESTIMATE */
+	/* ESTIMATE: the 4-line card still fits 274px. A 264px text measure matches
+	   the Figma line breaks of cards 1-3; Figma's Digital Assets box is wider,
+	   so card 4 breaks one word earlier (known deviation). */
+	padding: 32px 20px 24px 23px;
+	border-radius: var(--bz-radius-icon); /* 8px. ESTIMATE */
+	background: var(--bz-about-card-bg);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--tinted .bz-about-slot--icon {
+	width: 38px; /* ESTIMATE: multicolour glyph. */
+	height: 38px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--tinted .bz-about-card__title {
+	margin-top: 24px; /* ESTIMATE */
+	font-size: var(--wp--preset--font-size--lg); /* 22px. ESTIMATE */
+	line-height: 30px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--tinted .bz-about-card__text {
+	margin-top: 7px; /* ESTIMATE */
+}
+
+/* ---------------------------------------------------------------------------
+ * 3-4. Our Vision / Our Mission (y 1126-2376, one light-blue band)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story {
+	padding: 85px 0 84px; /* ESTIMATE: Vision image top y 1211; Mission image ends 2292, band 2376. */
+	background: var(--bz-about-tint);
+}
+
+/* Vision and Mission placed together share one band, 50px between the photos. */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story:has(+ .bz-about-story) {
+	padding-bottom: 25px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story + .bz-about-story {
+	padding-top: 25px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot--story {
+	width: 100%;
+	max-width: 646px; /* ESTIMATE: photos 646 x 516. */
+	aspect-ratio: 646 / 516;
+	border-radius: var(--bz-radius-card); /* 15px. ESTIMATE */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story--media-right .bz-about-slot--story {
+	justify-self: end;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story--media-right .bz-about-story__text {
+	padding-right: 40px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story--media-left .bz-about-story__text {
+	padding-left: 61px; /* ESTIMATE: Mission text starts at x 778. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story .bz-about-story__title {
+	max-width: 560px;
+	margin-top: 14px; /* ESTIMATE */
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 46px; /* ESTIMATE: line centres 46px apart. */
+	letter-spacing: -0.02em; /* ESTIMATE: tuned on "Make sending money globally" (~538px). */
+}
+
+/* Mission: Figma's text box runs ~5px past the column, so "feel immediate and
+   dependable." (~592px) stays on one line. */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story--media-left .bz-about-story__title {
+	max-width: none;
+	margin-right: -12px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story .bz-about-text {
+	max-width: 560px;
+	margin-top: 7px; /* ESTIMATE */
+	line-height: 28px; /* ESTIMATE */
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Our Leadership Team (y 2376-2952)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leaders {
+	padding: 86px 0 90px; /* ESTIMATE: heading top y 2462; roles end ~2862. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leaders__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+/* Slider arrows: buttons once assets/js/about.js runs (next / previous, looping). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-arrows {
+	display: flex;
+	flex: none;
+	gap: 13px; /* ESTIMATE */
+	margin: 0;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-arrow {
+	position: relative;
+	width: 36px; /* ESTIMATE */
+	height: 35px;
+	margin: 0;
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-about-arrow-bg);
+	cursor: pointer;
+	transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-arrow.is-disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-arrow:not(.is-disabled):hover {
+		background-color: #e2efff; /* Icon chip blue, as the other hover states (components.css). */
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-arrow:not(.is-disabled):hover::before {
+		opacity: 1;
+	}
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-arrow:not(.is-disabled):active {
+	transform: scale(0.94);
+}
+
+/* Same navy arrow exports as the homepage hero arrows (2x, drawn 17 x 11.5). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-arrow::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("../img/icons/right-arrow.png") center / 17px 11.5px no-repeat;
+	opacity: 0.75;
+	transition: opacity 0.2s ease;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-arrow--prev::before {
+	background-image: url("../img/icons/left-arrow.png");
+}
+
+/* Team member cards (block buckzy/team-members, inc/team.php). Four per view at
+   desktop. The 4px padding keeps focus rings visible inside the clipped row.
+   Without JavaScript the cards wrap onto rows; with it (.has-slider) they stay
+   on one row and the arrows move it. */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leaders__viewport {
+	margin: 25px -4px -4px; /* ESTIMATE: portraits start y 2543. */
+	padding: 4px;
+	overflow: hidden;
+	touch-action: pan-y;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leaders__grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px; /* ESTIMATE: portraits ~306px wide. */
+	margin: 0;
+}
+
+.bz-about-leaders.has-slider .bz-about-leaders__grid {
+	flex-wrap: nowrap;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader {
+	flex: 0 0 calc((100% - 72px) / 4);
+	min-width: 0;
+	margin: 0;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leaders__empty {
+	margin: 0;
+	color: var(--bz-about-text);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot--photo {
+	width: 100%;
+	aspect-ratio: 306 / 248; /* ESTIMATE */
+	border-radius: var(--bz-radius-chip); /* 4px. ESTIMATE */
+	background-color: var(--bz-about-photo-bg);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader__meta {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 22px; /* ESTIMATE: names centred at y 2825. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader__text {
+	min-width: 0;
+	margin: 0;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader .bz-about-leader__name {
+	color: var(--bz-navy-deep);
+	font-size: 18px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 24px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader .bz-about-leader__role {
+	margin-top: 3px; /* ESTIMATE */
+	color: var(--bz-about-text);
+	font-size: 15px; /* ESTIMATE */
+	line-height: 20px;
+}
+
+/* LinkedIn badge: navy square with the white "in" glyph (theme icon used as a mask).
+   A link when the member has a LinkedIn URL (Team Members > Member details). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader__linkedin {
+	position: relative;
+	flex: none;
+	width: 24px; /* ESTIMATE */
+	height: 24px;
+	margin: 0;
+	border-radius: 3px;
+	background: var(--bz-navy);
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) a.bz-about-leader__linkedin {
+	display: block;
+	cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:is(.page-template-template-about, .editor-styles-wrapper) a.bz-about-leader__linkedin:hover {
+		background: var(--bz-blue-band);
+		transform: translateY(-1px);
+	}
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader__linkedin::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--bz-white);
+	-webkit-mask: url("../img/icons/linkedin.svg") center / 13px 12.4px no-repeat;
+	mask: url("../img/icons/linkedin.svg") center / 13px 12.4px no-repeat;
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. Licensed for Global Payments (y 2952-3626)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-licensed {
+	padding: 85px 0; /* ESTIMATE: heading top y 3037; last row ends ~3541. */
+	border-top: 1px solid rgba(0, 34, 74, 0.08); /* ESTIMATE: full-width divider at y 2952. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-licensed .bz-about-licensed__intro {
+	max-width: 1180px; /* Breaks after "cross-", as in Figma. */
+	margin-top: 19px; /* ESTIMATE */
+	color: var(--bz-about-text);
+	font-size: 19px; /* ESTIMATE: tuned so line 1 ends at "cross-" (~1171px), as in Figma. */
+	line-height: 29px; /* ESTIMATE */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-licensed__intro strong {
+	color: var(--bz-navy-deep);
+	font-weight: var(--bz-fw-medium);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-licensed__grid {
+	display: grid;
+	/* ESTIMATE: columns start ~x 72, 560, 1048. One 320px measure matches the
+	   Figma line breaks of Canada, US, UK and Brazil. Figma's India box is wider
+	   and its UAE box narrower, so those two break one word differently (known
+	   deviation, as on the Industry page). */
+	grid-template-columns: repeat(3, minmax(0, 320px));
+	justify-content: space-between;
+	gap: 61px 24px; /* ESTIMATE: rows 182px apart. */
+	margin-top: 70px; /* ESTIMATE: first flags at y 3236. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-country {
+	min-width: 0;
+	margin: 0;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot--flag {
+	width: 30px; /* ESTIMATE: round flags. */
+	height: 30px;
+	border-radius: 50%;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-country__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 6px;
+	margin: 9px 0 0; /* ESTIMATE */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-country .bz-about-country__name {
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--lg); /* 22px. ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 30px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-country .bz-about-badge {
+	padding: 1px 6px;
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-about-badge);
+	color: var(--bz-white);
+	font-size: 12px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 17px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-country .bz-about-country__text {
+	margin-top: 5px; /* ESTIMATE */
+	color: var(--bz-about-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 23px; /* ESTIMATE */
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. Join Buckzy (y 3626-4363)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join {
+	padding: 87px 0 85px; /* ESTIMATE: heading top y 3713; cards end 4278. */
+	background: var(--bz-about-tint);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join__head {
+	--bz-about-split-text: 0.614fr; /* ESTIMATE: text column x 890-1367 (477 / 777). */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join__title {
+	max-width: 600px; /* Breaks after "transform" and "movement", as in Figma. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join .bz-about-text {
+	line-height: 26.5px; /* ESTIMATE */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join .bz-about-text a.bz-about-mail {
+	color: var(--bz-navy-deep);
+	text-decoration: none;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join .bz-about-text a.bz-about-mail:is(:hover, :focus-visible) {
+	text-decoration: underline;
+}
+
+/* White cards (Join Buckzy). */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--white {
+	margin-top: 61px; /* ESTIMATE: cards y 3929-4278. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--white .bz-about-card {
+	min-height: 349px; /* ESTIMATE */
+	padding: 40px 20px 32px; /* ESTIMATE */
+	border-radius: 6px; /* ESTIMATE */
+	background: var(--bz-white);
+}
+
+/* The light-blue square is drawn here; the export is the 24px glyph only. */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--white .bz-about-slot--icon {
+	width: 47px; /* ESTIMATE */
+	height: 47px;
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-about-tile);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--white .bz-about-slot--icon:has(img) {
+	background: var(--bz-about-tile);
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--white .bz-about-slot--icon :is(.wp-block-image, figure) {
+	width: 24px;
+	height: 24px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--white .bz-about-card__title {
+	margin-top: 23px; /* ESTIMATE */
+	font-size: var(--wp--preset--font-size--stat); /* 20px. ESTIMATE */
+	line-height: 28px;
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards--white .bz-about-card__text {
+	margin-top: 4px; /* ESTIMATE */
+}
+
+/* ---------------------------------------------------------------------------
+ * 8-9. CTA band (global component, spacing only) and newsletter band
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join + .bz-cta {
+	margin-top: 85px; /* ESTIMATE: CTA y 4448-4821. */
+}
+
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-cta + .bz-newsletter {
+	margin-top: 92px; /* ESTIMATE: newsletter band starts y 4913. */
+}
+
+/* "Get Started" is wider in the About Us design (~177 x 56) than the global
+   white button; padding changed on this page only. */
+:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join + .bz-cta .wp-block-button.is-style-bz-white .wp-block-button__link {
+	padding: 17px 29px; /* ESTIMATE */
+}
+
+/* ---------------------------------------------------------------------------
+ * Desktop column at 1440px and wider (same fix as home, product and industry
+ * CSS): keep the Figma column when a scrollbar leaves ~1425px.
+ * ------------------------------------------------------------------------- */
+@media (min-width: 1440px) {
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-wrap {
+		width: var(--bz-about-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-about-wrap)) / 2);
+	}
+}
+
+/* ===========================================================================
+ * Below the 1440px desktop. PROPOSAL ONLY: no tablet or mobile frames exist
+ * in Figma (D5). Same breakpoints and heading steps as the other pages.
+ * ======================================================================== */
+@media (max-width: 1279px) {
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero .bz-about-hero__title {
+		max-width: 760px;
+		font-size: 52px;
+		line-height: 60px;
+	}
+
+	/* Four cards in a row get too narrow (titles wrap) below 1280px, the
+	   theme's small-desktop breakpoint (D35): two per row. */
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards .bz-about-card {
+		min-height: 0;
+	}
+}
+
+@media (max-width: 1023px) {
+	:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-powering, .bz-about-leaders, .bz-about-licensed, .bz-about-join) {
+		padding: 64px 0;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story {
+		padding: 64px 0;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero {
+		padding: 56px 0 64px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero .bz-about-hero__title {
+		max-width: 640px;
+		font-size: 40px;
+		line-height: 48px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-title, .bz-about-story .bz-about-story__title) {
+		font-size: 32px;
+		line-height: 1.3;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-split-head {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 16px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-powering .bz-about-split-head__text {
+		padding-top: 0;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-powering__title, .bz-about-join__title) {
+		max-width: 640px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leaders__grid {
+		row-gap: 40px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader {
+		flex-basis: calc((100% - 24px) / 2);
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-cards--tinted, .bz-about-cards--white) {
+		margin-top: 40px;
+	}
+
+	/* Vision and Mission stack: photo above text. */
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story__inner {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 32px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-slot--story {
+		order: -1;
+		max-width: none;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-story--media-right, .bz-about-story--media-left) .bz-about-story__text {
+		padding: 0;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-story--media-left .bz-about-story__title {
+		margin-right: 0;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-licensed__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		justify-content: stretch;
+		gap: 40px 32px;
+		margin-top: 48px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-licensed .bz-about-licensed__intro {
+		font-size: 16px;
+		line-height: 27px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join + .bz-cta {
+		margin-top: 64px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-cta + .bz-newsletter {
+		margin-top: 64px;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-powering, .bz-about-leaders, .bz-about-licensed, .bz-about-join, .bz-about-story) {
+		padding: 48px 0;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero {
+		padding: 40px 0 48px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero .bz-about-hero__title {
+		font-size: 32px;
+		line-height: 40px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-hero .bz-about-hero__lead {
+		margin-top: 12px;
+		font-size: 15px;
+		line-height: 26px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-title, .bz-about-story .bz-about-story__title) {
+		font-size: 28px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) :is(.bz-about-cards, .bz-about-leaders__grid, .bz-about-licensed__grid) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-cards {
+		gap: 16px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leaders__grid {
+		row-gap: 32px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-leader {
+		flex-basis: 100%;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-licensed__grid {
+		gap: 32px;
+		margin-top: 36px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-country .bz-about-country__name {
+		font-size: 20px;
+		line-height: 28px;
+	}
+
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-about-join + .bz-cta,
+	:is(.page-template-template-about, .editor-styles-wrapper) .bz-cta + .bz-newsletter {
+		margin-top: 48px;
+	}
+}

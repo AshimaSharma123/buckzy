@@ -17,8 +17,8 @@ geometry comes from the cached Figma layer data and renders. Original images are
 Files: `patterns/home-*.php` (5), `assets/css/home.css`, `inc/enqueue.php` (front-page-only enqueue), `inc/setup.php` (home.css added to editor styles),
 `style.css` / `functions.php` (version 0.3.0 so WordPress re-reads the patterns). Header, footer, `components.css` and the CTA/stats patterns are untouched.
 
-The local page "Home" (set as static front page) was created from the patterns with `tools/make-home.php` (dev-only, not in the theme).
-In production, insert the patterns in this order: hero, payments-network, product-tiles, api-portal, industries, cta-band, stats-strip.
+The "Home" page (static front page) is built from the patterns in this order: hero, payments-network, product-tiles, api-portal, industries, cta-band, stats-strip.
+On a fresh install the theme creates it once on activation (`inc/home-setup.php`, run by `inc/theme-setup.php`); see `docs/THEME-SETUP.md` for the rules, what else is set up and recovery.
 
 ## Image placeholders and the assets that replace them
 
@@ -78,3 +78,25 @@ feature card 637x487 and text/slot offsets; industries band 893px, grid columns 
 - Gutenberg: the Home page opens in the block editor with 162 blocks, 0 invalid. All text, buttons and image slots are editable blocks. Editor-only quirk: the empty arrow-chip groups show a block appender.
 - PHPCS (WordPress standard) is clean on the changed PHP files.
 - Unchanged files confirmed by diff against the 0.2.0 ZIP: header/footer templates, `components.css`, `tokens.css`, `base.css`, CTA and stats patterns.
+
+## Homepage updates (2026-11-30)
+
+Supersedes the "Hero is static", "Corporates is permanently highlighted" and "no destination" open items above.
+
+| Change | Where |
+|---|---|
+| Hero slider (full slides, 2026-11-30): each `.bz-hero-slide` holds its own eyebrow, heading, CTA button and image (`.bz-hero__media`, the hex slot with the same Figma size/position), so arrows, Left/Right keys, swipe and autoplay change text and image together. Slide 1 = the approved hero copy + `assets/img/home/hero-hex-graphic.png` (served as `optimized/home/hero-hex-graphic.webp`, `fetchpriority="high"`, never lazy). Slides 2-4 = labelled placeholders (copy, CTA and image) until approved content exists (D4). Horizontal slide (2026-12-03): the outgoing slide's text and image leave left while the incoming slide's enter from the right (backward is the mirror), same transform/duration/easing so they never separate; state classes `is-active` / `is-before` / `is-snap` are set by home.js, `.bz-hero` clips the overflow; slides share one grid cell so nothing moves. Autoplay 7s (`DELAY` in home.js), restarted by any manual change; pauses on pointer hover (hover-capable devices only), keyboard focus, off screen, hidden tab; reduced motion = no autoplay, no movement, instant change. Hidden slides are `inert`. Only slide 1 uses `<h1>`; slides 2-4 use `<h2>`. No dot indicators (none in Figma). | `assets/js/home.js`, `assets/css/home.css`, `inc/images.php` (`buckzy_hero_slider_image_priority`), `patterns/home-hero.php`, Home page content |
+| Industries: highlight card shows only on the hovered item (pointer devices) or the keyboard-focused item; no permanent highlight. Each item links to its section on the Industries page (stretched link). | `assets/css/home.css`, `patterns/home-industries.php`, Home page content |
+| Links: hero Learn More, Payments Network card and the five product tiles link to the Products page; industry items to `/industries/#<section>`. Patterns use `buckzy_page_url()` / `buckzy_pattern_link()` (WordPress permalinks, no hard-coded domain; plain text if the page is unpublished). | `inc/template-tags.php`, patterns, Home page content |
+| Stats counter: 0 → value on first view, once per load; prefix/suffix kept exactly; skipped with reduced motion. | `assets/js/home.js` |
+| Mobile (< 768px): hero image area hidden (reference screenshot 1SN_MdWMM7QW), and the slider arrow chips with it (approved 2026-11-30: they only control the hidden slider). | `assets/css/home.css` |
+| Hover / press / focus states for buttons, header and footer links (PROPOSAL: no Figma hover states). | `assets/css/components.css` |
+
+To fill a slide: in the editor select the slide group (`bz-hero-slide`) inside "bz-hero-slider" and replace its PLACEHOLDER eyebrow, heading, button text and button link; in its `bz-hero__media` group delete the PLACEHOLDER paragraph and insert an Image block (463 x 474 transparent PNG, like slide 1), then remove the `bz-hero-slide--placeholder` class. Add the file to `assets/img/home/` and run `tools/optimize-images.py` so a WebP copy is served (docs/IMAGES.md). Keep slide copy no longer than slide 1, or the hero grows to fit the tallest slide. To remove a slide, delete its group; the script adapts to any number of slides (one slide = no slider behaviour).
+
+Still without a destination (no page developed): Schedule a Demo (CTA band), header Sign in / Contact, menu Blogs / Resources / Developers items, footer Resources column, API / Portal feature cards.
+
+### Permalinks
+Local: Settings > Permalinks changed from `/index.php/%year%/%monthnum%/%day%/%postname%/` to `/%year%/%monthnum%/%day%/%postname%/` (same structure without `index.php`), and `/buckzy/.htaccess` added with the standard WordPress rewrite block (`RewriteBase /buckzy/`). Old `/index.php/...` URLs 301-redirect once to the clean URL. The nine Industries sub-menu links were updated to the clean URL.
+
+Development server (development.brstdev.com, not changed from here) needs the same: `mod_rewrite` enabled, `AllowOverride FileInfo` (or `All`) for the WordPress directory, the WordPress block in `<site>/buckzy/.htaccess` with `RewriteBase /buckzy/` and `RewriteRule . /buckzy/index.php [L]`, then Settings > Permalinks > Save with the structure above.

@@ -1,0 +1,650 @@
+/*
+ * Product page sections (Stage 3). Loaded only on pages that use the
+ * "Product page" template (templates/template-product.php, see inc/enqueue.php)
+ * and in the block editor.
+ *
+ * Source: Figma "Buckzy (Copy)" > Final > "Product page" (1020:1047), 1440 x 5487.
+ * The Figma file could only be viewed, not inspected: every value below was
+ * measured from 100%-zoom renders and is an ESTIMATE (about +/-4px) unless it
+ * is marked VERIFIED. y values are positions in the 1440px frame.
+ * See docs/PRODUCT-IMPLEMENTATION.md.
+ *
+ * Every selector is scoped to the template body class or the editor canvas,
+ * and every class is prefixed bz-product-, so the homepage and other
+ * templates are not affected.
+ *
+ * Image and icon slots (.bz-product-slot) are labelled placeholders at the
+ * Figma size. To use an export: delete the PLACEHOLDER paragraph and add an
+ * Image block inside the same group. No CSS change is needed.
+ *
+ * Why some homepage styles are repeated here instead of shared:
+ * - .bz-product-slot mirrors the homepage .bz-slot (same label, hatching,
+ *   :has(img) and object-fit rules). home.css is loaded in the editor for
+ *   every page and positions .bz-slot absolutely there, so reusing that class
+ *   would break these slots in the editor.
+ * - .bz-product-title has the same values as the homepage .bz-section-title,
+ *   which is scoped to .home. Sharing it means moving it to components.css,
+ *   a later shared-components task that needs a homepage regression check.
+ *
+ * Breakpoints follow the theme (tokens.css, components.css, home.css):
+ *   1440 and up  Figma desktop (column held at the Figma width)
+ *   1024-1439    same composition, fluid (nothing wider than the screen)
+ *    768-1023    tablet proposal: columns stack
+ *       < 768    mobile proposal: single column, smaller headings
+ */
+
+:is(.page-template-template-product, .editor-styles-wrapper) {
+	--bz-product-wrap: 1294px; /* ESTIMATE: content spans x 72-1366. */
+	--bz-product-text: #62686d; /* ESTIMATE: sampled body grey (neutral, not the bluish --bz-text-muted). */
+	--bz-product-selector-bg: #ecf2ff; /* ESTIMATE: sampled. */
+	--bz-product-selector-border: #d6e3fa; /* ESTIMATE */
+	--bz-product-card-border: #ececec; /* ESTIMATE: sampled. */
+	--bz-product-chip-bg: #e2efff; /* ESTIMATE: sampled. */
+	--bz-product-band-fx: #f3f6ff; /* ESTIMATE: sampled. */
+	--bz-product-band-cards: #f7fcff; /* ESTIMATE: sampled, same as the homepage tint. */
+	--bz-product-pink: #f1e4ef; /* ESTIMATE: sampled corner of the network card. */
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared pieces
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-wrap {
+	position: relative;
+	width: min(var(--bz-product-wrap), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) :is(.bz-product-hero, .bz-product-network, .bz-product-dark, .bz-product-cards, .bz-product-split) {
+	margin: 0;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-title {
+	margin: 0;
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE: cap height and line widths match 40px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.3; /* ESTIMATE: 52px line pitch. */
+	letter-spacing: -0.05em; /* ESTIMATE: tuned so "The Frontier between Traditional" spans ~547px and "Global Clearing & Settlement" ~493px as in Figma (same -5% as the homepage headings, D18). */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-title--light {
+	color: var(--bz-white);
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-title--center {
+	max-width: 640px;
+	margin-inline: auto;
+	text-align: center;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-text {
+	margin: 0;
+	color: var(--bz-product-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 28px; /* ESTIMATE */
+}
+
+/* Image and icon placeholders. */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	overflow: hidden;
+	border: 1px dashed rgba(100, 119, 144, 0.55);
+	background: repeating-linear-gradient(135deg, rgba(100, 119, 144, 0.08) 0 8px, rgba(100, 119, 144, 0.16) 8px 16px);
+	text-align: center;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot .bz-product-slot__label {
+	max-width: 100%;
+	margin: 0;
+	padding: 8px;
+	color: var(--bz-slate);
+	font-size: 11px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.35;
+}
+
+/* Small icon slots show a short tag; the full label stays in the markup. */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--icon .bz-product-slot__label {
+	padding: 0;
+	font-size: 0;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--icon:not(:has(img))::after {
+	content: "ICON";
+	color: var(--bz-slate);
+	font-size: 8px;
+	font-weight: var(--bz-fw-medium);
+	letter-spacing: 0.04em;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot:has(img) {
+	border: 0;
+	background: none;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot :is(.wp-block-image, figure) {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* Icon exports are drawn at their own pixel size (never enlarged), centred in the slot. */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--icon img {
+	object-fit: scale-down;
+}
+
+/* Check-mark list. Icon: assets/img/icons/blue-tick.png (2x export, 26 x 18),
+   drawn at 13 x 9px. */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-checklist {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-checklist li {
+	position: relative;
+	margin: 0;
+	padding-left: 24px; /* ESTIMATE: text starts 24px after the icon's left edge. */
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--base); /* 15px. ESTIMATE */
+	font-weight: var(--bz-fw-semibold);
+	line-height: 40px; /* ESTIMATE: items repeat every 40px. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-checklist li::before {
+	content: "";
+	position: absolute;
+	top: 15.5px; /* Centred on the first 40px line. */
+	left: 0;
+	width: 13px;
+	height: 9px;
+	background: url("../img/icons/blue-tick.png") center / 13px 9px no-repeat;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Hero (y 89-664)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-hero {
+	padding-top: 81px; /* ESTIMATE: heading line box starts ~y 170. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-hero__top {
+	display: grid;
+	grid-template-columns: minmax(0, 520px) minmax(0, 640px); /* ESTIMATE: right column x 728-1366. */
+	justify-content: space-between;
+	column-gap: 40px; /* Only matters below 1440px, where the columns shrink. */
+	align-items: start;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-hero__title {
+	max-width: 520px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-hero__side {
+	padding-top: 15px; /* ESTIMATE: intro first line at y ~195. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-hero__intro {
+	max-width: 625px; /* ESTIMATE: reproduces the Figma line breaks. */
+	margin-bottom: 25px; /* ESTIMATE: selector card top y 294. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-selector {
+	padding: 18px 22px 14px; /* ESTIMATE: card 640 x 176 (y 294-470). */
+	border: 1px solid var(--bz-product-selector-border);
+	border-radius: var(--bz-radius-panel);
+	background: var(--bz-product-selector-bg);
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-selector .bz-product-selector__title {
+	margin: 0 0 14px;
+	color: var(--bz-navy-deep);
+	font-size: 20px; /* ESTIMATE */
+	font-weight: var(--bz-fw-semibold);
+	line-height: 26px;
+}
+
+/* Display-only field (decision: no options or behaviour are designed). */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-selector .bz-product-selector__field {
+	position: relative;
+	min-height: 46px; /* ESTIMATE: y 352-398; grows if the translated label wraps. */
+	margin: 0 0 16px;
+	padding: 12px 48px 12px 12px;
+	border-radius: var(--bz-radius-button);
+	background: var(--bz-white);
+	color: var(--bz-product-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px */
+	line-height: 22px; /* 12px padding + 22px + 12px = the 46px Figma height. */
+}
+
+/* Chevron: assets/img/icons/down-arrow.png (2x export, 24 x 14), drawn at 12 x 7px. */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-selector .bz-product-selector__field::after {
+	content: "";
+	position: absolute;
+	top: calc(50% - 3.5px); /* Centred in the field, whatever its height. */
+	right: 20px;
+	width: 12px;
+	height: 7px;
+	background: url("../img/icons/down-arrow.png") center / 12px 7px no-repeat;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-selector .bz-product-selector__note {
+	max-width: 480px; /* ESTIMATE: wraps after "with" as in Figma. */
+	margin: 0;
+	color: var(--bz-product-text);
+	font-size: var(--wp--preset--font-size--xs); /* 13px */
+	line-height: 21px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-stats {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 35px; /* ESTIMATE: three 408px cards across 1294px. */
+	margin-top: 34px; /* ESTIMATE: cards at y 504-664. */
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Network card and map (y 698-1130)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-network {
+	padding: 34px 0 88px; /* ESTIMATE: dark band starts y 1218. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-network .bz-product-wrap {
+	min-height: 432px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-network__card {
+	position: relative;
+	width: 408px;
+	min-height: 432px; /* ESTIMATE */
+	padding: 120px 28px 32px; /* ESTIMATE: title line box at ~y 818. */
+	border: 1px solid var(--bz-card-border);
+	border-radius: 10px; /* ESTIMATE */
+	background:
+		radial-gradient(circle at 100% 0, var(--bz-product-pink) 0, rgba(255, 255, 255, 0) 62%),
+		var(--bz-white);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--network-lines {
+	position: absolute;
+	top: 8px; /* Export frame at Figma y 706 (matched against the render). */
+	right: 22px; /* Export frame x 318-458; anchored right so it stays inside narrower cards. */
+	width: 140px; /* Export size (payout-right.png). */
+	height: 122px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--network-icon {
+	position: absolute;
+	top: 72px; /* Export at Figma y 770 (matched against the render). */
+	left: 30px; /* Figma x 102. */
+	width: 41px; /* Export size (payout-handicon.png). */
+	height: 41px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-network__title {
+	margin: 0 0 14px;
+	color: var(--bz-navy-deep);
+	font-size: 28px; /* ESTIMATE: title spans ~315px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 34px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-network__text {
+	margin: 0 0 22px;
+	color: var(--bz-product-text);
+	font-size: var(--wp--preset--font-size--base); /* 15px. ESTIMATE */
+	line-height: 26.5px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-network__figures {
+	display: flex;
+	gap: 42px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-figure .bz-product-figure__value {
+	margin: 0;
+	color: var(--bz-navy-deep);
+	font-size: 40px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 48px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-figure .bz-product-figure__label {
+	margin: 6px 0 0;
+	color: var(--bz-product-text);
+	font-size: var(--wp--preset--font-size--xs); /* 13px */
+	line-height: 18px;
+	letter-spacing: 0.06em; /* ESTIMATE */
+	text-transform: uppercase; /* Figma shows PAYOUTS / COLLECTIONS. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--network-map {
+	position: absolute;
+	top: 2px; /* Export frame at Figma y 700 (matched against the render). */
+	right: -8px; /* Export frame x 504-1374: 870px wide in the 1294px column. */
+	left: 432px;
+	aspect-ratio: 870 / 432; /* Export size (payout-section-map.png). */
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Dark feature band, Embedded Banking (y 1218-1918)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-dark {
+	min-height: 700px; /* ESTIMATE */
+	padding: 79px 0 80px; /* ESTIMATE: heading line box at ~y 1297. */
+	/* ESTIMATE: sampled corners #193564 (top left), #17376a (bottom left), #184088 = --bz-blue-band (right). */
+	background: linear-gradient(100deg, #183463 0%, #1a3a75 50%, var(--bz-blue-band) 100%);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-dark .bz-product-wrap {
+	min-height: 541px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-dark__text {
+	max-width: 480px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-dark .bz-product-dark__intro {
+	margin: 18px 0 33px; /* ESTIMATE: first row title at ~y 1486. */
+	color: var(--bz-on-dark-muted);
+	font-size: 16px;
+	line-height: 29px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-dark__rows {
+	display: grid;
+	gap: 26px; /* ESTIMATE: rows repeat every 82px. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-row {
+	display: grid;
+	grid-template-columns: 26px 1fr;
+	column-gap: 14px; /* ESTIMATE: text starts 40px after the icon's left edge. */
+	align-items: start;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--row-icon {
+	grid-row: 1 / span 2;
+	width: 26px;
+	height: 26px;
+	margin-top: 1px;
+	border-color: rgba(255, 255, 255, 0.55);
+	background: rgba(255, 255, 255, 0.08);
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--row-icon::after {
+	color: var(--bz-on-dark-muted);
+	font-size: 6px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-row .bz-product-row__title {
+	margin: 0;
+	color: var(--bz-white);
+	font-size: var(--wp--preset--font-size--lg); /* 22px. ESTIMATE */
+	font-weight: var(--bz-fw-regular);
+	line-height: 28px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-row .bz-product-row__text {
+	margin: 2px 0 0;
+	color: var(--bz-on-dark-muted);
+	font-size: var(--wp--preset--font-size--base); /* 15px. ESTIMATE */
+	line-height: 24px;
+}
+
+/* One exported image covers the flags and the dashboard (approved decision). */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--dark-visual {
+	position: absolute;
+	top: -15px; /* Export frame at Figma y 1282 (matched against the render; includes the card shadow). */
+	right: -37px; /* Export frame x 606-1403: 797px wide in the 1294px column (shadow runs into the gutter). */
+	left: 534px;
+	aspect-ratio: 797 / 584; /* Export size (embedded-section-rightimg.png). */
+	border-color: rgba(255, 255, 255, 0.55);
+	background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 8px, rgba(255, 255, 255, 0.1) 8px 16px);
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--dark-visual .bz-product-slot__label {
+	color: var(--bz-on-dark-muted);
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Centered heading and four cards (y 1918-2666)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-cards {
+	padding: 81px 0 88px; /* ESTIMATE: heading line box ~y 1999, cards end y 2578. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-cards .bz-product-cards__subtitle {
+	max-width: 780px;
+	margin: 17px auto 0;
+	line-height: 29px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-cards__grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px; /* ESTIMATE */
+	margin-top: 44px; /* ESTIMATE: cards at y 2222-2578. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-card {
+	min-height: 356px; /* ESTIMATE */
+	padding: 44px 24px 24px; /* ESTIMATE */
+	border: 1px solid var(--bz-product-card-border);
+	border-radius: 6px; /* ESTIMATE */
+	background: var(--bz-white);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--chip {
+	width: 44px;
+	height: 44px;
+	border-radius: var(--bz-radius-icon);
+	border-color: rgba(100, 119, 144, 0.45);
+	background: var(--bz-product-chip-bg);
+}
+
+/* Frontier icons: the light-blue square stays in CSS; the exports (frontier-icon1-4.png)
+   are 2x glyphs, drawn at half their pixel size and centred in the 44px chip. */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--chip:has(img) {
+	border: 0;
+	background: var(--bz-product-chip-bg);
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--chip :is(.wp-block-image, figure) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--chip img {
+	width: auto;
+	height: auto;
+	zoom: 0.5;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-card .bz-product-card__title {
+	margin: 20px 0 8px; /* ESTIMATE: title at ~y 2338. */
+	color: var(--bz-navy-deep);
+	font-size: 20px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 28px;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-card .bz-product-card__text {
+	max-width: 250px; /* ESTIMATE: reproduces the Figma line breaks in cards 1, 2 and 4 (card 3 breaks one word later in Figma). */
+	margin: 0;
+	color: var(--bz-product-text);
+	font-size: var(--wp--preset--font-size--base); /* 15px. ESTIMATE */
+	line-height: 29px; /* ESTIMATE */
+}
+
+/* ---------------------------------------------------------------------------
+ * 5-6. Text and image (FX and Treasury y 2666-3392; Card Issuing y 3392-4118)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split {
+	padding: 86px 0; /* ESTIMATE: image card 584 x 554 inside a 726px band. */
+	background: var(--bz-product-band-fx);
+}
+
+/* Band tint is its own modifier, so either image side can use either tint. */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split--alt {
+	background: var(--bz-product-band-cards);
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 530px) minmax(0, 584px); /* ESTIMATE: text x 72-602, image x 724-1308. */
+	column-gap: calc(100% * 122 / 1294); /* 122px in the 1294px column, scales below it. */
+	align-items: center;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split--reverse .bz-product-split__inner {
+	/* ESTIMATE: image x 126-710, text x 776-1336. Offset and gap are tracks, so
+	   they are exact in the 1294px column and shrink with it below 1440px. */
+	grid-template-columns: minmax(0, 54px) minmax(0, 584px) minmax(0, 66px) minmax(0, 560px);
+	column-gap: 0;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split--reverse .bz-product-split__media {
+	grid-column: 2;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split--reverse .bz-product-split__text {
+	grid-column: 4;
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split .bz-product-split__title {
+	max-width: 480px; /* ESTIMATE: "Unified Expense & Card | Issuing Platform" wraps as in Figma. */
+	color: var(--bz-navy);
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split .bz-product-split__intro {
+	margin: 19px 0 12px; /* ESTIMATE */
+	font-size: 16px;
+	line-height: 29px; /* ESTIMATE */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split .wp-block-buttons {
+	margin: 10px 0 0; /* ESTIMATE: button at y 3976-4026. */
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split__media {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	max-width: 584px;
+	aspect-ratio: 584 / 554; /* ESTIMATE: 584 x 554. */
+	border-radius: 20px; /* ESTIMATE */
+	background: var(--bz-white);
+}
+
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--split {
+	width: 100%; /* The exports include the white rounded card (586 x 556 at Figma x 724 / 126), so they fill it. */
+	aspect-ratio: 584 / 554;
+}
+
+/* ---------------------------------------------------------------------------
+ * 7-8. CTA band and stats strip (global components, spacing only)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split + .bz-cta {
+	margin-top: 86px; /* ESTIMATE: CTA y 4204-4576. */
+}
+
+/* ---------------------------------------------------------------------------
+ * Desktop column at 1440px and wider (same fix as home.css).
+ * A 1440px window with a vertical scrollbar leaves ~1425px, which would
+ * shrink the column to 1285px while the Figma-width pieces stay 1294px.
+ * Keep the Figma column: left edge on the header gutter, centred when wider.
+ * ------------------------------------------------------------------------- */
+@media (min-width: 1440px) {
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-wrap {
+		width: var(--bz-product-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-product-wrap)) / 2);
+	}
+}
+
+/* ===========================================================================
+ * Below the 1440px desktop. PROPOSAL ONLY: no tablet or mobile frames exist
+ * (decision D5). 1024-1439 needs no rules: the grids, map, visual and image
+ * cards above are fluid and match the Figma sizes at the 1294px column.
+ * See docs/RESPONSIVE-PROPOSALS.md.
+ * ======================================================================== */
+@media (max-width: 1023px) {
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-title {
+		font-size: 32px; /* Same step as the homepage section titles. */
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-hero__top,
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split__inner,
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split--reverse .bz-product-split__inner {
+		grid-template-columns: 1fr;
+		row-gap: 40px;
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split--reverse .bz-product-split__media,
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split--reverse .bz-product-split__text {
+		grid-column: auto;
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-split--reverse .bz-product-split__media {
+		order: 2;
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-cards__grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-network .bz-product-wrap,
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-dark .bz-product-wrap {
+		min-height: 0;
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-network__card {
+		width: 100%;
+		max-width: 408px;
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--network-map,
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-slot--dark-visual {
+		position: relative;
+		top: auto;
+		right: auto;
+		left: auto;
+		width: 100%;
+		margin-top: 40px;
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-dark {
+		min-height: 0;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-title {
+		font-size: 28px; /* Same step as the homepage section titles. */
+	}
+
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-stats,
+	:is(.page-template-template-product, .editor-styles-wrapper) .bz-product-cards__grid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+}

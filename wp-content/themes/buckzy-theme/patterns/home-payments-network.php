@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-net__intro">
 
 <!-- wp:heading {"level":3,"className":"bz-net__title"} -->
-<h3 class="wp-block-heading bz-net__title"><?php echo esc_html__( 'Global Payments Network', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-net__title"><?php echo buckzy_pattern_link( __( 'Global Payments Network', 'buckzy' ), 'products' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-net__desc"} -->

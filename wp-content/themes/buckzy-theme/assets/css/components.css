@@ -74,7 +74,7 @@
 	align-items: center;
 	width: 100%;
 	max-width: calc(var(--bz-container) + (2 * var(--bz-gutter)));
-	height: var(--bz-header-h);
+	min-height: var(--bz-header-h); /* 89px in Figma; grows if a translated menu needs two lines. */
 	margin-inline: auto;
 	padding-inline: var(--bz-gutter);
 }
@@ -111,8 +111,13 @@
 	list-style: none;
 }
 
+.site-nav {
+	min-width: 0; /* A flex child: lets long translated menu labels wrap instead of widening the bar. */
+}
+
 .site-nav__list {
-	gap: 35px;
+	flex-wrap: wrap;
+	gap: 4px 35px;
 }
 
 .site-nav__list a {
@@ -140,6 +145,214 @@
 	transform: translateY(-3px) rotate(45deg);
 }
 
+/* ---------------------------------------------------------------------------
+ * Header dropdowns (primary menu, up to three levels).
+ * PROPOSAL: Figma has no dropdown design (D4, D13, D34). Built from the theme
+ * tokens: white panel, card border, 12px radius, soft navy shadow. An item with
+ * the class "bz-mega" opens a wide panel with one column per child item.
+ * Opens on hover, and by click / touch / keyboard through the toggle button
+ * (inc/template-tags.php, assets/js/header.js). Menus without child items
+ * render exactly as before.
+ * ------------------------------------------------------------------------- */
+/*
+ * Fixed (sticky) header: stays at the top of the window while the page
+ * scrolls, below the WordPress admin bar when it is shown (D14). Sticky keeps
+ * the header in the page flow, so nothing below it moves.
+ */
+.site-header {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 50; /* Above the page content; dropdowns overlap it. */
+}
+
+/* Phones: the admin bar scrolls away (WordPress makes it non-fixed below 601px). */
+/* In-page links (e.g. /industries/#banks) stop below the header, not under it. */
+html {
+	scroll-padding-top: calc(var(--bz-header-h) + var(--wp-admin--admin-bar--height, 0px));
+}
+
+@media (max-width: 600px) {
+	html {
+		scroll-padding-top: var(--bz-header-h);
+	}
+
+	.admin-bar .site-header {
+		top: 0;
+	}
+}
+
+.site-header__inner {
+	position: relative; /* Positions the wide (bz-mega) panel. */
+}
+
+.site-nav .sub-menu {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* The toggle button draws the chevron, in the same place as before. */
+.site-nav__list .menu-item-has-children > a::after {
+	content: none;
+}
+
+.site-nav__sub-toggle {
+	display: inline-flex;
+	align-items: center;
+	width: 14px;
+	height: 20px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #191919;
+	cursor: pointer;
+	transition: color 0.2s ease;
+}
+
+.site-nav__sub-toggle::before {
+	content: "";
+	display: inline-block;
+	width: 5px;
+	height: 5px;
+	margin: 0 3px 0 6px;
+	border-right: 1.4px solid currentcolor;
+	border-bottom: 1.4px solid currentcolor;
+	transform: translateY(-3px) rotate(45deg);
+	transition: transform 0.15s;
+}
+
+.site-nav__list > .is-open > .site-nav__sub-toggle::before {
+	transform: translateY(1px) rotate(225deg);
+}
+
+.site-nav .sub-menu a {
+	display: block;
+	color: var(--bz-ink);
+	font-size: 14px;
+	font-weight: var(--bz-fw-regular);
+	line-height: 20px;
+	text-decoration: none;
+}
+
+@media (min-width: 1280px) {
+	/* Stays a normal (non-flex) item so its label sits exactly where the
+	   labels of items without a dropdown sit. */
+	.site-nav__list > .menu-item-has-children {
+		position: relative;
+	}
+
+	.site-nav__sub-toggle {
+		display: inline-block;
+		vertical-align: top;
+		line-height: 20px;
+	}
+
+	.site-nav__list > li > .sub-menu {
+		position: absolute;
+		z-index: 60;
+		top: calc(100% + 32px); /* The bottom edge of the 89px bar (item box is ~23px, centred in the bar). */
+		left: -20px;
+		min-width: 260px;
+		max-width: min(380px, calc(100vw - (2 * var(--bz-gutter)))); /* Long translated labels wrap instead of widening the panel past the screen. */
+		padding: 12px 0;
+		border: 1px solid var(--bz-card-border);
+		border-radius: var(--bz-radius-panel);
+		background: var(--bz-white);
+		box-shadow: 0 16px 40px rgba(0, 34, 74, 0.12);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(6px);
+		transition: opacity 0.15s, transform 0.15s, visibility 0s linear 0.15s;
+	}
+
+	/* Hover bridge across the bar, so the panel stays open on the way down. */
+	.site-nav__list > li > .sub-menu::before {
+		content: "";
+		position: absolute;
+		top: -35px;
+		right: 0;
+		left: 0;
+		height: 35px;
+	}
+
+	.site-nav__list > li:hover > .sub-menu,
+	.site-nav__list > li.is-open > .sub-menu {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition-delay: 0s;
+	}
+
+	.site-nav__list > li > .sub-menu > li > a {
+		padding: 9px 22px;
+	}
+
+	.site-nav__list > li > .sub-menu > li > a:hover,
+	.site-nav__list > li > .sub-menu > li > a[href]:focus-visible {
+		background: var(--bz-tint);
+		color: var(--bz-navy);
+	}
+
+	/* Third level: listed under its parent inside the same panel. */
+	.site-nav .sub-menu .sub-menu {
+		padding: 0 0 6px 14px;
+	}
+
+	.site-nav .sub-menu .sub-menu a {
+		padding: 5px 22px;
+		color: var(--bz-slate);
+	}
+
+	.site-nav .sub-menu .sub-menu a:hover {
+		color: var(--bz-navy);
+	}
+
+	/* Wide panel (class "bz-mega"): one column per child, its children listed below. */
+	.site-nav__list > .bz-mega {
+		position: static;
+	}
+
+	.site-nav__list > .bz-mega > .sub-menu {
+		top: 100%;
+		left: var(--bz-gutter);
+		display: grid;
+		grid-auto-columns: minmax(0, max-content); /* Each column as wide as its title (one line), but never wider than the panel: longer translated titles wrap. */
+		grid-auto-flow: column;
+		column-gap: 48px;
+		width: max-content;
+		max-width: calc(100% - (2 * var(--bz-gutter)));
+		padding: 28px 36px 24px;
+	}
+
+	.site-nav__list > .bz-mega > .sub-menu::before {
+		top: -34px;
+		height: 34px;
+	}
+
+	.site-nav__list > .bz-mega > .sub-menu > li > a {
+		padding: 0 0 12px;
+		border-bottom: 1px solid var(--bz-divider);
+		color: var(--bz-navy-deep);
+		font-size: 15px;
+		font-weight: var(--bz-fw-semibold);
+	}
+
+	.site-nav__list > .bz-mega > .sub-menu > li > a:hover,
+	.site-nav__list > .bz-mega > .sub-menu > li > a[href]:focus-visible {
+		background: none;
+		color: var(--bz-blue-accent);
+	}
+
+	.site-nav__list > .bz-mega .sub-menu .sub-menu {
+		padding: 10px 0 0;
+	}
+
+	.site-nav__list > .bz-mega .sub-menu .sub-menu a {
+		padding: 5px 0;
+	}
+}
+
 .site-header__tools {
 	display: flex;
 	align-items: center;
@@ -149,8 +362,10 @@
 
 .lang-indicator {
 	display: flex;
+	flex: none;
 	align-items: center;
 	margin-right: 26px;
+	white-space: nowrap; /* Globe, code and chevron stay on one line. */
 	color: #191919;
 	font-size: 15px;
 	font-weight: var(--bz-fw-medium);
@@ -163,6 +378,111 @@
 	margin-right: 6px;
 }
 
+/* Language switcher (template-parts/global/language-switcher.php, assets/js/header.js).
+   The closed state is the indicator above; the list is a PROPOSAL (D12) that
+   reuses the header dropdown look. The list is whatever WPML provides. */
+.lang-switcher {
+	position: relative;
+}
+
+.lang-switcher__toggle {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.lang-switcher.is-open .lang-indicator__code::after {
+	transform: translateY(1px) rotate(225deg);
+}
+
+.lang-switcher__list {
+	position: absolute;
+	z-index: 60;
+	top: calc(100% + 30px); /* Bottom edge of the 89px bar, like the menu dropdowns. */
+	right: -20px;
+	min-width: 190px;
+	max-width: calc(100vw - (2 * var(--bz-gutter)));
+	margin: 0;
+	padding: 10px 0;
+	list-style: none;
+	border: 1px solid var(--bz-card-border);
+	border-radius: var(--bz-radius-panel);
+	background: var(--bz-white);
+	box-shadow: 0 16px 40px rgba(0, 34, 74, 0.12);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(6px);
+	transition: opacity 0.15s, transform 0.15s, visibility 0s linear 0.15s;
+}
+
+/* Hover bridge across the bar, so the list stays open on the way down. */
+.lang-switcher__list::before {
+	content: "";
+	position: absolute;
+	top: -31px;
+	right: 0;
+	left: 0;
+	height: 31px;
+}
+
+.lang-switcher.is-open .lang-switcher__list {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition-delay: 0s;
+}
+
+.lang-switcher__list a {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 9px 22px;
+	color: var(--bz-ink);
+	font-size: 14px;
+	font-weight: var(--bz-fw-regular);
+	line-height: 20px;
+	text-decoration: none;
+}
+
+.lang-switcher__name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.lang-switcher__code {
+	flex: none;
+	color: var(--bz-text-muted);
+	font-size: 12px;
+}
+
+.lang-switcher__item.is-current a {
+	background: var(--bz-tint);
+	color: var(--bz-navy);
+	font-weight: var(--bz-fw-semibold);
+}
+
+.lang-switcher__list a:hover,
+.lang-switcher__list a:focus-visible {
+	background: var(--bz-tint);
+	color: var(--bz-navy);
+}
+
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+	.lang-switcher:not(.is-dismissed):hover .lang-switcher__list {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition-delay: 0s;
+	}
+}
+
 .site-actions__list {
 	gap: 10px;
 }
@@ -173,8 +493,10 @@
 	justify-content: center;
 	gap: 6px;
 	min-width: 96px;
-	height: 45px;
+	min-height: 45px; /* Figma height; a longer translated label wraps and the button grows. */
 	padding: 10px;
+	text-align: center;
+	overflow-wrap: break-word;
 	border: 1px solid var(--bz-border);
 	border-radius: var(--bz-radius-button);
 	background: var(--bz-white);
@@ -251,7 +573,7 @@
 
 .bz-stats .bz-stats__grid {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 33px;
 	width: 100%;
 	max-width: calc(var(--bz-container) + (2 * var(--bz-gutter)));
@@ -260,7 +582,8 @@
 }
 
 .bz-stat {
-	height: 160px;
+	min-width: 0;
+	min-height: 160px; /* Figma height; grows with a longer translated label. */
 	padding: 41px 20px 40px;
 	border: 1px solid var(--bz-card-border);
 	border-radius: 10px;
@@ -284,6 +607,24 @@
 	line-height: 26px;
 }
 
+/* Gap between the CTA band and the stats strip: the homepage values on every page
+   (85px desktop, 64px tablet, 48px phone), so the strip sits the same everywhere. */
+.bz-cta + .bz-stats {
+	margin-top: 85px;
+}
+
+@media (max-width: 1023px) {
+	.bz-cta + .bz-stats {
+		margin-top: 64px;
+	}
+}
+
+@media (max-width: 767px) {
+	.bz-cta + .bz-stats {
+		margin-top: 48px;
+	}
+}
+
 /* ---------------------------------------------------------------------------
  * Footer
  * ------------------------------------------------------------------------- */
@@ -299,7 +640,7 @@
 .site-footer__columns {
 	position: relative;
 	display: grid;
-	grid-template-columns: 384px 404px 1fr;
+	grid-template-columns: 384px 404px minmax(0, 1fr);
 	padding-bottom: 28px;
 	padding-left: 4px;
 }
@@ -346,7 +687,7 @@
 }
 
 /* Social link: the LinkedIn icon (20 x 19, navy) replaces the menu text
-   (inc/template-tags.php); other networks fall back to their text label. */
+   (inc/template-tags.php), as do Facebook and Twitter; other networks fall back to their text label. */
 .footer-social {
 	position: absolute;
 	top: 0;
@@ -366,8 +707,16 @@
 
 .footer-social__icon {
 	display: block;
-	width: 20px;
-	height: 19px;
+	width: auto; /* each icon file carries its own size (LinkedIn 20 x 19, Facebook 20 x 20, Twitter 20 x 16) */
+	max-width: none;
+	height: auto;
+}
+
+/* Several networks sit in a row (LinkedIn, Facebook, Twitter, as on buckzy.net). */
+.footer-social__list {
+	display: flex;
+	align-items: center;
+	gap: 16px;
 }
 
 .site-footer__legal {
@@ -376,7 +725,7 @@
 
 .site-footer__legal-grid {
 	display: grid;
-	grid-template-columns: 490px 1fr;
+	grid-template-columns: 490px minmax(0, 1fr);
 	column-gap: 79px;
 	align-items: start;
 	padding: 34px 0 46px 4px; /* Figma: text starts ~34px and badges ~37px below the divider; band 156px tall. */
@@ -393,14 +742,16 @@
    Figma centres the four badges on an even ~187.5px pitch starting at x643
    (the start of this column), each drawn at its own size. */
 .site-footer__awards {
-	margin-top: 3px;
-}
-
-.site-footer__awards .widget {
 	display: grid;
 	grid-template-columns: repeat(4, 187.5px);
 	align-items: center;
 	justify-items: center;
+	margin-top: 3px;
+}
+
+/* One widget per badge; the wrapper drops out so each badge is a grid cell. */
+.site-footer__awards .widget {
+	display: contents;
 }
 
 .site-footer__awards .wp-block-image {
@@ -418,7 +769,8 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	height: 23px;
+	min-height: 23px;
+	padding-inline: var(--bz-gutter);
 	background: var(--bz-navy);
 	color: rgba(255, 255, 255, 0.8);
 	font-size: 12px;
@@ -441,7 +793,7 @@
  * ------------------------------------------------------------------------- */
 @media (max-width: 1439px) {
 	/* Award badges share the column instead of a fixed 750px row. */
-	.site-footer__awards .widget {
+	.site-footer__awards {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		column-gap: 12px;
 	}
@@ -457,7 +809,7 @@
 	}
 
 	.site-nav__list {
-		gap: 24px;
+		gap: 4px 24px;
 	}
 
 	.lang-indicator {
@@ -481,8 +833,10 @@
 }
 
 /* Header: logo, language indicator and a menu button; the menu and the two
-   buttons open in a full-width panel under the bar. */
-@media (max-width: 1023px) {
+   buttons open in a full-width panel under the bar. Below 1280px since the
+   menu gained Developers and dropdowns (six items no longer fit at 1024-1279;
+   1280 is the desktop breakpoint of docs/RESPONSIVE-PROPOSALS.md). */
+@media (max-width: 1279px) {
 	.site-header__inner {
 		flex-wrap: wrap;
 		height: auto;
@@ -523,6 +877,14 @@
 	.site-header.is-open .site-header__toggle-bar:nth-child(2) { opacity: 0; }
 	.site-header.is-open .site-header__toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+	/* The open menu panel scrolls inside the window (the header is fixed). */
+	.site-header.is-open {
+		max-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+		max-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
 	.site-header__tools {
 		display: contents;
 	}
@@ -561,12 +923,66 @@
 		border-bottom: 1px solid var(--bz-header-border);
 	}
 
+	/* Dropdowns become expandable sections inside the menu panel. */
+	.site-nav__list > .menu-item-has-children {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.site-nav__list > .menu-item-has-children > a {
+		flex: 1;
+	}
+
+	.site-nav__sub-toggle {
+		justify-content: center;
+		width: 48px;
+		height: auto;
+		border-bottom: 1px solid var(--bz-header-border);
+	}
+
+	.site-nav__sub-toggle::before {
+		margin: 0;
+	}
+
+	.site-nav__list > li > .sub-menu {
+		display: none;
+		width: 100%;
+		padding: 6px 0 12px 16px;
+		border-bottom: 1px solid var(--bz-header-border);
+	}
+
+	.site-nav__list > li.is-open > .sub-menu {
+		display: block;
+	}
+
+	.site-nav__list .sub-menu a {
+		padding: 8px 0;
+		border-bottom: 0;
+	}
+
+	.site-nav__list .sub-menu .sub-menu {
+		padding: 0 0 6px 16px;
+	}
+
+	.site-nav__list .sub-menu .sub-menu a {
+		padding: 5px 0;
+		color: var(--bz-slate);
+	}
+
+	.site-nav__list > .bz-mega > .sub-menu > li > a {
+		color: var(--bz-navy-deep);
+		font-weight: var(--bz-fw-semibold);
+	}
+}
+
+@media (max-width: 1023px) {
+
 	.site-footer__legal-grid {
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: 28px;
 	}
 
-	.site-footer__awards .widget {
+	.site-footer__awards {
 		max-width: 750px;
 	}
 
@@ -598,13 +1014,12 @@
 		padding-left: 0;
 	}
 
-	.site-footer__awards .widget {
+	.site-footer__awards {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		row-gap: 16px;
 	}
 
 	.site-footer__bar {
-		height: auto;
 		padding: 6px var(--bz-gutter);
 	}
 
@@ -614,7 +1029,7 @@
 	}
 
 	.bz-stat {
-		height: auto;
+		min-height: 0;
 		padding: 28px 20px;
 	}
 
@@ -625,4 +1040,124 @@
 	.bz-cta .bz-cta__title {
 		font-size: 32px;
 	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Interaction states (hover, press, keyboard focus) for buttons and links.
+ *
+ * PROPOSAL: Figma has no hover states, so these follow the Buckzy palette:
+ * navy buttons lighten to the blue band colour, white buttons take the light
+ * icon-chip blue, outline buttons and text links turn navy, and the button
+ * arrow nudges 3px. Only colour, shadow and transform change, so nothing
+ * moves or resizes. Hover styles apply to devices that can hover (no stuck
+ * states after a tap); :active gives touch feedback. Every button shows the
+ * hand cursor and its hover state, also while it has no destination yet
+ * (client request 2026-11-30, replaces the D7 "no hover without a link" rule).
+ * ------------------------------------------------------------------------- */
+.wp-block-button[class*="is-style-bz-"] .wp-block-button__link,
+.site-actions__list a,
+.site-nav__list > li > a,
+.footer-col__list a,
+.footer-social a,
+.footer-social__icon,
+.site-header__brand .custom-logo-link {
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.wp-block-button[class*="is-style-bz-"] .wp-block-button__link::after,
+.site-actions__list a::after {
+	transition: transform 0.2s ease;
+}
+
+.wp-block-button__link,
+.site-actions__list a,
+.site-header a,
+.site-footer a,
+.site-main a,
+.site-main button {
+	cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.wp-block-button.is-style-bz-primary .wp-block-button__link:hover {
+		background: var(--bz-blue-band);
+		box-shadow: 0 6px 16px rgba(0, 34, 74, 0.18);
+	}
+
+	.wp-block-button.is-style-bz-white .wp-block-button__link:hover {
+		background: #e2efff; /* Icon chip blue (docs/TOKENS.md). */
+		box-shadow: 0 6px 16px rgba(0, 34, 74, 0.18);
+	}
+
+	.wp-block-button.is-style-bz-outline .wp-block-button__link:hover,
+	.site-actions__list a:hover {
+		border-color: var(--bz-navy);
+		color: var(--bz-navy);
+	}
+
+	.site-actions__list > li:last-child > a:hover,
+	.site-actions__list .is-primary a:hover {
+		border-color: var(--bz-blue-band);
+		background: var(--bz-blue-band);
+		color: var(--bz-white);
+	}
+
+	.wp-block-button[class*="is-style-bz-"] .wp-block-button__link:hover::after,
+	.site-actions__list a:hover::after {
+		transform: translateX(3px);
+	}
+
+	.site-nav__list > li > a:hover,
+	.footer-col__list a:hover,
+	.footer-social a:hover {
+		color: var(--bz-navy);
+	}
+
+	/* Dropdown chevron: follows its menu item (hovering either one). */
+	.site-nav__list > li:hover > .site-nav__sub-toggle,
+	.site-nav__sub-toggle:hover {
+		color: var(--bz-navy);
+	}
+
+	.footer-col__list a:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.footer-social a:hover .footer-social__icon {
+		background: #e2efff;
+	}
+
+	.site-header__brand .custom-logo-link:hover {
+		opacity: 0.85;
+	}
+
+	/* Plain text links inside page content. */
+	.site-main p a[href]:not(.wp-block-button__link):hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+/* Press feedback (also on touch screens). */
+.wp-block-button.is-style-bz-primary .wp-block-button__link:active {
+	background: var(--bz-navy-deep);
+}
+
+.wp-block-button.is-style-bz-white .wp-block-button__link:active {
+	background: #d3e5fb;
+}
+
+/* Keyboard focus: base.css draws a navy ring; on navy and blue backgrounds it
+   needs to be white to stay visible. */
+.wp-block-button.is-style-bz-primary .wp-block-button__link:focus-visible {
+	outline-color: var(--bz-navy);
+	outline-offset: 3px;
+}
+
+.bz-cta :focus-visible,
+.bz-industries :focus-visible,
+.site-actions__list > li:last-child > a:focus-visible {
+	outline-color: var(--bz-white);
+	box-shadow: 0 0 0 4px var(--bz-navy);
 }

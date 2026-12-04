@@ -11,13 +11,16 @@ functions.php, inc/       Bootstrap, setup, asset loading, pattern category
 front-page.php            Homepage template (root, as WordPress requires)
 index.php, page.php       Fallback and default page templates
 header.php, footer.php    Document shell (global components arrive in Stage 1)
-templates/                Page templates: Product page, Industry Solutions page
+templates/                Page templates: Product page, Industry Solutions page, About Us page
 template-parts/           global/, home/, product/, industry/ (filled stage by stage)
 patterns/                 Block patterns for editable sections (filled stage by stage)
 assets/css, js, fonts, img   Styles, scripts, self-hosted DM Sans, exported Figma assets
 languages/                Theme translation template
 docs/                     TOKENS.md, DECISIONS.md
 ```
+
+## Installing on a new site
+Activating the theme sets up, once and only where missing, the Home page (static front page), the six menus and the three footer widget areas. Menu items have no links until URLs are decided. See [docs/THEME-SETUP.md](docs/THEME-SETUP.md).
 
 ## Principles
 - Page content, images and links are editable in WordPress. Templates contain structure only.

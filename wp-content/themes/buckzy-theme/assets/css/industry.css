@@ -1,0 +1,679 @@
+/*
+ * Industry Solutions page sections (Stage 4). Loaded only on pages that use
+ * the "Industry Solutions page" template (templates/template-industry.php, see
+ * inc/enqueue.php) and in the block editor.
+ *
+ * Source: Figma "Buckzy (Copy)" > Final > "Industry Solutions" (1743:1849),
+ * 1440 x 10150. The Figma file could only be viewed, not inspected: every value
+ * below was measured from 50% and 100% zoom renders and is an ESTIMATE (about
+ * +/-4px) unless it is marked VERIFIED. y values are positions in the 1440px
+ * frame. See docs/INDUSTRY-IMPLEMENTATION.md.
+ *
+ * Every selector is scoped to the template body class or the editor canvas,
+ * and every class is prefixed bz-industry-, so the homepage, the Product page
+ * and other templates are not affected.
+ *
+ * Image and icon slots (.bz-industry-slot) are labelled placeholders at the
+ * Figma size. To use an export: delete the PLACEHOLDER paragraph and add an
+ * Image block inside the same group. No CSS change is needed.
+ *
+ * Section layouts (modifier on .bz-industry-section):
+ *   --media-left   Banks, Corporates, Global Trade
+ *   --media-right  Digital Marketplaces, Fintechs, Remittances
+ *   --centered     Gig Economy, Crypto Platforms, International Students
+ * Backgrounds: --tint (#f7fcff) and --tint-blue (#f3f6ff); none = white.
+ *
+ * Breakpoints follow the theme (tokens.css, components.css, home.css, product.css):
+ *   1440 and up  Figma desktop (column held at the Figma width)
+ *   1024-1439    same composition, fluid (nothing wider than the screen)
+ *    768-1023    tablet proposal: columns stack
+ *       < 768    mobile proposal: single column, smaller headings
+ */
+
+:is(.page-template-template-industry, .editor-styles-wrapper) {
+	--bz-industry-wrap: 1294px; /* ESTIMATE: content spans x 72-1366, as on the Product page. */
+	--bz-industry-text: #62686d; /* ESTIMATE: sampled body grey, same value as the Product page (D25). */
+	--bz-industry-hero-bg: #f0f4fd; /* ESTIMATE: sampled. */
+	--bz-industry-tint: #f7fcff; /* ESTIMATE: sampled (Marketplaces, Crypto, Remittances); same as the homepage tint. */
+	--bz-industry-tint-blue: #f3f6ff; /* ESTIMATE: sampled (Corporates, Why Buckzy). */
+	--bz-industry-tile: #e2efff; /* ESTIMATE: sampled icon tile. */
+	--bz-industry-card-border: #ececec; /* ESTIMATE: sampled. */
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared pieces
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-wrap {
+	position: relative;
+	width: min(var(--bz-industry-wrap), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) :is(.bz-industry-hero, .bz-industry-section, .bz-industry-why) {
+	margin: 0;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-label {
+	margin: 0;
+	color: var(--bz-blue-accent); /* ESTIMATE: light blue, matched to the blue-accent token. */
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 20px;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-title {
+	margin: 10px 0 0; /* ESTIMATE */
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE: same as the Product page headings. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.3; /* 52px line pitch. ESTIMATE */
+	letter-spacing: -0.05em; /* ESTIMATE: same -5% as the other section headings (D18). */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-lead {
+	margin: 10px 0 0; /* ESTIMATE */
+	color: var(--bz-industry-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 26px; /* ESTIMATE */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-head--center {
+	text-align: center;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-head--center .bz-industry-lead {
+	margin-inline: auto;
+}
+
+/* Image and icon placeholders (same look as the Product page slots). */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot {
+	position: relative;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	overflow: hidden;
+	border: 1px dashed rgba(100, 119, 144, 0.55);
+	background: repeating-linear-gradient(135deg, rgba(100, 119, 144, 0.08) 0 8px, rgba(100, 119, 144, 0.16) 8px 16px);
+	text-align: center;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot .bz-industry-slot__label {
+	max-width: 100%;
+	margin: 0;
+	padding: 8px;
+	color: var(--bz-slate);
+	font-size: 11px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 1.35;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot:has(img) {
+	border: 0;
+	background: none;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot :is(.wp-block-image, figure) {
+	width: 100%;
+	margin: 0;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Small icon slots show a short tag; the full label stays in the markup. */
+:is(.page-template-template-industry, .editor-styles-wrapper) :is(.bz-industry-slot--icon, .bz-industry-slot--tile) .bz-industry-slot__label {
+	padding: 0;
+	font-size: 0;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) :is(.bz-industry-slot--icon, .bz-industry-slot--tile):not(:has(img))::after {
+	content: "ICON";
+	color: var(--bz-slate);
+	font-size: 7px;
+	font-weight: var(--bz-fw-medium);
+	letter-spacing: 0.02em;
+}
+
+/* Icon exports are 2x (48 x 48) and drawn at 24 x 24. */
+:is(.page-template-template-industry, .editor-styles-wrapper) :is(.bz-industry-slot--icon, .bz-industry-slot--tile) :is(.wp-block-image, figure) {
+	width: 24px;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) :is(.bz-industry-slot--icon, .bz-industry-slot--tile) img {
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Hero card (y 112-596)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero {
+	padding-top: 23px; /* ESTIMATE: card top at y 112 under the 89px header. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero__card {
+	padding: 67px 40px 71px; /* ESTIMATE: label centre y ~189, button bottom y ~525. */
+	border-radius: 24px; /* ESTIMATE */
+	background: var(--bz-industry-hero-bg);
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero__head .bz-industry-title {
+	max-width: 760px;
+	margin: 6px auto 0; /* ESTIMATE: label centre y ~189, first line centre y ~238. */
+	font-size: 56px; /* ESTIMATE: "for Your Industry" spans ~428px. No preset (h-1 is 48px). */
+	line-height: 66px; /* ESTIMATE: line centres y ~238 and ~305. */
+	letter-spacing: -0.03em; /* ESTIMATE: tuned to the Figma line widths. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero__head .bz-industry-lead {
+	max-width: 730px; /* ESTIMATE: 3 lines, breaks as in Figma. */
+	margin-top: 14px; /* ESTIMATE */
+	font-size: 16px; /* ESTIMATE: first line "... Buckzy gives every" spans ~720px. */
+	line-height: 29px; /* ESTIMATE */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero .wp-block-buttons {
+	margin: 38px 0 0; /* ESTIMATE: button top y ~476. */
+}
+
+/* ---------------------------------------------------------------------------
+ * 2-10. Industry sections (three layouts)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section {
+	padding: var(--bz-industry-pad-top, 84px) 0 var(--bz-industry-pad-bottom, 88px); /* ESTIMATE: measured 82-87 / 84-91px per section; outliers set per section below. */
+	background: var(--bz-white);
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--tint {
+	background: var(--bz-industry-tint);
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--tint-blue {
+	background: var(--bz-industry-tint-blue);
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section__inner {
+	display: grid;
+	justify-content: space-between;
+	column-gap: 40px; /* Only matters below 1440px, where the columns shrink. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section__inner > * {
+	min-width: 0;
+	margin: 0;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-head {
+	grid-area: head;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section__media {
+	grid-area: media;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section__body {
+	grid-area: body;
+}
+
+/* Feature list: 24px icon, 12px gap, title and text. Two-line items repeat
+   every ~103px (centred and image-right layouts) or ~112px (image-left). */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-features {
+	display: grid;
+	row-gap: 22px; /* ESTIMATE: Remittances, measured at 100%. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-left .bz-industry-features {
+	row-gap: 31px; /* ESTIMATE: Banks, measured at 100%. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-feature {
+	display: grid;
+	grid-template-columns: 24px minmax(0, 1fr);
+	column-gap: 12px; /* ESTIMATE: icon x 74-98, title x ~110. */
+	align-items: start;
+	margin: 0;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-feature > * {
+	margin: 0;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-feature .bz-industry-slot--icon {
+	grid-row: 1 / span 2;
+	width: 24px;
+	height: 24px;
+	margin-top: 1px; /* Centred on the 26px title line. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-feature__title {
+	color: var(--bz-navy-deep);
+	font-size: 18px; /* ESTIMATE: no 18px preset. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 26px; /* ESTIMATE */
+	letter-spacing: -0.01em; /* ESTIMATE: tuned to the Figma line widths. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-feature__text {
+	margin-top: 3px; /* ESTIMATE. Declared after ".bz-industry-feature > *" (same specificity), so it wins. */
+	color: var(--bz-industry-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 26px; /* ESTIMATE */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section__body .wp-block-buttons {
+	margin: 30px 0 0; /* ESTIMATE: button top ~30px below the last feature. */
+}
+
+/* Illustration slots. The exports (assets/img/industries/, 3x) include their
+   Figma background box where the design has one, so they fill the slot. Each
+   slot is drawn at the export's 1x width (export width / 3) and its own height;
+   the ratios only size the placeholder when an image is missing. */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--media {
+	width: 100%;
+	max-width: var(--bz-industry-media-w, 600px);
+	aspect-ratio: var(--bz-industry-media-ratio, 600 / 440);
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--media:has(img) {
+	aspect-ratio: auto;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--banks {
+	--bz-industry-media-w: 501px; /* infra-img.png 1503 x 1116 */
+	--bz-industry-media-ratio: 1503 / 1116;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--marketplaces {
+	--bz-industry-media-w: 638px; /* payin-payout.png 1914 x 1575 (Figma x ~727-1366) */
+	--bz-industry-media-ratio: 1914 / 1575;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--gig {
+	--bz-industry-media-w: 601px; /* global-workforce.png 1803 x 1329 */
+	--bz-industry-media-ratio: 1803 / 1329;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--corporates {
+	--bz-industry-media-w: 598px; /* treasury.png 1794 x 1155 */
+	--bz-industry-media-ratio: 1794 / 1155;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--fintechs {
+	--bz-industry-media-w: 612px; /* buckzy.png 1836 x 1575 */
+	--bz-industry-media-ratio: 1836 / 1575;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--crypto {
+	--bz-industry-media-w: 515px; /* bridge-img.png 1545 x 1545, transparent (no box in Figma) */
+	--bz-industry-media-ratio: 1 / 1;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--trade {
+	--bz-industry-media-w: 653px; /* borders-img.png 1959 x 1035 (Figma x ~72-724) */
+	--bz-industry-media-ratio: 1959 / 1035;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--remittances {
+	--bz-industry-media-w: 607px; /* real-time-remit.png 1593 x 1188: drawn at the Figma box width (x ~759-1366); the export's proportions differ from the Figma box (607 x 525). */
+	--bz-industry-media-ratio: 1593 / 1188;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--students {
+	--bz-industry-media-w: 509px; /* student-land.png 1527 x 1245 */
+	--bz-industry-media-ratio: 1527 / 1245;
+}
+
+/* Layout A: media-left (Banks y 596-1375, Corporates y 3108-3898, Global Trade y 5688-6486).
+   Left column x 72-676, right column x ~817-1366; the button bottom lines up with the illustration bottom. */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-left .bz-industry-section__inner {
+	grid-template-columns: minmax(0, 653px) minmax(0, 552px); /* Left: widest illustration (Global Trade, 653px). Right: ESTIMATE, features x ~814-1366. */
+	grid-template-areas:
+		"head body"
+		"media body";
+	grid-template-rows: auto 1fr;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-left .bz-industry-title {
+	max-width: 620px; /* ESTIMATE: keeps the Figma heading breaks now that the column fits the 653px illustration. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-left .bz-industry-lead {
+	max-width: 606px; /* ESTIMATE: matches the Figma breaks of Banks ("Europe, the"), Corporates and Global Trade. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-left .bz-industry-section__media {
+	margin-top: 30px; /* ESTIMATE: Corporates intro bottom y ~3397, illustration top y ~3427. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-left .bz-industry-section__body {
+	align-self: end;
+}
+
+/* Layout B: media-right (Marketplaces y 1375-2271, Fintechs y 3898-4847, Remittances y 6486-7303).
+   Text column x 72-712, illustration right-aligned (ends x 1366), vertically centred. */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-right .bz-industry-section__inner {
+	grid-template-columns: minmax(0, 640px) minmax(0, 638px);
+	column-gap: 16px; /* 640 + 16 + 638 = 1294. */
+	grid-template-areas:
+		"head media"
+		"body media";
+	grid-template-rows: auto 1fr;
+}
+
+/* Feature text width: most Figma lines break at ~550-556px. */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-right .bz-industry-features {
+	max-width: 598px; /* ESTIMATE */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-right .bz-industry-lead {
+	max-width: 600px; /* ESTIMATE: matches the Figma line breaks. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-right .bz-industry-section__body {
+	margin-top: 30px; /* ESTIMATE: Remittances, measured at 100%. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-right .bz-industry-section__media {
+	align-self: center;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-right .bz-industry-slot--media {
+	margin-left: auto;
+}
+
+/* Layout C: centered (Gig y 2271-3108, Crypto y 4847-5688, Students y 7303-8258).
+   Illustration x 72-673, features x ~735-1366, both vertically centred. */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--centered .bz-industry-section__inner {
+	grid-template-columns: minmax(0, 601px) minmax(0, 631px);
+	grid-template-areas:
+		"head head"
+		"media body";
+	align-items: center;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--centered .bz-industry-head {
+	margin-bottom: var(--bz-industry-head-gap, 47px); /* ESTIMATE: Gig 47, Crypto ~55, Students ~66 (set per section below). */
+}
+
+/* Per-section spacing that differs from the default in Figma. ESTIMATE */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--banks {
+	--bz-industry-pad-top: 82px; /* Label ~82px below the hero card. */
+	--bz-industry-pad-bottom: 72px; /* Illustration bottom y ~1303, next band y ~1375. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--gig {
+	--bz-industry-pad-top: 82px;
+	--bz-industry-pad-bottom: 120px; /* Next band y ~3108 (section 837px tall with the 443px export). */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--corporates {
+	--bz-industry-pad-top: 87px;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--crypto {
+	--bz-industry-head-gap: 55px;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--students {
+	--bz-industry-head-gap: 66px; /* First feature title centre y ~7637. */
+}
+
+/* Crypto: the square globe export (515 x 515) has transparent margins and is
+   taller than the feature column (~471px); in Figma it does not make the
+   section taller, so it overlaps the row by 22px above and below. */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--crypto .bz-industry-section__media {
+	margin-block: -22px;
+}
+
+/* Global Trade: the ship export (653 x 345) sits lower than the intro in Figma;
+   button bottom y ~6392, section end y ~6486. ESTIMATE */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--trade {
+	--bz-industry-pad-bottom: 94px;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--trade .bz-industry-section__media {
+	margin-top: 54px;
+}
+
+/* Centred intro widths differ per section in Figma (line breaks). ESTIMATE */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--gig .bz-industry-lead {
+	max-width: 770px;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--crypto .bz-industry-lead {
+	max-width: 730px;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry--students .bz-industry-lead {
+	max-width: 1030px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 11. Why Buckzy (y 8258-8752)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why {
+	padding: 100px 0; /* ESTIMATE: cards y ~8358-8640, vertically centred. */
+	background: var(--bz-industry-tint-blue);
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 480px) minmax(0, 641px);
+	justify-content: space-between;
+	align-items: center;
+	column-gap: 40px;
+	padding-right: 28px; /* ESTIMATE: card grid ends at x ~1338. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__inner > * {
+	min-width: 0;
+	margin: 0;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__text {
+	position: relative;
+	isolation: isolate;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__text > :not(.bz-industry-slot--map) {
+	position: relative;
+	z-index: 1;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__text .bz-industry-title {
+	max-width: 420px; /* ESTIMATE: breaks before "Industry" as in Figma. */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__text .bz-industry-lead {
+	max-width: 400px; /* ESTIMATE */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__text strong {
+	color: var(--bz-navy-deep);
+	font-weight: var(--bz-fw-semibold);
+}
+
+/* Faint dotted world map behind the text (x ~15-500, y ~8430-8717). */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--map {
+	position: absolute;
+	z-index: 0;
+	top: 20px; /* ESTIMATE */
+	left: max(-57px, -1 * var(--bz-gutter)); /* ESTIMATE: x ~15 at 1440; never past the screen edge on smaller screens. */
+	width: 485px; /* whyBuckzy-map.png 1455 x 861 (3x), already faint and transparent. */
+	max-width: calc(100% + 57px);
+	aspect-ratio: 1455 / 861;
+	margin: 0;
+	background: none; /* Placeholder: dashed outline only, so the text stays readable. */
+	pointer-events: none;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--map .bz-industry-slot__label {
+	align-self: flex-end;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px; /* ESTIMATE */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__card {
+	display: grid;
+	grid-template-columns: 46px minmax(0, 1fr);
+	grid-template-rows: auto auto;
+	align-content: center;
+	column-gap: 18px; /* ESTIMATE */
+	min-height: 85px; /* ESTIMATE: cards ~310 x 85. */
+	margin: 0;
+	padding: 12px 20px; /* ESTIMATE */
+	border: 1px solid var(--bz-industry-card-border);
+	border-radius: 10px; /* ESTIMATE */
+	background: var(--bz-white);
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__card > * {
+	margin: 0;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--tile {
+	grid-row: 1 / span 2;
+	align-self: center;
+	width: 46px;
+	height: 46px;
+	border-radius: 6px; /* ESTIMATE */
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--tile,
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--tile:has(img) {
+	border: 0;
+	background: var(--bz-industry-tile);
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__value {
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--stat); /* 20px. ESTIMATE */
+	font-weight: var(--bz-fw-semibold);
+	line-height: 24px;
+}
+
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__caption {
+	color: var(--bz-industry-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 22px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 12-13. CTA band and stats strip (global components, spacing only)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why + .bz-cta {
+	margin-top: 100px; /* ESTIMATE: CTA y 8852-9228. */
+}
+
+/* ---------------------------------------------------------------------------
+ * Desktop column at 1440px and wider (same fix as home.css and product.css):
+ * keep the Figma column when a scrollbar leaves ~1425px.
+ * ------------------------------------------------------------------------- */
+@media (min-width: 1440px) {
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-wrap {
+		width: var(--bz-industry-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-industry-wrap)) / 2);
+	}
+}
+
+/* ===========================================================================
+ * Below the 1440px desktop. PROPOSAL ONLY: no tablet or mobile frames exist
+ * (decision D5). 1024-1439 needs no rules: the grids and image slots above
+ * are fluid. See docs/RESPONSIVE-PROPOSALS.md.
+ * ======================================================================== */
+@media (max-width: 1023px) {
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-title {
+		font-size: 32px; /* Same step as the homepage and Product page titles. */
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero__head .bz-industry-title {
+		font-size: 44px;
+		line-height: 1.2;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section {
+		padding: 64px 0;
+	}
+
+	/* Stack in DOM (reading) order: text, illustration, features for A and C;
+	   text, features, button, illustration for B. */
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section .bz-industry-section__inner,
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__inner {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: none;
+		grid-template-rows: none;
+		row-gap: 40px;
+		padding-right: 0;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section :is(.bz-industry-head, .bz-industry-section__media, .bz-industry-section__body) {
+		grid-area: auto;
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section__media {
+		justify-self: center;
+		width: 100%;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section .bz-industry-slot--media {
+		margin-inline: auto;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-section--media-left .bz-industry-section__body {
+		align-self: auto;
+	}
+
+	/* Map stays behind the text block once the stat cards stack under it. */
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--map {
+		top: 0;
+		height: 100%;
+		aspect-ratio: auto;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-title {
+		font-size: 28px; /* Same step as the homepage and Product page titles. */
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero__head .bz-industry-title {
+		font-size: 34px;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero__head .bz-industry-lead {
+		font-size: 16px;
+		line-height: 26px;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-hero__card {
+		padding: 48px 20px;
+		border-radius: 16px;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why {
+		padding: 64px 0;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-why__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	:is(.page-template-template-industry, .editor-styles-wrapper) .bz-industry-slot--map {
+		width: 100%;
+		max-width: 100%;
+	}
+}

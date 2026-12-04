@@ -1,0 +1,784 @@
+/*
+ * Global Accounts page (template "Global Accounts page"; Figma "Buckzy (Copy)" >
+ * Final > "Global Accounts", 1440px desktop only).
+ *
+ * The hero, image slots, eyebrow, body text and checklist reuse the product
+ * detail styles (product-detail.css, prefix bz-pd-). This file adds the page's
+ * own sections; every class starts with bz-global-accounts- and every selector
+ * is scoped to the template (and the editor). The Figma connector has no access
+ * to the file, so values come from the view-only render: ESTIMATE = +/-4px.
+ * Buttons, the CTA band and the stats strip use the global components
+ * (components.css), including their hover, pointer and focus states.
+ */
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) {
+	--bz-ga-card: #f3f8ff; /* Figma: capability cards. */
+	--bz-ga-ui-blue: #0059bb; /* Figma: checkboxes and toggle. */
+	--bz-ga-ui-row: rgba(222, 232, 255, 0.6); /* Figma: #dee8ff at 60%, checklist and toggle rows. */
+	--bz-ga-blue: #1f55d6; /* ESTIMATE: bars, checkbox, toggle. */
+	--bz-ga-track: #dfe4ec; /* ESTIMATE: bar track. */
+	--bz-ga-line: #e3e8f1; /* ESTIMATE: field and chip outlines. */
+	--bz-ga-chip: #e7edff; /* Sampled from the Figma 1440 render: chip fill. */
+	--bz-ga-field: #f0f3ff; /* Sampled from the Figma 1440 render: vIBAN field fill. */
+	--bz-ga-shadow: 0 1px 4px rgba(16, 38, 84, 0.1); /* ESTIMATE */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) :where(.bz-global-accounts-fiat, .bz-global-accounts-caps) :where(h2, h3, p, ul) {
+	margin: 0;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) :where(.bz-global-accounts-fiat, .bz-global-accounts-caps) {
+	margin-block: 0;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-title {
+	color: var(--bz-navy-deep);
+	font-size: 38px; /* ESTIMATE: "Fiat Named Accounts" spans ~367px, "Powerful Financial Capabilities" ~515px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 46px;
+	letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Hero (panel y 111-591; dashboard x 678-1263, y 140-558)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero {
+	padding-top: 22px; /* ESTIMATE */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero .bz-pd-hero__panel {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 585px);
+	column-gap: 0; /* The H1's first line ("Global Named and Virtual") needs ~543px. */
+	min-height: 480px; /* ESTIMATE */
+	padding: 29px 105px 33px 48px; /* ESTIMATE: image x 678-1263, y 140-558. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-pd-slot--ga-hero {
+	width: 100%;
+	aspect-ratio: 585 / 418;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero .bz-pd-hero__text {
+	max-width: 556px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero .bz-pd-text {
+	max-width: 490px; /* ESTIMATE: Figma breaks after "corporates". */
+	margin-top: 9px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero .bz-pd-hero__title {
+	margin-top: 9px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero .wp-block-buttons {
+	margin-top: 20px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Fiat Named Accounts (image x 72-746, y 676-1213; text from x 790)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-fiat {
+	padding-top: 85px; /* ESTIMATE */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-fiat__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 674fr) minmax(0, 576fr);
+	column-gap: 44px;
+	align-items: center;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-pd-slot--ga-fiat {
+	width: 100%;
+	aspect-ratio: 674 / 537;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-fiat__text {
+	max-width: 520px; /* ESTIMATE: text wraps at x ~1307. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-fiat__text .bz-pd-text {
+	margin-top: 10px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-checklist {
+	margin-top: 21px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-checklist li {
+	color: var(--bz-navy-deep);
+	font-weight: var(--bz-fw-medium);
+	line-height: 40px; /* ESTIMATE: items 40px apart. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-checklist li + li {
+	margin-top: 0;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-checklist li::before {
+	top: 16px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Powerful Financial Capabilities (heading y ~1302; cards 1444-2470)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-caps {
+	padding: 89px 0 100px; /* ESTIMATE: CTA band starts at y 2571. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-caps__intro {
+	max-width: 500px; /* Figma breaks after "financial" (checked against the 1440 frame). */
+	margin: 13px auto 0;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 26px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card {
+	margin: 0;
+	padding: 25px;
+	border-radius: 12px; /* Figma */
+	background: var(--bz-ga-card);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card--wide {
+	min-height: 316px; /* Figma */
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 641px);
+	column-gap: 40px;
+	margin-top: 33px;
+	padding-right: 70px; /* ESTIMATE: right column x 657-1298. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-row {
+	display: grid;
+	column-gap: 20px;
+	margin-top: 20px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-row--a {
+	grid-template-columns: minmax(0, 711fr) minmax(0, 563fr);
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-row--b {
+	grid-template-columns: minmax(0, 487fr) minmax(0, 790fr);
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-row--a .bz-global-accounts-card {
+	min-height: 290px; /* Figma */
+}
+
+/* Figma: the Operating Bank Accounts text sits 4px lower and is 494px wide. */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-row--a .bz-global-accounts-card:last-child .bz-global-accounts-card__text {
+	max-width: 494px;
+	margin-top: 12px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-row--b .bz-global-accounts-card {
+	min-height: 388px; /* ESTIMATE */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card__title {
+	color: var(--bz-navy-deep);
+	font-size: 24px; /* Figma */
+	font-weight: var(--bz-fw-medium);
+	line-height: 31px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card__title--lg {
+	max-width: 360px; /* Figma breaks after "Segregated". */
+	font-size: 34px; /* Figma */
+	line-height: 44px;
+	letter-spacing: -0.02em;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card__text {
+	margin-top: 8px; /* Figma: text at card top + 64. */
+	color: rgba(0, 34, 74, 0.6); /* Figma: navy at 60%. */
+	font-size: 16px; /* Figma */
+	line-height: 29px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card--wide .bz-global-accounts-card__text {
+	margin-top: 0;
+	line-height: 28px;
+}
+
+/* Illustrations: drawn in CSS, not interactive (no pointer, no focus). */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) :is(.bz-global-accounts-bars, .bz-global-accounts-ui) {
+	cursor: default;
+	user-select: none;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-icon {
+	display: block;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	object-fit: contain;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-icon--flag {
+	width: 20px; /* Larger flags (2026-12-01 review); the file is 40 x 38, so this is its 2x size. */
+	height: 19px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui-row .bz-global-accounts-icon {
+	width: 20px; /* Figma: like / dislike icons. */
+	height: 20px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui--toggle .bz-global-accounts-ui-row .bz-global-accounts-icon {
+	width: 24px; /* Figma: revenue-ops icon. */
+	height: 24px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-icon--md {
+	width: 34px; /* Reference render: link glyph about 42px at 1.25x. */
+	height: 34px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-icon--copy {
+	width: 13px; /* copy-icon.png is a 2x export: 26 x 30. */
+	height: 15px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-icon--coin {
+	width: 44px;
+	height: 44px;
+}
+
+/* Missing export: an empty, outlined box of the icon's size. */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-icon--missing {
+	border: 1px dashed rgba(100, 119, 144, 0.6);
+	border-radius: 3px;
+	background: rgba(100, 119, 144, 0.1);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-icon--coin.bz-global-accounts-icon--missing {
+	border-radius: 50%;
+}
+
+/* Customer Segregated Bank Accounts: currency bars (rows 46px apart). */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars {
+	display: grid;
+	row-gap: 11px;
+	margin-top: 30px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__row {
+	display: flex;
+	align-items: center;
+	height: 35px;
+	padding: 0 20px 0 22px;
+	border-radius: 4px;
+	background: var(--bz-white);
+	box-shadow: var(--bz-ga-shadow);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__code {
+	width: 58px; /* Was 63px: 5px less to offset the larger flag, so the bars start at the same x. */
+	padding-left: 9px;
+	color: var(--bz-navy-deep);
+	font-size: 11px;
+	font-weight: var(--bz-fw-semibold);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__track {
+	flex: 1;
+	height: 8px;
+	border-radius: 4px;
+	background: var(--bz-ga-track);
+	overflow: hidden;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__fill {
+	display: block;
+	height: 100%;
+	border-radius: 4px;
+	background: var(--bz-ga-blue);
+}
+
+/* Bar lengths as drawn in Figma (not proportional to the labels). */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__fill--1 { width: 95%; }
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__fill--2 { width: 37%; }
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__fill--3 { width: 19%; }
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__fill--4 { width: 11%; }
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__pct {
+	width: 48px;
+	color: var(--bz-pd-text);
+	font-size: 11px;
+	text-align: right;
+}
+
+/* Small interface rows (checkbox rows, toggle row). */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui {
+	margin-top: 25px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui--checks,
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui--toggle {
+	display: grid;
+	row-gap: 10px; /* Figma */
+	margin-top: 44px; /* Figma: first row at card top + 166. */
+	max-width: 595px;
+	margin-left: 28px; /* Figma: rows from card x 53. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui--toggle {
+	max-width: 438px;
+	margin-top: 32px; /* Figma: row at card top + 158. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui-row {
+	display: flex;
+	align-items: center;
+	column-gap: 12px;
+	min-height: 40px; /* Figma */
+	padding: 0 24px 0 12px; /* Figma: checkbox x +12, icons end 24 from the right. */
+	border-radius: 5px;
+	background: var(--bz-ga-ui-row);
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.12); /* Figma */
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui--toggle .bz-global-accounts-ui-row {
+	min-height: 64px; /* Figma */
+	padding: 0 16px; /* Figma: icon x +16, toggle 16 from the right. */
+	border-radius: 5px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui-row__label {
+	flex: 1;
+	color: #003069; /* Figma */
+	font-size: 14px; /* Figma */
+	font-weight: var(--bz-fw-semibold);
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui-row__end {
+	display: flex;
+	align-items: center;
+	column-gap: 13px; /* Figma: like / dislike 33px apart. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-checkbox {
+	flex: none;
+	width: 16px; /* Figma */
+	height: 16px;
+	/* Figma's checkbox vector: blue square (1.6px corners) with the tick cut out. */
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%230059BB' d='M6.6 10.092L4.104 7.596C4.01067 7.50267 3.896 7.45267 3.76 7.446C3.624 7.43933 3.50267 7.48933 3.396 7.596C3.28933 7.70267 3.236 7.82067 3.236 7.95C3.236 8.07933 3.28933 8.19733 3.396 8.304L6.035 10.942C6.19633 11.104 6.38467 11.185 6.6 11.185C6.81533 11.185 7.004 11.104 7.166 10.942L12.642 5.466C12.7353 5.372 12.7853 5.257 12.792 5.121C12.7987 4.985 12.7487 4.864 12.642 4.758C12.5353 4.652 12.4177 4.59867 12.289 4.598C12.1603 4.59733 12.042 4.65067 11.934 4.758L6.6 10.092ZM1.616 16C1.15533 16 0.771 15.846 0.463 15.538C0.155 15.23 0.000666667 14.8453 0 14.384V1.616C0 1.15533 0.154333 0.771 0.463 0.463C0.771667 0.155 1.156 0.000666667 1.616 0H14.385C14.845 0 15.2293 0.154333 15.538 0.463C15.8467 0.771667 16.0007 1.156 16 1.616V14.385C16 14.845 15.846 15.2293 15.538 15.538C15.23 15.8467 14.8453 16.0007 14.384 16H1.616Z'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-toggle {
+	position: relative;
+	display: block;
+	width: 48px; /* Figma */
+	height: 24px;
+	border-radius: 44px;
+	background: var(--bz-ga-ui-blue);
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.07); /* Figma */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-toggle::after {
+	content: "";
+	position: absolute;
+	top: 2px; /* Figma: 20px knob at (26, 2). */
+	right: 2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #edf1f8;
+}
+
+/* Virtual IBAN: link tile and IBAN field. */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui--viban {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 37px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-linktile {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 83px;
+	height: 83px;
+	border-radius: 18px;
+	background: #e6f0fd; /* Sampled from the reference render. */
+	box-shadow: 0 6px 30px rgba(41, 98, 255, 0.6);
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	align-self: stretch;
+	height: 46px;
+	margin-top: 39px;
+	padding: 0 14px;
+	border: 1px solid var(--bz-ga-line);
+	border-radius: 6px;
+	background: var(--bz-ga-field);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field__value {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--bz-slate);
+	font: inherit;
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	text-overflow: ellipsis;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field__value:focus {
+	outline: none;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field:focus-within {
+	border-color: #0059bb;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field__copy {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	margin-right: -6px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field__copy:hover,
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field__copy:focus-visible {
+	background: rgba(0, 89, 187, 0.1);
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field__copy:focus-visible {
+	outline: 2px solid #0059bb;
+	outline-offset: 1px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field.is-copied {
+	border-color: #1a8a4a;
+}
+
+/* Stablecoin Wallets: chips and coins. */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui--coins {
+	margin-top: 20px; /* Figma: chips at card top + 142. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px; /* Figma */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 154px; /* Figma: 154 x 40. */
+	min-height: 40px;
+	padding: 0 13px;
+	text-align: center;
+	border: 1px solid #c4c6cf; /* Figma */
+	border-radius: 4px;
+	background: #e7eeff; /* Figma */
+	color: #111c2c; /* Figma */
+	font-size: 14px; /* Figma */
+	font-weight: 700; /* Figma */
+	letter-spacing: 0.7px; /* Figma */
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 28px;
+	margin-top: 54px;
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item {
+	display: flex;
+	position: relative;
+	align-items: center;
+	justify-content: center;
+	width: 88px;
+	height: 88px;
+	border-radius: 50%;
+}
+
+/* Figma rings: two soft white circles (28% white, 4px layer blur), outer and inner. */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item::before,
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.28);
+	filter: blur(4px);
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item::after {
+	inset: 16%; /* Figma: 77 / 114. */
+}
+
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item .bz-global-accounts-icon {
+	position: relative;
+	z-index: 1;
+}
+
+/* Desktop: Figma layout. A 575 x 124 row centred in the card, 37px under the chips;
+   rings 114px (USDT 124px) and each coin at its own Figma size and offset. */
+@media (min-width: 1280px) {
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins {
+		display: block;
+		position: relative;
+		width: 575px;
+		height: 124px;
+		margin: 37px auto 0;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item {
+		display: block;
+		position: absolute;
+		top: 5px;
+		width: 114px;
+		height: 114px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item::after {
+		inset: 18.5px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item .bz-global-accounts-icon {
+		position: absolute;
+		top: 30px;
+		left: 31px;
+		width: 42px;
+		height: 43px;
+		max-width: none;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(1) {
+		left: 0;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(2) {
+		left: 116px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(2) .bz-global-accounts-icon {
+		width: 41px;
+		height: 42px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(3) {
+		top: 0;
+		left: 226px;
+		width: 124px;
+		height: 124px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(3)::after {
+		inset: 20px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(3) .bz-global-accounts-icon {
+		top: 32px;
+		left: 33px;
+		width: 59px;
+		height: 60px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(4) {
+		left: 345px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(4) .bz-global-accounts-icon {
+		top: 35px;
+		left: 36px;
+		width: 41px;
+		height: 42px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(5) {
+		left: 461px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item:nth-child(5) .bz-global-accounts-icon {
+		width: 52px;
+		height: 54px;
+	}
+}
+
+/* ===========================================================================
+ * Below the desktop. PROPOSAL ONLY (no tablet or mobile frames, D5).
+ * ========================================================================= */
+@media (max-width: 1279px) {
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero .bz-pd-hero__panel {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+		padding-right: 40px;
+		padding-left: 40px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-fiat__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: 40px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card--wide {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+		padding-right: 26px;
+	}
+}
+
+@media (max-width: 1023px) {
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero .bz-pd-hero__panel {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-pd-slot--ga-hero {
+		max-width: 585px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-fiat {
+		padding-top: 64px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-fiat__inner {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 36px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-pd-slot--ga-fiat {
+		max-width: 674px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-fiat__text {
+		max-width: 640px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-caps {
+		padding: 64px 0 72px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card--wide {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 14px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) :is(.bz-global-accounts-row--a, .bz-global-accounts-row--b) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 20px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) :is(.bz-global-accounts-row--a, .bz-global-accounts-row--b) .bz-global-accounts-card {
+		min-height: 0;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-title {
+		font-size: 32px;
+		line-height: 42px;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-hero .bz-pd-hero__panel {
+		padding: 28px 20px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-title {
+		font-size: 26px;
+		line-height: 34px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card {
+		padding: 22px 18px 24px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-card__title--lg {
+		font-size: 24px;
+		line-height: 32px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) :is(.bz-global-accounts-ui--checks, .bz-global-accounts-ui--toggle) {
+		margin-left: 0;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__row {
+		padding: 0 12px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__code {
+		width: 46px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-bars__pct {
+		width: 38px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-ui-row__label {
+		font-size: 11px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-chips {
+		gap: 12px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-chip {
+		min-width: 0;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins {
+		gap: 8px;
+		margin-top: 28px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-coins__item {
+		width: 56px;
+		height: 56px;
+	}
+
+	:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-icon--coin {
+		width: 36px;
+		height: 36px;
+	}
+}
+
+/* Copy feedback: a small "Copied!" tag above the button. */
+:is(.page-template-template-global-accounts, .editor-styles-wrapper) .bz-global-accounts-field__copy[data-label]::after {
+	content: attr(data-label);
+	position: absolute;
+	right: 8px;
+	bottom: calc(100% + 6px);
+	padding: 4px 10px;
+	border-radius: 4px;
+	background: #003069;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+	pointer-events: none;
+}

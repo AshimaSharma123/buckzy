@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-tile__body">
 
 <!-- wp:heading {"level":3,"className":"bz-tile__title"} -->
-<h3 class="wp-block-heading bz-tile__title"><?php echo esc_html__( 'Global Clearing, and Settlement', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-tile__title"><?php echo buckzy_pattern_link( __( 'Global Clearing, and Settlement', 'buckzy' ), 'products' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-tile__desc"} -->
@@ -57,7 +57,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-tile__body">
 
 <!-- wp:heading {"level":3,"className":"bz-tile__title"} -->
-<h3 class="wp-block-heading bz-tile__title"><?php echo esc_html__( 'Embedded Banking', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-tile__title"><?php echo buckzy_pattern_link( __( 'Embedded Banking', 'buckzy' ), 'products' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-tile__desc"} -->
@@ -93,7 +93,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-tile__body">
 
 <!-- wp:heading {"level":3,"className":"bz-tile__title"} -->
-<h3 class="wp-block-heading bz-tile__title"><?php echo esc_html__( 'Stablecoin Infrastructure', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-tile__title"><?php echo buckzy_pattern_link( __( 'Stablecoin Infrastructure', 'buckzy' ), 'products' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-tile__desc"} -->
@@ -123,7 +123,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-tile__body">
 
 <!-- wp:heading {"level":3,"className":"bz-tile__title"} -->
-<h3 class="wp-block-heading bz-tile__title"><?php echo esc_html__( 'FX and Treasury', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-tile__title"><?php echo buckzy_pattern_link( __( 'FX and Treasury', 'buckzy' ), 'products' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-tile__desc"} -->
@@ -153,7 +153,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wp-block-group bz-tile__body">
 
 <!-- wp:heading {"level":3,"className":"bz-tile__title"} -->
-<h3 class="wp-block-heading bz-tile__title"><?php echo esc_html__( 'Card Issuing Solutions', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-tile__title"><?php echo buckzy_pattern_link( __( 'Card Issuing Solutions', 'buckzy' ), 'products' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-tile__desc"} -->

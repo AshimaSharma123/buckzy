@@ -1,0 +1,842 @@
+{
+ "assets/img/about-us/API-first.png": {
+  "h": 26,
+  "src": "",
+  "w": 38
+ },
+ "assets/img/about-us/abdul-k-naushad.png": {
+  "h": 249,
+  "src": "assets/img/optimized/about-us/abdul-k-naushad.webp",
+  "w": 306
+ },
+ "assets/img/about-us/banking-service.png": {
+  "h": 38,
+  "src": "",
+  "w": 38
+ },
+ "assets/img/about-us/brazil.png": {
+  "h": 30,
+  "src": "",
+  "w": 30
+ },
+ "assets/img/about-us/canada-img.png": {
+  "h": 30,
+  "src": "",
+  "w": 25
+ },
+ "assets/img/about-us/carlos.png": {
+  "h": 249,
+  "src": "assets/img/optimized/about-us/carlos.webp",
+  "w": 306
+ },
+ "assets/img/about-us/cross-border-img.png": {
+  "h": 38,
+  "src": "",
+  "w": 37
+ },
+ "assets/img/about-us/digital-asset.png": {
+  "h": 38,
+  "src": "",
+  "w": 38
+ },
+ "assets/img/about-us/india.png": {
+  "h": 30,
+  "src": "",
+  "w": 30
+ },
+ "assets/img/about-us/marcelo.png": {
+  "h": 250,
+  "src": "assets/img/optimized/about-us/marcelo.webp",
+  "w": 306
+ },
+ "assets/img/about-us/our-mission.png": {
+  "h": 515,
+  "src": "assets/img/optimized/about-us/our-mission.webp",
+  "w": 645
+ },
+ "assets/img/about-us/our-vision.png": {
+  "h": 516,
+  "src": "assets/img/optimized/about-us/our-vision.webp",
+  "w": 646
+ },
+ "assets/img/about-us/sha-kader.png": {
+  "h": 247,
+  "src": "assets/img/optimized/about-us/sha-kader.webp",
+  "w": 306
+ },
+ "assets/img/about-us/united-arab.png": {
+  "h": 30,
+  "src": "",
+  "w": 30
+ },
+ "assets/img/about-us/united-kindom.png": {
+  "h": 30,
+  "src": "",
+  "w": 30
+ },
+ "assets/img/about-us/united-states.png": {
+  "h": 30,
+  "src": "",
+  "w": 30
+ },
+ "assets/img/card-issuing-solutions/AI-fraud.png": {
+  "h": 20,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/card-issuing-solutions/API-first.png": {
+  "h": 24,
+  "src": "",
+  "w": 34
+ },
+ "assets/img/card-issuing-solutions/PCI-icon.png": {
+  "h": 20,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/card-issuing-solutions/card-dashboard-img.png": {
+  "h": 470,
+  "src": "assets/img/optimized/card-issuing-solutions/card-dashboard-img.webp",
+  "w": 705
+ },
+ "assets/img/card-issuing-solutions/digital-payments.png": {
+  "h": 32,
+  "src": "",
+  "w": 34
+ },
+ "assets/img/card-issuing-solutions/dynamic-tokenization.png": {
+  "h": 20,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/card-issuing-solutions/enhancing.png": {
+  "h": 32,
+  "src": "",
+  "w": 32
+ },
+ "assets/img/card-issuing-solutions/grow-revenue.png": {
+  "h": 38,
+  "src": "",
+  "w": 37
+ },
+ "assets/img/card-issuing-solutions/physical-cards.png": {
+  "h": 32,
+  "src": "",
+  "w": 47
+ },
+ "assets/img/card-issuing-solutions/prepaid-card.png": {
+  "h": 369,
+  "src": "assets/img/optimized/card-issuing-solutions/prepaid-card.webp",
+  "w": 473
+ },
+ "assets/img/card-issuing-solutions/secured-credit-card.png": {
+  "h": 352,
+  "src": "assets/img/optimized/card-issuing-solutions/secured-credit-card.webp",
+  "w": 480
+ },
+ "assets/img/card-issuing-solutions/secured-transactions-rightimg.png": {
+  "h": 538,
+  "src": "assets/img/optimized/card-issuing-solutions/secured-transactions-rightimg.webp",
+  "w": 672
+ },
+ "assets/img/card-issuing-solutions/stablecoin-enabled.png": {
+  "h": 32,
+  "src": "",
+  "w": 32
+ },
+ "assets/img/card-issuing-solutions/virtual-cards.png": {
+  "h": 32,
+  "src": "",
+  "w": 32
+ },
+ "assets/img/clearing-settlement/banner-img.png": {
+  "h": 408,
+  "src": "assets/img/optimized/clearing-settlement/banner-img.webp",
+  "w": 590
+ },
+ "assets/img/clearing-settlement/global-acc-img.png": {
+  "h": 292,
+  "src": "assets/img/optimized/clearing-settlement/global-acc-img.webp",
+  "w": 305
+ },
+ "assets/img/clearing-settlement/network-signal-img.png": {
+  "h": 151,
+  "src": "",
+  "w": 198
+ },
+ "assets/img/clearing-settlement/pay-in-network.png": {
+  "h": 483,
+  "src": "assets/img/optimized/clearing-settlement/pay-in-network.webp",
+  "w": 609
+ },
+ "assets/img/clearing-settlement/payment-routing-img-1.png": {
+  "h": 130,
+  "src": "",
+  "w": 150
+ },
+ "assets/img/clearing-settlement/payment-routing-img-2.png": {
+  "h": 178,
+  "src": "assets/img/optimized/clearing-settlement/payment-routing-img-2.webp",
+  "w": 186
+ },
+ "assets/img/clearing-settlement/payment-routing-img-3.png": {
+  "h": 217,
+  "src": "assets/img/optimized/clearing-settlement/payment-routing-img-3.webp",
+  "w": 217
+ },
+ "assets/img/clearing-settlement/payout-s-icon.png": {
+  "h": 30,
+  "src": "",
+  "w": 30
+ },
+ "assets/img/clearing-settlement/real-time-icon.png": {
+  "h": 32,
+  "src": "",
+  "w": 32
+ },
+ "assets/img/clearing-settlement/tokenized-img.png": {
+  "h": 294,
+  "src": "assets/img/optimized/clearing-settlement/tokenized-img.webp",
+  "w": 331
+ },
+ "assets/img/fx-treasury-services/FX-banner.png": {
+  "h": 450,
+  "src": "assets/img/optimized/fx-treasury-services/FX-banner.webp",
+  "w": 689
+ },
+ "assets/img/fx-treasury-services/forward-contract.png": {
+  "h": 410,
+  "src": "assets/img/optimized/fx-treasury-services/forward-contract.webp",
+  "w": 552
+ },
+ "assets/img/fx-treasury-services/instant-icon1.png": {
+  "h": 24,
+  "src": "",
+  "w": 23
+ },
+ "assets/img/fx-treasury-services/instant-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 25
+ },
+ "assets/img/fx-treasury-services/instant-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/fx-treasury-services/instant-right-img.png": {
+  "h": 393,
+  "src": "assets/img/optimized/fx-treasury-services/instant-right-img.webp",
+  "w": 655
+ },
+ "assets/img/fx-treasury-services/maximize-icon1.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/fx-treasury-services/maximize-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/fx-treasury-services/maximize-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/fx-treasury-services/maximize-right-img.png": {
+  "h": 531,
+  "src": "assets/img/optimized/fx-treasury-services/maximize-right-img.webp",
+  "w": 722
+ },
+ "assets/img/fx-treasury-services/operations-1.png": {
+  "h": 40,
+  "src": "",
+  "w": 40
+ },
+ "assets/img/fx-treasury-services/operations-2.png": {
+  "h": 40,
+  "src": "",
+  "w": 40
+ },
+ "assets/img/fx-treasury-services/operations-3.png": {
+  "h": 40,
+  "src": "",
+  "w": 40
+ },
+ "assets/img/fx-treasury-services/rates-icon1.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/fx-treasury-services/rates-icon2.png": {
+  "h": 26,
+  "src": "",
+  "w": 22
+ },
+ "assets/img/fx-treasury-services/rates-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/global-acc/copy-icon.png": {
+  "h": 15,
+  "src": "",
+  "w": 13
+ },
+ "assets/img/global-acc/eur.png": {
+  "h": 19,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/global-acc/fiat-img.png": {
+  "h": 538,
+  "src": "assets/img/optimized/global-acc/fiat-img.webp",
+  "w": 674
+ },
+ "assets/img/global-acc/gbp.png": {
+  "h": 19,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/global-acc/global-img.png": {
+  "h": 452,
+  "src": "assets/img/optimized/global-acc/global-img.webp",
+  "w": 585
+ },
+ "assets/img/global-acc/optimized-icon.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/global-acc/sgd.png": {
+  "h": 19,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/global-acc/stablecoin-1.png": {
+  "h": 43,
+  "src": "",
+  "w": 42
+ },
+ "assets/img/global-acc/stablecoin-2.png": {
+  "h": 42,
+  "src": "",
+  "w": 41
+ },
+ "assets/img/global-acc/stablecoin-3.png": {
+  "h": 60,
+  "src": "",
+  "w": 59
+ },
+ "assets/img/global-acc/stablecoin-4.png": {
+  "h": 42,
+  "src": "",
+  "w": 41
+ },
+ "assets/img/global-acc/stablecoin-5.png": {
+  "h": 54,
+  "src": "",
+  "w": 52
+ },
+ "assets/img/global-acc/thumb-down.png": {
+  "h": 20,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/global-acc/thumb-up.png": {
+  "h": 20,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/global-acc/usd.png": {
+  "h": 19,
+  "src": "",
+  "w": 20
+ },
+ "assets/img/global-acc/virtual-img.png": {
+  "h": 41,
+  "src": "",
+  "w": 41
+ },
+ "assets/img/global/footer-image-1.png": {
+  "h": 67,
+  "src": "assets/img/optimized/global/footer-image-1.webp",
+  "w": 169
+ },
+ "assets/img/global/footer-image-2.png": {
+  "h": 65,
+  "src": "assets/img/optimized/global/footer-image-2.webp",
+  "w": 164
+ },
+ "assets/img/global/footer-image-3.png": {
+  "h": 65,
+  "src": "assets/img/optimized/global/footer-image-3.webp",
+  "w": 164
+ },
+ "assets/img/global/footer-image-4.png": {
+  "h": 62,
+  "src": "assets/img/optimized/global/footer-image-4.webp",
+  "w": 155
+ },
+ "assets/img/home/blue-bg-map.png": {
+  "h": 508,
+  "src": "assets/img/optimized/home/blue-bg-map.webp",
+  "w": 771
+ },
+ "assets/img/home/feature-api-integration.png": {
+  "h": 279,
+  "src": "assets/img/optimized/home/feature-api-integration.webp",
+  "w": 571
+ },
+ "assets/img/home/feature-web-portal.png": {
+  "h": 282,
+  "src": "assets/img/optimized/home/feature-web-portal.webp",
+  "w": 575
+ },
+ "assets/img/home/hero-hex-graphic.png": {
+  "h": 474,
+  "src": "assets/img/optimized/home/hero-hex-graphic.webp",
+  "w": 463
+ },
+ "assets/img/home/payments-world-map.png": {
+  "h": 442,
+  "src": "assets/img/optimized/home/payments-world-map.webp",
+  "w": 738
+ },
+ "assets/img/home/tile-card-issuing.png": {
+  "h": 261,
+  "src": "assets/img/optimized/home/tile-card-issuing.webp",
+  "w": 294
+ },
+ "assets/img/home/tile-embedded-banking.png": {
+  "h": 288,
+  "src": "assets/img/optimized/home/tile-embedded-banking.webp",
+  "w": 294
+ },
+ "assets/img/home/tile-fx-treasury.png": {
+  "h": 242,
+  "src": "assets/img/optimized/home/tile-fx-treasury.webp",
+  "w": 274
+ },
+ "assets/img/home/tile-global-clearing.png": {
+  "h": 312,
+  "src": "assets/img/optimized/home/tile-global-clearing.webp",
+  "w": 312
+ },
+ "assets/img/home/tile-stablecoins.png": {
+  "h": 250,
+  "src": "assets/img/optimized/home/tile-stablecoins.webp",
+  "w": 308
+ },
+ "assets/img/icons/Fintechs.png": {
+  "h": 35,
+  "src": "",
+  "w": 33
+ },
+ "assets/img/icons/corporates.png": {
+  "h": 34,
+  "src": "",
+  "w": 39
+ },
+ "assets/img/icons/digital-marketplace.png": {
+  "h": 36,
+  "src": "",
+  "w": 35
+ },
+ "assets/img/icons/gig-economy.png": {
+  "h": 40,
+  "src": "",
+  "w": 37
+ },
+ "assets/img/icons/global-section-icon.png": {
+  "h": 33,
+  "src": "",
+  "w": 33
+ },
+ "assets/img/icons/global-trade-icon.png": {
+  "h": 41,
+  "src": "",
+  "w": 39
+ },
+ "assets/img/icons/icon-bank.png": {
+  "h": 35,
+  "src": "",
+  "w": 35
+ },
+ "assets/img/icons/icon-crypto.png": {
+  "h": 41,
+  "src": "",
+  "w": 25
+ },
+ "assets/img/icons/icon-remit.png": {
+  "h": 39,
+  "src": "",
+  "w": 37
+ },
+ "assets/img/icons/icon-studen.png": {
+  "h": 38,
+  "src": "",
+  "w": 33
+ },
+ "assets/img/industries/api-endpoints.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/borders-icon1.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/borders-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/borders-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/borders-icon4.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/borders-img.png": {
+  "h": 345,
+  "src": "assets/img/optimized/industries/borders-img.webp",
+  "w": 653
+ },
+ "assets/img/industries/bridge-icon1.png": {
+  "h": 25,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/bridge-icon2.png": {
+  "h": 26,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/bridge-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/bridge-icon4.png": {
+  "h": 28,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/bridge-img.png": {
+  "h": 515,
+  "src": "assets/img/optimized/industries/bridge-img.webp",
+  "w": 515
+ },
+ "assets/img/industries/buckzy-icon1.png": {
+  "h": 17,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/buckzy-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/buckzy-icon3.png": {
+  "h": 26,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/buckzy-icon4.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/buckzy.png": {
+  "h": 525,
+  "src": "assets/img/optimized/industries/buckzy.webp",
+  "w": 612
+ },
+ "assets/img/industries/collection-markets.png": {
+  "h": 18,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/complaint.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/global-workforce.png": {
+  "h": 443,
+  "src": "assets/img/optimized/industries/global-workforce.webp",
+  "w": 601
+ },
+ "assets/img/industries/iban-currencies.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/infra-icon1.png": {
+  "h": 26,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/infra-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/infra-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/infra-icon4.png": {
+  "h": 28,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/infra-img.png": {
+  "h": 372,
+  "src": "assets/img/optimized/industries/infra-img.webp",
+  "w": 501
+ },
+ "assets/img/industries/level1-card-security.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/payin-payout-icon1.png": {
+  "h": 26,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/payin-payout-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/payin-payout-icon3.png": {
+  "h": 25,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/payin-payout-icon4.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/payin-payout.png": {
+  "h": 525,
+  "src": "assets/img/optimized/industries/payin-payout.webp",
+  "w": 638
+ },
+ "assets/img/industries/payout-countries-icon.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/real-time-remit.png": {
+  "h": 453,
+  "src": "assets/img/optimized/industries/real-time-remit.webp",
+  "w": 607
+ },
+ "assets/img/industries/realtime-icon1.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/realtime-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/realtime-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/realtime-icon4.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/student-land.png": {
+  "h": 415,
+  "src": "assets/img/optimized/industries/student-land.webp",
+  "w": 509
+ },
+ "assets/img/industries/studentland-icon1.png": {
+  "h": 26,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/studentland-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/studentland-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/studentland-icon4.png": {
+  "h": 17,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/treasury-icon1.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/treasury-icon2.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/treasury-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/treasury-icon4.png": {
+  "h": 17,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/treasury.png": {
+  "h": 385,
+  "src": "assets/img/optimized/industries/treasury.webp",
+  "w": 598
+ },
+ "assets/img/industries/whyBuckzy-map.png": {
+  "h": 287,
+  "src": "",
+  "w": 485
+ },
+ "assets/img/industries/workforce-icon1.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/workforce-icon2.png": {
+  "h": 16,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/workforce-icon3.png": {
+  "h": 24,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/industries/workforce-icon4.png": {
+  "h": 28,
+  "src": "",
+  "w": 24
+ },
+ "assets/img/product/FX-right-img.png": {
+  "h": 584,
+  "src": "assets/img/optimized/product/FX-right-img.webp",
+  "w": 584
+ },
+ "assets/img/product/embedded-Vector1.png": {
+  "h": 25,
+  "src": "",
+  "w": 26
+ },
+ "assets/img/product/embedded-icon-2.png": {
+  "h": 18,
+  "src": "",
+  "w": 26
+ },
+ "assets/img/product/embedded-icon-3.png": {
+  "h": 26,
+  "src": "",
+  "w": 26
+ },
+ "assets/img/product/embedded-icon-4.png": {
+  "h": 35,
+  "src": "",
+  "w": 26
+ },
+ "assets/img/product/embedded-section-rightimg.png": {
+  "h": 584,
+  "src": "assets/img/optimized/product/embedded-section-rightimg.webp",
+  "w": 797
+ },
+ "assets/img/product/frontier-icon1.png": {
+  "h": 23,
+  "src": "",
+  "w": 23
+ },
+ "assets/img/product/frontier-icon2.png": {
+  "h": 18,
+  "src": "",
+  "w": 27
+ },
+ "assets/img/product/frontier-icon3.png": {
+  "h": 25,
+  "src": "",
+  "w": 25
+ },
+ "assets/img/product/frontier-icon4.png": {
+  "h": 26,
+  "src": "",
+  "w": 26
+ },
+ "assets/img/product/payout-handicon.png": {
+  "h": 41,
+  "src": "",
+  "w": 41
+ },
+ "assets/img/product/payout-right.png": {
+  "h": 121,
+  "src": "",
+  "w": 140
+ },
+ "assets/img/product/payout-section-map.png": {
+  "h": 432,
+  "src": "assets/img/optimized/product/payout-section-map.webp",
+  "w": 870
+ },
+ "assets/img/product/unified-left-img.png": {
+  "h": 520,
+  "src": "assets/img/optimized/product/unified-left-img.webp",
+  "w": 584
+ },
+ "assets/img/stablecoins-digital-assets/Institutional-icon.png": {
+  "h": 36,
+  "src": "",
+  "w": 36
+ },
+ "assets/img/stablecoins-digital-assets/global-liquidity.png": {
+  "h": 38,
+  "src": "",
+  "w": 38
+ },
+ "assets/img/stablecoins-digital-assets/instant-icon.png": {
+  "h": 24,
+  "src": "",
+  "w": 35
+ },
+ "assets/img/stablecoins-digital-assets/stable-banner.png": {
+  "h": 395,
+  "src": "assets/img/optimized/stablecoins-digital-assets/stable-banner.webp",
+  "w": 509
+ },
+ "assets/img/stablecoins-digital-assets/traditional-img.png": {
+  "h": 381,
+  "src": "assets/img/optimized/stablecoins-digital-assets/traditional-img.webp",
+  "w": 542
+ },
+ "assets/img/stablecoins-digital-assets/wallet-icon.png": {
+  "h": 38,
+  "src": "",
+  "w": 33
+ }
+}

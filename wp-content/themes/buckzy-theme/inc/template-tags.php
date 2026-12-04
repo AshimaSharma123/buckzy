@@ -24,8 +24,45 @@ function buckzy_language_code() {
 }
 
 /**
- * Mark primary menu items that have children, even though only the top level is
- * output (depth 1). The class drives the chevron shown in the Figma design.
+ * Languages for the header language switcher, straight from WPML.
+ *
+ * Uses WPML's supported `wpml_active_languages` filter, so the list (names,
+ * order, URLs, current language) always mirrors WPML > Languages: add or remove a
+ * language there and the switcher follows. Nothing is stored in the theme.
+ *
+ * `skip_missing` is left out on purpose: WPML then applies the choice made in
+ * WPML > Languages > Language switcher options for pages without a translation
+ * (link to that language's home page, or leave the language out).
+ *
+ * Returns an empty array when WPML is not active or has fewer than two active
+ * languages; the header then shows the plain, non-interactive indicator.
+ *
+ * @return array[] Items as returned by WPML (code, native_name, url, active, ...).
+ */
+function buckzy_get_languages() {
+	if ( ! has_filter( 'wpml_active_languages' ) ) {
+		return array();
+	}
+
+	$languages = apply_filters(
+		'wpml_active_languages',
+		null,
+		array(
+			'orderby' => 'id',
+			'order'   => 'asc',
+		)
+	);
+
+	if ( ! is_array( $languages ) || count( $languages ) < 2 ) {
+		return array();
+	}
+
+	return array_values( $languages );
+}
+
+/**
+ * Mark primary menu items that have children. The class drives the chevron
+ * shown in the Figma design (the header outputs three levels, see header.php).
  *
  * @param WP_Post[] $items Sorted menu items.
  * @param stdClass  $args  wp_nav_menu() arguments.
@@ -52,6 +89,33 @@ function buckzy_mark_parent_items( $items, $args ) {
 add_filter( 'wp_nav_menu_objects', 'buckzy_mark_parent_items', 10, 2 );
 
 /**
+ * Primary menu: add a toggle button after each top-level item that has a
+ * dropdown, so the dropdown opens by keyboard and touch as well as on hover
+ * (assets/js/header.js). The button draws the chevron; the item's own link (or
+ * unlinked label) is unchanged.
+ *
+ * @param string   $item_output Item HTML.
+ * @param WP_Post  $item        Menu item.
+ * @param int      $depth       Depth (0 = top level).
+ * @param stdClass $args        wp_nav_menu() arguments.
+ * @return string
+ */
+function buckzy_primary_submenu_toggle( $item_output, $item, $depth, $args ) {
+	if ( 0 !== (int) $depth || empty( $args->theme_location ) || 'primary' !== $args->theme_location ) {
+		return $item_output;
+	}
+	if ( ! in_array( 'menu-item-has-children', (array) $item->classes, true ) ) {
+		return $item_output;
+	}
+	return $item_output . sprintf(
+		'<button class="site-nav__sub-toggle" type="button" aria-expanded="false"><span class="screen-reader-text">%s</span></button>',
+		/* translators: %s: menu item label. */
+		esc_html( sprintf( __( 'Show %s menu', 'buckzy' ), wp_strip_all_tags( $item->title ) ) )
+	);
+}
+add_filter( 'walker_nav_menu_start_el', 'buckzy_primary_submenu_toggle', 10, 4 );
+
+/**
  * Footer social menu: show the network's icon instead of its text label.
  *
  * The link itself stays a normal menu item (Appearance > Menus), so editors
@@ -70,6 +134,8 @@ function buckzy_social_menu_icons( $title, $menu_item, $args ) {
 
 	$icons = array(
 		'linkedin' => array( 'file' => 'linkedin.svg', 'width' => 20, 'height' => 19 ),
+		'facebook' => array( 'file' => 'facebook.svg', 'width' => 20, 'height' => 20 ),
+		'twitter'  => array( 'file' => 'twitter.svg', 'width' => 20, 'height' => 16 ),
 	);
 	$haystack = strtolower( $title . ' ' . $menu_item->url );
 
@@ -133,4 +199,37 @@ function buckzy_footer_column( $location, $modifier ) {
 		?>
 	</nav>
 	<?php
+}
+
+/**
+ * Permalink of a developed page, looked up by its slug (path), so links follow
+ * the site's own URL and permalink settings instead of a hard-coded domain.
+ *
+ * @param string $path     Page path, e.g. 'products', 'industries', 'about-us'.
+ * @param string $fragment Optional anchor on that page, without '#'.
+ * @return string URL, or '' when the page does not exist or is not published.
+ */
+function buckzy_page_url( $path, $fragment = '' ) {
+	$page = get_page_by_path( $path );
+	if ( ! $page || 'publish' !== get_post_status( $page ) ) {
+		return '';
+	}
+	return get_permalink( $page ) . ( '' !== $fragment ? '#' . rawurlencode( $fragment ) : '' );
+}
+
+/**
+ * Pattern helper: link text to a developed page, or plain text when that page
+ * is not published (never a "#" placeholder link). Output is escaped.
+ *
+ * @param string $text     Link text (already translated).
+ * @param string $path     Page path (see buckzy_page_url()).
+ * @param string $fragment Optional anchor on that page.
+ * @return string
+ */
+function buckzy_pattern_link( $text, $path, $fragment = '' ) {
+	$url = buckzy_page_url( $path, $fragment );
+	if ( '' === $url ) {
+		return esc_html( $text );
+	}
+	return '<a href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>';
 }

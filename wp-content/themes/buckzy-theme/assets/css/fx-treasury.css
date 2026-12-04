@@ -1,0 +1,373 @@
+/*
+ * FX & Treasury Services page (template "FX & Treasury page"; Figma
+ * "Buckzy (Copy)" > Final > "FX and Treasury Services", node 1065:695,
+ * 1440px desktop only).
+ *
+ * The hero, image slots, eyebrow, body text and section title reuse the product
+ * detail styles (product-detail.css, prefix bz-pd-). This file adds the page's
+ * own sections; every class starts with bz-fx-treasury- and every selector is
+ * scoped to the template (and the editor). The Figma connector has no access to
+ * the file, so values come from the view-only prototype render at 1440:
+ * ESTIMATE = +/-4px; colours marked "sampled" were read from that render.
+ * Buttons, the CTA band and the stats strip use the global components
+ * (components.css), including their hover, pointer and focus states.
+ */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) {
+	--bz-fx-band: #f3f6ff; /* Sampled: Liquidity Services band. */
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :where(.bz-fx-treasury-ops, .bz-fx-treasury-split) :where(h2, h3, p) {
+	margin: 0;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :where(.bz-fx-treasury-ops, .bz-fx-treasury-split) {
+	margin-block: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Hero (panel y 108-589; dashboard x 675-1334, y 140-553)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-hero {
+	padding-top: 22px; /* ESTIMATE */
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-hero .bz-pd-hero__panel {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 689px);
+	column-gap: 0;
+	min-height: 483px; /* Figma: panel y 109-592. */
+	padding: 16px 24px 17px 48px; /* Figma: exported graphic x 655-1344, y 125-575. */
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-hero {
+	width: 100%;
+	aspect-ratio: 689 / 450;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-hero .bz-pd-hero__title {
+	max-width: 520px; /* Figma lines: "One Platform for Global" / "Liquidity and FX". */
+	margin-top: 9px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-hero .bz-pd-text {
+	max-width: 425px; /* Checked: Figma breaks after "reduce" and "infrastructure". */
+	margin-top: 14px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-hero .wp-block-buttons {
+	margin-top: 20px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Simplify Global Financial Operations (three columns from x 104, 439 apart)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-ops {
+	padding-top: 87px; /* ESTIMATE */
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-ops__intro {
+	margin-top: 8px;
+	color: var(--bz-pd-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 24px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-ops__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 60px;
+	margin-top: 60px; /* Checked: icons at y ~824. */
+	padding: 0 5px 0 32px; /* Checked: columns at x 104, 544, 981. */
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-feature-icon {
+	justify-content: flex-start;
+	width: 40px;
+	height: 40px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-feature__title {
+	margin-top: 28px; /* ESTIMATE */
+	color: var(--bz-navy-deep);
+	font-size: 22px; /* ESTIMATE: "Multi Currency Management" spans ~320px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 30px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-feature__text {
+	max-width: 350px; /* ESTIMATE: Figma breaks after "20+". */
+	margin-top: 10px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 29px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3-5. Split sections: FX Spot Contracts, Liquidity Services (tinted band),
+ *      FX Forward Contracts. Text from x 72, graphic from x 733.
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 635px);
+	column-gap: 33px; /* Checked: graphics column from x 733. */
+	align-items: center;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split--spot {
+	padding: 125px 0 72px; /* Checked against the 1440 frame. */
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split--liquidity {
+	padding: 86px 0 100px; /* ESTIMATE: band ~688 tall. */
+	overflow-x: clip;
+	background: var(--bz-fx-band);
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split--forward {
+	padding: 95px 0 78px; /* Checked: CTA band at y ~3020. */
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-title {
+	margin-top: 10px;
+	color: var(--bz-navy-deep);
+	font-size: 38px; /* ESTIMATE: "Instant Currency Conversion For" spans ~549px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 52px;
+	letter-spacing: -0.02em;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split__text {
+	max-width: 630px;
+}
+
+/* Figma's heading line breaks. */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-title {
+	max-width: 560px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split--forward .bz-fx-treasury-title {
+	max-width: 420px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-items {
+	display: grid;
+	row-gap: 20px; /* ESTIMATE: items 110px apart. */
+	margin-top: 30px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-item {
+	display: grid;
+	grid-template-columns: 24px minmax(0, 1fr);
+	column-gap: 12px;
+	align-items: center;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-icon {
+	grid-row: 1;
+	width: 24px;
+	height: 24px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-item__title {
+	grid-row: 1;
+	grid-column: 2;
+	color: var(--bz-navy-deep);
+	font-size: 16px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 24px;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-item__text {
+	grid-row: 2;
+	grid-column: 2;
+	max-width: 540px; /* Checked: Figma breaks after "every". */
+	margin-top: 8px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 29px;
+}
+
+/* Missing icon exports: an empty dashed box at icon size; the label stays for
+   screen readers and the editor but is hidden (too small to read). */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) .bz-pd-slot__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Exported icons: shown at their own Figma size (SVG width/height). */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon):has(img) {
+	width: auto;
+	height: auto;
+	overflow: visible;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img {
+	width: auto;
+	height: auto;
+	max-width: none;
+}
+
+/* The uploaded icons are 2x exports: shown at half their pixel size. */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="operations-1.png"] { width: 40px; height: 40px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="operations-2.png"] { width: 40px; height: 40px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="operations-3.png"] { width: 40px; height: 40px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="instant-icon1.png"] { width: 23px; height: 24px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="instant-icon2.png"] { width: 25px; height: 24px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="instant-icon3.png"] { width: 24px; height: 24px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="maximize-icon1.png"] { width: 24px; height: 24px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="maximize-icon2.png"] { width: 24px; height: 24px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="maximize-icon3.png"] { width: 24px; height: 24px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="rates-icon1.png"] { width: 24px; height: 24px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="rates-icon2.png"] { width: 22px; height: 26px; }
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) :is(.bz-pd-slot--fx-icon, .bz-pd-slot--fx-feature-icon) img[src*="rates-icon3.png"] { width: 24px; height: 24px; }
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-spot {
+	width: 100%;
+	aspect-ratio: 655 / 393;
+}
+
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-forward {
+	justify-self: center;
+	width: min(100%, 552px);
+	aspect-ratio: 552 / 410;
+	overflow: visible;
+}
+
+/* The dashboard and contract-card exports are 3x and already contain their
+   panel, corners and shadow (14px / 10px margin around the Figma box), so no
+   extra radius or shadow is drawn here. Displayed at export pixels / 3. */
+:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-liquidity {
+	aspect-ratio: 722 / 531;
+}
+
+/* Desktop: the map graphic bleeds 20px past the content edge and the
+   dashboard runs to the right page edge, as in Figma. */
+@media (min-width: 1280px) {
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-spot {
+		width: calc(100% + 20px);
+		max-width: none;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-forward {
+		justify-self: start;
+		margin-left: 28px; /* Figma: card x 775 (the export has a 14px margin). */
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-liquidity {
+		width: calc(100% + 14px); /* Panel from the content column's left edge (14px export margin), ending at the content's right edge like the rest of the page. */
+		max-width: 722px;
+		margin-left: -14px;
+	}
+}
+
+/* ===========================================================================
+ * Below the desktop. PROPOSAL ONLY (no tablet or mobile frames, D5).
+ * ========================================================================= */
+
+@media (max-width: 1279px) {
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-hero .bz-pd-hero__panel {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
+		column-gap: 32px;
+		padding-right: 40px;
+		padding-left: 40px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-ops__grid {
+		column-gap: 32px;
+		padding: 0;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+		column-gap: 40px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-liquidity {
+		width: 100%;
+		border-radius: 8px;
+	}
+}
+
+@media (max-width: 1023px) {
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-hero .bz-pd-hero__panel {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 32px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-hero {
+		max-width: 689px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-ops {
+		padding-top: 64px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-ops__grid {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 40px;
+		margin-top: 40px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-feature__text {
+		max-width: 560px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split__inner {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 36px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split--spot {
+		padding: 72px 0 64px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split--liquidity {
+		padding: 64px 0;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-split--forward {
+		padding: 64px 0;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-spot {
+		max-width: 655px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-liquidity {
+		max-width: 722px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-pd-slot--fx-forward {
+		justify-self: start;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-title {
+		font-size: 32px;
+		line-height: 42px;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-hero .bz-pd-hero__panel {
+		padding: 28px 20px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-ops__title {
+		font-size: 26px;
+		line-height: 34px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-title {
+		font-size: 26px;
+		line-height: 34px;
+	}
+
+	:is(.page-template-template-fx-treasury, .editor-styles-wrapper) .bz-fx-treasury-feature__title {
+		margin-top: 18px;
+		font-size: 20px;
+		line-height: 28px;
+	}
+}

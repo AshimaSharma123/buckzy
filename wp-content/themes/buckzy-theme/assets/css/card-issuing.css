@@ -1,0 +1,462 @@
+/*
+ * Card Issuing Solutions page (template "Card Issuing page"; Figma
+ * "Buckzy (Copy)" > Final > "Card Issuing Solutions", node 1024:4367,
+ * 1440px desktop only).
+ *
+ * The hero, image slots, eyebrow, body text and section title reuse the product
+ * detail styles (product-detail.css, prefix bz-pd-). This file adds the page's
+ * own sections; every class starts with bz-card-issuing- and every selector is
+ * scoped to the template (and the editor). The Figma connector has no access to
+ * the file, so values come from the view-only prototype render at 1440:
+ * ESTIMATE = +/-4px; colours marked "sampled" were read from that render.
+ * Buttons, the CTA band and the stats strip use the global components
+ * (components.css), including their hover, pointer and focus states.
+ */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) {
+	--bz-ci-card: #f3f7ff; /* Sampled: program cards, Build cards, security boxes. */
+	--bz-ci-card-line: #dfe6f3; /* ESTIMATE: card outline (same as the Stablecoins cards). */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :where(.bz-card-issuing-platform, .bz-card-issuing-programs, .bz-card-issuing-grow, .bz-card-issuing-security) :where(h2, h3, p) {
+	margin: 0;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :where(.bz-card-issuing-platform, .bz-card-issuing-programs, .bz-card-issuing-grow, .bz-card-issuing-security) {
+	margin-block: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. Hero (panel y 109-592; graphic x 651-1356, y 114-584)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-hero {
+	padding-top: 22px; /* ESTIMATE */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-hero .bz-pd-hero__panel {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 705px);
+	column-gap: 0;
+	min-height: 483px; /* Figma: panel y 109-592. */
+	padding: 5px 12px 8px 48px; /* Figma: exported graphic x 651-1356, y 114-584. */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-hero {
+	width: 100%;
+	aspect-ratio: 705 / 470;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-hero .bz-pd-hero__title {
+	max-width: 520px; /* Figma lines: "Powerful Card Built For" / "Your Business". */
+	margin-top: 9px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-hero .bz-pd-text {
+	max-width: 455px; /* ESTIMATE: Figma breaks after "with" and "embedded". */
+	margin-top: 14px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-hero .wp-block-buttons {
+	margin-top: 20px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared section heading and intro
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-intro {
+	margin-top: 8px;
+	color: var(--bz-pd-text);
+	font-size: 16px; /* ESTIMATE */
+	line-height: 24px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. A Card Issuing Platform Designed To Scale (columns at x 104, 544, 981)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-platform {
+	padding-top: 87px; /* ESTIMATE */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-features {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 60px;
+	margin-top: 60px; /* ESTIMATE */
+	padding: 0 5px 0 32px; /* ESTIMATE: columns at x 104, 544, 981. */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-feature-icon {
+	justify-content: flex-start;
+	width: 48px;
+	height: 32px; /* Figma icons are 32px tall. */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-feature__title {
+	margin-top: 36px; /* ESTIMATE */
+	color: var(--bz-navy-deep);
+	font-size: 22px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 30px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-feature__text {
+	max-width: 350px; /* ESTIMATE */
+	margin-top: 10px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 29px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Flexible Card Programs (cards x 72-709 and 729-1366, ~527 tall)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-programs {
+	padding-top: 106px; /* Checked: heading at y ~1150. */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-programs__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	margin-top: 36px; /* ESTIMATE */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-program {
+	display: flex;
+	flex-direction: column;
+	min-height: 527px; /* ESTIMATE */
+	margin: 0;
+	padding: 32px 32px 10px; /* Figma: graphics end ~8-11px above the card edge. */
+	border: 1px solid var(--bz-ci-card-line);
+	border-radius: 10px; /* ESTIMATE */
+	background: var(--bz-ci-card);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-program__title {
+	color: var(--bz-navy-deep);
+	font-size: 24px; /* ESTIMATE: "Secured Credit Card Programs" spans ~356px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 32px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-program__text {
+	max-width: 545px; /* ESTIMATE */
+	margin-top: 10px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 29px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-secured, .bz-pd-slot--ci-prepaid) {
+	align-self: center;
+	margin-top: auto;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-secured {
+	width: min(100%, 480px);
+	aspect-ratio: 480 / 352;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-prepaid {
+	width: min(100%, 473px);
+	aspect-ratio: 473 / 369;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Build. Launch. Grow. (cards x 72-1368, 308 wide, ~277 tall)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-grow {
+	padding-top: 86px; /* ESTIMATE */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-grow__intro {
+	max-width: 650px; /* Figma breaks after "revenue". */
+	margin-inline: auto;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-grow__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	margin-top: 37px; /* Checked: cards at y ~2002. */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-card {
+	min-height: 277px; /* ESTIMATE */
+	margin: 0;
+	padding: 32px 32px 28px; /* Figma: icons at x 105, y 2037 (card x 72, y 2004). */
+	border: 1px solid var(--bz-ci-card-line);
+	border-radius: 10px; /* ESTIMATE */
+	background: var(--bz-ci-card);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-icon {
+	justify-content: flex-start;
+	width: 48px;
+	height: 32px; /* Figma icons are 32px tall (Grow Revenue 38px, below). */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-card:first-child .bz-pd-slot--ci-icon {
+	height: 38px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-card__title {
+	max-width: 228px; /* Checked: Figma wraps "Enhancing your / Offering". */
+	margin-top: 22px;
+	color: var(--bz-navy-deep);
+	font-size: 21px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 28px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-card__text {
+	max-width: 240px; /* ESTIMATE: Figma lines are ~230px wide. */
+	margin-top: 10px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 29px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Secure Transactions (boxes x 72-646; illustration x 693-1366, 538 tall)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security {
+	padding: 32px 0 88px; /* ESTIMATE: CTA band 88px below the illustration. */
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 574fr) minmax(0, 673fr);
+	column-gap: 47px;
+	align-items: center;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security__title {
+	max-width: 520px; /* Figma lines: "Secure Transactions Built Into" / "Every Payment". */
+	color: var(--bz-navy-deep);
+	font-size: 38px; /* ESTIMATE: first line spans ~499px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 52px;
+	letter-spacing: -0.02em;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security__items {
+	display: grid;
+	row-gap: 23px; /* ESTIMATE */
+	margin-top: 30px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-check {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr);
+	column-gap: 12px;
+	align-items: center;
+	margin: 0;
+	padding: 12px 20px 12px 17px; /* Figma: icon at x 89, title at x 121; boxes ~104 tall. */
+	border: 1px solid var(--bz-ci-card-line);
+	border-radius: 8px; /* ESTIMATE */
+	background: var(--bz-ci-card);
+	box-sizing: border-box;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-line-icon {
+	grid-row: 1;
+	width: 20px;
+	height: 20px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-check__title {
+	grid-row: 1;
+	grid-column: 2;
+	color: var(--bz-navy-deep);
+	font-size: 16px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 24px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-check__text {
+	grid-row: 2;
+	grid-column: 2;
+	max-width: 470px; /* Checked: Figma breaks before "online use." */
+	margin-top: 4px;
+	color: var(--bz-pd-text);
+	font-size: var(--wp--preset--font-size--sm); /* 14px. ESTIMATE */
+	line-height: 24px;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-security {
+	width: 100%;
+	aspect-ratio: 674 / 538;
+	border-radius: 8px;
+}
+
+/* Icon slots: the image at its Figma height; if an export is removed, an empty
+   dashed box (label hidden, kept for screen readers and the editor). */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) .bz-pd-slot__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img {
+	width: auto;
+	height: 100%;
+	max-width: 100%;
+	object-position: left center;
+}
+
+/* The uploaded icons are 2x exports: shown at half their pixel size. */
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="physical-cards.png"] { width: 47px; height: 32px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="virtual-cards.png"] { width: 32px; height: 32px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="digital-payments.png"] { width: 34px; height: 32px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="grow-revenue.png"] { width: 37px; height: 38px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="enhancing.png"] { width: 32px; height: 32px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="API-first.png"] { width: 34px; height: 24px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="stablecoin-enabled.png"] { width: 32px; height: 32px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="PCI-icon.png"] { width: 20px; height: 20px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="dynamic-tokenization.png"] { width: 20px; height: 20px; max-width: none; }
+:is(.page-template-template-card-issuing, .editor-styles-wrapper) :is(.bz-pd-slot--ci-feature-icon, .bz-pd-slot--ci-icon, .bz-pd-slot--ci-line-icon) img[src*="AI-fraud.png"] { width: 20px; height: 20px; max-width: none; }
+
+/* ===========================================================================
+ * Below the desktop. PROPOSAL ONLY (no tablet or mobile frames, D5).
+ * ========================================================================= */
+
+@media (max-width: 1279px) {
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-hero .bz-pd-hero__panel {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
+		column-gap: 32px;
+		padding: 24px 40px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-features {
+		column-gap: 32px;
+		padding: 0;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-grow__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-card {
+		min-height: 0;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-card__text {
+		max-width: none;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-card__title {
+		max-width: none;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security__inner {
+		column-gap: 32px;
+	}
+}
+
+@media (max-width: 1023px) {
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-hero .bz-pd-hero__panel {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 32px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-hero {
+		max-width: 705px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-platform {
+		padding-top: 64px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-features {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 40px;
+		margin-top: 40px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-feature__text {
+		max-width: 560px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-programs {
+		padding-top: 72px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-programs__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-program {
+		min-height: 0;
+		gap: 24px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-grow {
+		padding-top: 72px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security {
+		padding: 48px 0 64px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security__inner {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 36px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-pd-slot--ci-security {
+		max-width: 674px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security__title {
+		font-size: 32px;
+		line-height: 42px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-heading {
+		font-size: 32px;
+		line-height: 42px;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-hero .bz-pd-hero__panel {
+		padding: 28px 20px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-heading {
+		font-size: 26px;
+		line-height: 34px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-security__title {
+		font-size: 26px;
+		line-height: 34px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-feature__title {
+		margin-top: 18px;
+		font-size: 20px;
+		line-height: 28px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-grow__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-program {
+		padding: 24px 20px 14px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-card {
+		padding: 24px 20px;
+	}
+
+	:is(.page-template-template-card-issuing, .editor-styles-wrapper) .bz-card-issuing-check {
+		padding: 14px 16px;
+	}
+}

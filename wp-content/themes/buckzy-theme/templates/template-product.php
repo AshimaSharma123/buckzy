@@ -3,8 +3,11 @@
  * Template Name: Product page
  * Template Post Type: page
  *
- * Skeleton only. Scope (overview versus detail template) awaits client
- * decision D3; sections are built in Stage 3.
+ * Product overview page (Stage 3, Figma Final > "Product page" 1020:1047).
+ * Sections are editable block patterns (patterns/product-*.php); the
+ * "Product page: overview" pattern inserts all of them in the Figma order.
+ * Section styles (assets/css/product.css) load only with this template.
+ * The five product detail pages are a later stage (decision D3).
  *
  * @package Buckzy
  */

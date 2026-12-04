@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'Banks', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'Banks', 'buckzy' ), 'industries', 'banks' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->
@@ -54,7 +54,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'Digital Marketplaces', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'Digital Marketplaces', 'buckzy' ), 'industries', 'digital-marketplaces' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->
@@ -74,7 +74,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'Gig Economy', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'Gig Economy', 'buckzy' ), 'industries', 'gig-economy' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->
@@ -94,7 +94,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'Corporates', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'Corporates', 'buckzy' ), 'industries', 'corporates' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->
@@ -114,7 +114,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'Fintechs', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'Fintechs', 'buckzy' ), 'industries', 'fintechs' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->
@@ -134,7 +134,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'Crypto Platforms', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'Crypto Platforms', 'buckzy' ), 'industries', 'crypto-platforms' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->
@@ -154,7 +154,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'Global Trade Payment Platforms', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'Global Trade Payment Platforms', 'buckzy' ), 'industries', 'global-trade-payment-platforms' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->
@@ -174,7 +174,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'Remittances Companies', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'Remittances Companies', 'buckzy' ), 'industries', 'remittances-companies' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->
@@ -194,7 +194,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 
 <!-- wp:heading {"level":3,"className":"bz-ind-item__title"} -->
-<h3 class="wp-block-heading bz-ind-item__title"><?php echo esc_html__( 'International Student Payments', 'buckzy' ); ?></h3>
+<h3 class="wp-block-heading bz-ind-item__title"><?php echo buckzy_pattern_link( __( 'International Student Payments', 'buckzy' ), 'industries', 'international-student-payments' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"bz-ind-item__desc"} -->

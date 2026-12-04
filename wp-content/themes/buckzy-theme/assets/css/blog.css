@@ -1,0 +1,837 @@
+/*
+ * Blog: listing (Posts page and archives) and single post.
+ *
+ * Source: Figma "Buckzy (Copy)" > Final > "Our Blogs" (listing frame and
+ * article frame, 1440px). Neither Figma connection could inspect the file, so
+ * values come from the view-only render at 50% and 100% zoom and are marked
+ * ESTIMATE (about +/-4px). See docs/BLOG-IMPLEMENTATION.md.
+ *
+ * Loaded only on blog screens (inc/blog.php adds body class bz-blog-screen),
+ * every selector is scoped to it and every class starts with bz-blog-, so the
+ * Home, Product, Industry and About Us pages are not affected. The CTA band
+ * and stats strip are the global components (components.css).
+ */
+
+.bz-blog-screen {
+	--bz-blog-wrap: 1294px; /* ESTIMATE: x 72-1366, as on the other pages. */
+	--bz-blog-narrow: 920px; /* ESTIMATE: article column x 260-1180. */
+	--bz-blog-tint: #f3f6ff; /* ESTIMATE: hero band, same tint as the About Us bands. */
+	--bz-blog-text: #62686d; /* ESTIMATE: body grey (D25). */
+	--bz-blog-muted: #7d848c; /* ESTIMATE: hero subtitle grey. */
+	--bz-blog-meta: rgba(0, 34, 74, 0.7); /* ESTIMATE: card dates. */
+	--bz-blog-pill-border: #b9cbe6; /* ESTIMATE: category pill outline. */
+	--bz-blog-pill-text: #3f6eb4; /* ESTIMATE: category pill text. */
+	--bz-blog-line: rgba(0, 34, 74, 0.1); /* ESTIMATE: dividers. */
+	--bz-blog-page-border: #dfe4ec; /* ESTIMATE: pagination squares. */
+	--bz-blog-fallback: #eef2f9; /* PROPOSAL: panel behind the logo when a post has no image. */
+}
+
+.bz-blog-screen .site-main {
+	overflow-x: clip;
+}
+
+.bz-blog-screen .bz-blog-wrap {
+	width: min(var(--bz-blog-wrap), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+.bz-blog-screen .bz-blog-narrow {
+	width: min(var(--bz-blog-narrow), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+/* Reset with low specificity (:where), so the spacing rules below always win. */
+.bz-blog-screen :where(.bz-blog-hero, .bz-blog-featured, .bz-blog-latest, .bz-blog-related, .bz-blog-article__head, .bz-blog-article__media) :where(h1, h2, h3, p, figure) {
+	margin: 0;
+}
+
+.bz-blog-screen figure.bz-blog-article__media {
+	margin-bottom: 0;
+}
+
+/* Section headings ("Browse The Latest Blogs", "Related Blogs"): 40px, -5% tracking (D18). */
+.bz-blog-screen .bz-blog-heading {
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE: heading spans ~412px. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 52px;
+	letter-spacing: -0.04em; /* ESTIMATE: tuned so "Browse The Latest Blogs" spans ~412px. */
+}
+
+.bz-blog-screen .bz-blog-heading__accent {
+	color: var(--bz-blue-accent);
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared: image box, pills, labels, links
+ * ------------------------------------------------------------------------- */
+.bz-blog-screen .bz-blog-media {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	border-radius: 6px; /* ESTIMATE */
+	background: var(--bz-blog-fallback);
+}
+
+.bz-blog-screen .bz-blog-media img.bz-blog-media__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.35s ease;
+}
+
+/* No featured image: light panel with the Buckzy logo (PROPOSAL; not in Figma). */
+.bz-blog-screen .bz-blog-media__fallback {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+}
+
+.bz-blog-screen .bz-blog-media__fallback img {
+	width: 30%;
+	max-width: 160px;
+	height: auto;
+	opacity: 0.35;
+	transition: opacity 0.25s ease;
+}
+
+.bz-blog-screen .bz-blog-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px; /* ESTIMATE */
+}
+
+.bz-blog-screen .bz-blog-pill {
+	display: inline-flex;
+	align-items: center;
+	min-height: 22px; /* ESTIMATE */
+	padding: 2px 8px;
+	border: 1px solid var(--bz-blog-pill-border);
+	border-radius: 3px;
+	color: var(--bz-blog-pill-text);
+	font-size: 11px; /* ESTIMATE */
+	line-height: 16px;
+	text-decoration: none;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.bz-blog-screen .bz-blog-label {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 3px;
+	background: var(--bz-blue-accent);
+	color: var(--bz-white);
+	font-size: 11px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 16px;
+}
+
+.bz-blog-screen .bz-blog-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--bz-navy);
+	font-size: var(--wp--preset--font-size--base); /* 15px */
+	font-weight: var(--bz-fw-semibold);
+	line-height: 22px;
+	text-decoration: none;
+}
+
+/* Same Figma arrow icon as the buttons (right-arrow-vector.png as a mask, 13 x 9.5px), in the link colour. */
+.bz-blog-screen .bz-blog-more::after {
+	content: "";
+	flex: none;
+	width: 13px;
+	height: 9.5px;
+	margin-left: 2px;
+	background-color: currentcolor;
+	-webkit-mask: url("../img/icons/right-arrow-vector.png") center / contain no-repeat;
+	mask: url("../img/icons/right-arrow-vector.png") center / contain no-repeat;
+	transition: transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bz-blog-screen .bz-blog-pill:hover {
+		border-color: var(--bz-navy);
+		background: #e2efff;
+		color: var(--bz-navy);
+	}
+
+	.bz-blog-screen .bz-blog-more:hover::after {
+		transform: translateX(3px);
+	}
+
+	/* Only the image link itself (the card is not one big link: pills and title are separate links). */
+	.bz-blog-screen a.bz-blog-media:hover .bz-blog-media__img {
+		transform: scale(1.03);
+	}
+
+	/* Posts without an image: the logo placeholder reacts instead. */
+	.bz-blog-screen a.bz-blog-media:hover .bz-blog-media__fallback img {
+		opacity: 0.55;
+	}
+
+	.bz-blog-screen :is(.bz-blog-card__title, .bz-blog-featured__title) a:hover {
+		color: var(--bz-blue-band);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Listing: hero (y 89-347)
+ * ------------------------------------------------------------------------- */
+.bz-blog-screen .bz-blog-hero {
+	padding: 76px 0 71px; /* ESTIMATE: band 258px. */
+	background: var(--bz-blog-tint);
+	text-align: center;
+}
+
+.bz-blog-screen .bz-blog-hero__title {
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 52px;
+	letter-spacing: -0.03em;
+}
+
+.bz-blog-screen .bz-blog-hero__text {
+	max-width: 720px; /* ESTIMATE: wraps after "evolving world of", as in Figma (first line ~704px). */
+	margin: 8px auto 0;
+	color: var(--bz-blog-muted);
+	font-size: 16px; /* ESTIMATE: first line spans ~704px, as in Figma. */
+	line-height: 26px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Listing: featured post (y 347-925)
+ * ------------------------------------------------------------------------- */
+.bz-blog-screen .bz-blog-featured {
+	padding: 84px 0; /* ESTIMATE: image y 431-841. */
+}
+
+.bz-blog-screen .bz-blog-featured__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 654fr) minmax(0, 590fr); /* ESTIMATE: image 654 + gap 50 + text 590. */
+	column-gap: 50px;
+	align-items: center;
+}
+
+.bz-blog-screen .bz-blog-featured__media {
+	aspect-ratio: 654 / 410;
+}
+
+/* Figma's text box is narrower than the column: the title breaks before "in" and the excerpt runs to 3 lines (~508px). */
+.bz-blog-screen :is(.bz-blog-featured__title, .bz-blog-featured__excerpt) {
+	max-width: 530px; /* ESTIMATE */
+}
+
+.bz-blog-screen .bz-blog-featured__date {
+	margin-top: 12px;
+	color: var(--bz-blog-muted);
+	font-size: var(--wp--preset--font-size--xs); /* 13px */
+	line-height: 18px;
+}
+
+.bz-blog-screen .bz-blog-featured__title {
+	margin-top: 4px;
+	font-size: 36px; /* ESTIMATE: "Buckzy Raises USD$14.5 Million" spans ~524px (measured with the font: 520px). */
+	font-weight: var(--bz-fw-medium);
+	line-height: 52px;
+}
+
+.bz-blog-screen .bz-blog-featured__title a {
+	color: var(--bz-navy-deep);
+	text-decoration: none;
+}
+
+.bz-blog-screen .bz-blog-featured__excerpt {
+	margin-top: 8px;
+	color: var(--bz-blog-text);
+	font-size: var(--wp--preset--font-size--base); /* 15px */
+	line-height: 30px; /* ESTIMATE */
+}
+
+.bz-blog-screen .bz-blog-featured__body .bz-blog-more {
+	margin-top: 18px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Listing: "Browse The Latest Blogs" grid and pagination (y 925-2617)
+ * ------------------------------------------------------------------------- */
+.bz-blog-screen .bz-blog-latest {
+	padding: 84px 0; /* ESTIMATE */
+}
+
+/* Divider between the featured post and the grid (container width, Figma y 925). */
+.bz-blog-screen .bz-blog-latest.has-featured {
+	padding-top: 0;
+}
+
+.bz-blog-screen .bz-blog-latest.has-featured > .bz-blog-wrap {
+	padding-top: 92px; /* ESTIMATE: heading y 1017. */
+	border-top: 1px solid var(--bz-blog-line);
+}
+
+.bz-blog-screen .bz-blog-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 72px 14px; /* ESTIMATE: cards 422px wide, rows 474px apart. */
+}
+
+.bz-blog-screen .bz-blog-heading + .bz-blog-grid {
+	margin-top: 10px; /* ESTIMATE: cards from y 1081. */
+}
+
+.bz-blog-screen .bz-blog-card {
+	min-width: 0;
+}
+
+.bz-blog-screen .bz-blog-card__media {
+	aspect-ratio: 422 / 254;
+}
+
+.bz-blog-screen .bz-blog-card .bz-blog-pills {
+	margin-top: 26px; /* ESTIMATE */
+}
+
+.bz-blog-screen .bz-blog-card__title {
+	margin-top: 13px; /* ESTIMATE */
+	font-size: 20px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 30px;
+}
+
+.bz-blog-screen .bz-blog-card__title a {
+	color: var(--bz-navy-deep);
+	text-decoration: none;
+}
+
+.bz-blog-screen .bz-blog-card__date {
+	margin-top: 8px;
+	color: var(--bz-blog-meta);
+	font-size: var(--wp--preset--font-size--xs); /* 13px */
+	line-height: 18px;
+}
+
+.bz-blog-screen .bz-blog-empty {
+	margin-top: 24px;
+	color: var(--bz-blog-text);
+	font-size: 16px;
+	line-height: 26px;
+}
+
+.bz-blog-screen .bz-blog-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px; /* ESTIMATE */
+	margin-top: 72px; /* ESTIMATE: y 2501. */
+}
+
+.bz-blog-screen .bz-blog-page {
+	display: inline-flex;
+	position: relative;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px; /* ESTIMATE */
+	height: 32px;
+	padding: 0 6px;
+	border: 1px solid var(--bz-blog-page-border);
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-white);
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--xs);
+	font-weight: var(--bz-fw-medium);
+	line-height: 1;
+	text-decoration: none;
+	box-sizing: border-box;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.bz-blog-screen .bz-blog-page.current {
+	border-color: var(--bz-navy);
+	background: var(--bz-navy);
+	color: var(--bz-white);
+}
+
+.bz-blog-screen .bz-blog-page.dots {
+	border-color: transparent;
+	background: none;
+}
+
+/* Previous / next: chevrons drawn with borders. */
+.bz-blog-screen :is(.bz-blog-page--prev, .bz-blog-page--next)::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-top: 1.5px solid currentcolor;
+	border-right: 1.5px solid currentcolor;
+	transform: rotate(45deg);
+	margin-left: -2px;
+}
+
+.bz-blog-screen .bz-blog-page--prev::before {
+	transform: rotate(-135deg);
+	margin-left: 2px;
+}
+
+.bz-blog-screen .bz-blog-page.is-disabled {
+	opacity: 0.45;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bz-blog-screen a.bz-blog-page:hover {
+		border-color: var(--bz-navy);
+		background: #e2efff;
+		color: var(--bz-navy);
+	}
+}
+
+/* Posts page blocks after the listing (CTA band, stats strip). */
+.bz-blog-screen .bz-blog-after > .bz-cta {
+	margin-top: 0;
+	margin-bottom: 0; /* Gap to the stats strip comes from components.css (same as the homepage). */
+}
+
+.bz-blog-screen .bz-blog-after > :last-child {
+	margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Single post (article frame)
+ * ------------------------------------------------------------------------- */
+.bz-blog-screen .bz-blog-article {
+	padding-top: 80px; /* ESTIMATE: pills at y 169. */
+}
+
+.bz-blog-screen .bz-blog-article__title {
+	margin-top: 20px; /* ESTIMATE */
+	max-width: 760px; /* ESTIMATE: breaks after "Series", as in Figma. */
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--h-2); /* 40px. ESTIMATE: "Buckzy Raises USD$14.5 Million in Series" spans ~746px (measured: 748px). */
+	font-weight: var(--bz-fw-medium);
+	line-height: 52px;
+}
+
+.bz-blog-screen .bz-blog-article__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 6px;
+	color: var(--bz-blog-muted);
+	font-size: var(--wp--preset--font-size--xs); /* 13px */
+	line-height: 20px;
+}
+
+.bz-blog-screen .bz-blog-article__byline {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 34px; /* ESTIMATE: author row centred at y 399. */
+}
+
+.bz-blog-screen .bz-blog-author {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.bz-blog-screen .bz-blog-author__photo {
+	flex: none;
+	width: 40px; /* ESTIMATE */
+	height: 40px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.bz-blog-screen .bz-blog-author__name {
+	color: var(--bz-navy-deep);
+	font-size: var(--wp--preset--font-size--sm); /* 14px */
+	font-weight: var(--bz-fw-medium);
+	line-height: 20px;
+}
+
+.bz-blog-screen .bz-blog-author__role {
+	color: var(--bz-blog-muted);
+	font-size: var(--wp--preset--font-size--xs);
+	line-height: 18px;
+}
+
+/* Share links: navy squares with white glyphs (LinkedIn uses the theme icon). */
+.bz-blog-screen .bz-blog-share {
+	display: flex;
+	flex: none;
+	gap: 10px; /* ESTIMATE */
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bz-blog-screen .bz-blog-share__link {
+	display: block;
+	position: relative;
+	width: 36px; /* ESTIMATE */
+	height: 36px;
+	border-radius: var(--bz-radius-chip);
+	background: var(--bz-navy);
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bz-blog-screen .bz-blog-share__link::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--bz-white);
+	-webkit-mask: var(--bz-blog-share-icon) center / 16px 16px no-repeat;
+	mask: var(--bz-blog-share-icon) center / 16px 16px no-repeat;
+}
+
+.bz-blog-screen .bz-blog-share__link--facebook {
+	--bz-blog-share-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9.2 16V8.7h2.4l.4-2.8H9.2V4.1c0-.8.2-1.4 1.4-1.4H12V.1C11.8.1 10.9 0 9.9 0 7.8 0 6.4 1.3 6.4 3.6v2.3H4v2.8h2.4V16h2.8Z'/%3E%3C/svg%3E");
+}
+
+.bz-blog-screen .bz-blog-share__link--x {
+	--bz-blog-share-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.6.8h2.4L9.8 6.8 16 15.2h-4.8L7.4 10.3 3 15.2H.6l5.6-6.4L.3.8h4.9l3.4 4.5L12.6.8Zm-.8 13h1.3L4.6 2.2H3.2l8.6 11.6Z'/%3E%3C/svg%3E");
+}
+
+.bz-blog-screen .bz-blog-share__link--linkedin {
+	--bz-blog-share-icon: url("../img/icons/linkedin.svg");
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bz-blog-screen .bz-blog-share__link:hover {
+		background: var(--bz-blue-band);
+		transform: translateY(-1px);
+	}
+}
+
+.bz-blog-screen .bz-blog-article__media {
+	margin-top: 38px; /* ESTIMATE: image y 457-915. */
+	aspect-ratio: 920 / 458;
+	border-radius: 8px; /* ESTIMATE */
+}
+
+/* Post content from the block editor. */
+/* No featured image: the content follows the author row (same 38px gap as the image would have). */
+.bz-blog-screen .bz-blog-article__head + .bz-blog-content {
+	margin-top: 38px;
+}
+
+.bz-blog-screen .bz-blog-content {
+	margin-top: 48px; /* ESTIMATE: below the featured image. */
+	padding-bottom: 98px; /* ESTIMATE: divider y 2037. */
+	color: var(--bz-blog-text);
+	font-size: var(--wp--preset--font-size--base); /* 15px. ESTIMATE */
+	line-height: 29px; /* ESTIMATE */
+}
+
+.bz-blog-screen .bz-blog-content > * {
+	margin-top: 0;
+	margin-bottom: 20px; /* ESTIMATE: paragraph spacing. */
+}
+
+.bz-blog-screen .bz-blog-content > :last-child {
+	margin-bottom: 0;
+}
+
+.bz-blog-screen .bz-blog-content :is(strong, b) {
+	color: var(--bz-navy-deep);
+	font-weight: var(--bz-fw-semibold);
+}
+
+.bz-blog-screen .bz-blog-content a:not(.wp-block-button__link) {
+	color: var(--bz-navy);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bz-blog-screen .bz-blog-content a:not(.wp-block-button__link):hover {
+		color: var(--bz-blue-band);
+	}
+}
+
+/* The lead heading under the image in Figma: 22px navy, 44px lines. */
+.bz-blog-screen .bz-blog-content h2 {
+	margin-top: 36px;
+	color: var(--bz-navy-deep);
+	font-size: 22px; /* ESTIMATE */
+	font-weight: var(--bz-fw-medium);
+	line-height: 44px; /* ESTIMATE */
+}
+
+.bz-blog-screen .bz-blog-content > h2:first-child {
+	margin-top: 0;
+}
+
+/* PROPOSAL (not in Figma): smaller headings, lists, quotes, images, tables. */
+.bz-blog-screen .bz-blog-content :is(h3, h4, h5, h6) {
+	margin-top: 32px;
+	color: var(--bz-navy-deep);
+	font-weight: var(--bz-fw-medium);
+}
+
+.bz-blog-screen .bz-blog-content h3 {
+	font-size: 20px;
+	line-height: 30px;
+}
+
+.bz-blog-screen .bz-blog-content :is(h4, h5, h6) {
+	font-size: 17px;
+	line-height: 26px;
+}
+
+.bz-blog-screen .bz-blog-content :is(ul, ol) {
+	padding-left: 22px;
+}
+
+.bz-blog-screen .bz-blog-content li + li {
+	margin-top: 6px;
+}
+
+.bz-blog-screen .bz-blog-content blockquote,
+.bz-blog-screen .bz-blog-content .wp-block-quote {
+	margin-inline: 0;
+	padding: 4px 0 4px 20px;
+	border-left: 3px solid var(--bz-blue-accent);
+	color: var(--bz-navy-deep);
+	font-size: 17px;
+	line-height: 30px;
+}
+
+.bz-blog-screen .bz-blog-content blockquote cite {
+	display: block;
+	margin-top: 8px;
+	color: var(--bz-blog-muted);
+	font-size: var(--wp--preset--font-size--xs);
+	font-style: normal;
+}
+
+.bz-blog-screen .bz-blog-content .wp-block-pullquote {
+	padding: 24px 0;
+	border-top: 1px solid var(--bz-blog-line);
+	border-bottom: 1px solid var(--bz-blog-line);
+}
+
+.bz-blog-screen .bz-blog-content .wp-block-pullquote blockquote {
+	padding: 0;
+	border: 0;
+	font-size: 22px;
+	line-height: 34px;
+}
+
+.bz-blog-screen .bz-blog-content :is(figure, .wp-block-image, .wp-block-gallery, .wp-block-embed, .wp-block-table) {
+	margin-top: 32px;
+	margin-bottom: 32px;
+}
+
+.bz-blog-screen .bz-blog-content img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+
+.bz-blog-screen .bz-blog-content figcaption {
+	margin-top: 8px;
+	color: var(--bz-blog-muted);
+	font-size: var(--wp--preset--font-size--xs);
+	line-height: 18px;
+	text-align: center;
+}
+
+.bz-blog-screen .bz-blog-content table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+.bz-blog-screen .bz-blog-content :is(th, td) {
+	padding: 8px 12px;
+	border: 1px solid var(--bz-blog-page-border);
+	text-align: left;
+}
+
+.bz-blog-screen .bz-blog-content .wp-block-table {
+	overflow-x: auto;
+}
+
+.bz-blog-screen .bz-blog-content :is(pre, code) {
+	font-size: 14px;
+}
+
+.bz-blog-screen .bz-blog-content pre {
+	overflow-x: auto;
+	padding: 16px;
+	border-radius: 6px;
+	background: var(--bz-blog-tint);
+}
+
+.bz-blog-screen .bz-blog-content hr {
+	border: 0;
+	border-top: 1px solid var(--bz-blog-line);
+}
+
+.bz-blog-screen .bz-blog-content .alignwide,
+.bz-blog-screen .bz-blog-content .alignfull {
+	max-width: none;
+}
+
+.bz-blog-screen .bz-blog-content .alignleft {
+	float: left;
+	margin: 6px 24px 16px 0;
+}
+
+.bz-blog-screen .bz-blog-content .alignright {
+	float: right;
+	margin: 6px 0 16px 24px;
+}
+
+.bz-blog-screen .bz-blog-content__pages {
+	clear: both;
+	margin-top: 24px;
+}
+
+/* Related posts (y 2037-2695): divider above, same cards as the listing. */
+.bz-blog-screen .bz-blog-related > .bz-blog-wrap {
+	padding: 92px 0; /* ESTIMATE: heading y 2130; stats strip y 2695. */
+	border-top: 1px solid var(--bz-blog-line);
+}
+
+.bz-blog-screen .bz-blog-related .bz-blog-heading + .bz-blog-grid {
+	margin-top: 32px; /* ESTIMATE: cards from y 2202. */
+}
+
+/* ===========================================================================
+ * Desktop column at 1440px and wider (same fix as the other page stylesheets):
+ * keep the Figma column when a scrollbar leaves ~1425px.
+ * ========================================================================= */
+@media (min-width: 1440px) {
+	.bz-blog-screen .bz-blog-wrap {
+		width: var(--bz-blog-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-blog-wrap)) / 2);
+	}
+}
+
+/* ===========================================================================
+ * Below the desktop. PROPOSAL ONLY: there are no tablet or mobile frames (D5);
+ * follows the responsive system of the other pages (docs/RESPONSIVE-PROPOSALS.md).
+ * ========================================================================= */
+@media (max-width: 1279px) {
+	.bz-blog-screen .bz-blog-grid {
+		column-gap: 20px;
+	}
+
+	.bz-blog-screen .bz-blog-featured__inner {
+		column-gap: 40px;
+	}
+
+	.bz-blog-screen :is(.bz-blog-featured__title, .bz-blog-article__title) {
+		font-size: 32px;
+		line-height: 44px;
+	}
+}
+
+@media (max-width: 1023px) {
+	.bz-blog-screen .bz-blog-hero {
+		padding: 56px 0;
+	}
+
+	.bz-blog-screen :is(.bz-blog-hero__title, .bz-blog-heading) {
+		font-size: 32px;
+		line-height: 42px;
+	}
+
+	/* Featured post: image above text. */
+	.bz-blog-screen .bz-blog-featured {
+		padding: 56px 0;
+	}
+
+	.bz-blog-screen .bz-blog-featured__inner {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 28px;
+	}
+
+	.bz-blog-screen .bz-blog-latest {
+		padding: 56px 0;
+	}
+
+	.bz-blog-screen .bz-blog-latest.has-featured > .bz-blog-wrap {
+		padding-top: 56px;
+	}
+
+	.bz-blog-screen .bz-blog-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 48px;
+	}
+
+	.bz-blog-screen .bz-blog-pagination {
+		margin-top: 48px;
+	}
+
+	.bz-blog-screen .bz-blog-article {
+		padding-top: 56px;
+	}
+
+	.bz-blog-screen .bz-blog-content {
+		padding-bottom: 64px;
+	}
+
+	.bz-blog-screen .bz-blog-related > .bz-blog-wrap {
+		padding: 56px 0;
+	}
+}
+
+@media (max-width: 767px) {
+	.bz-blog-screen .bz-blog-hero {
+		padding: 44px 0;
+	}
+
+	.bz-blog-screen :is(.bz-blog-hero__title, .bz-blog-heading) {
+		font-size: 28px;
+		line-height: 36px;
+	}
+
+	.bz-blog-screen :is(.bz-blog-featured__title, .bz-blog-article__title) {
+		font-size: 26px;
+		line-height: 36px;
+	}
+
+	.bz-blog-screen .bz-blog-grid {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 40px;
+	}
+
+	.bz-blog-screen .bz-blog-card .bz-blog-pills {
+		margin-top: 18px;
+	}
+
+	.bz-blog-screen .bz-blog-article__byline {
+		flex-wrap: wrap;
+		margin-top: 24px;
+	}
+
+	.bz-blog-screen .bz-blog-article__media {
+		margin-top: 28px;
+	}
+
+	.bz-blog-screen .bz-blog-content {
+		margin-top: 32px;
+	}
+
+	.bz-blog-screen .bz-blog-content h2 {
+		font-size: 20px;
+		line-height: 32px;
+	}
+
+	.bz-blog-screen .bz-blog-content :is(.alignleft, .alignright) {
+		float: none;
+		margin: 24px 0;
+	}
+}

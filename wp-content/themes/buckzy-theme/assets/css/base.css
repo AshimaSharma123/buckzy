@@ -39,6 +39,41 @@ h6 {
 	margin-top: 0;
 }
 
+/*
+ * Translated content (WPML: Portuguese, Spanish and French copy is often 20-40%
+ * longer than English). Text must wrap inside whatever box holds it:
+ * - overflow-wrap (inherited) breaks a word that is longer than its box, so a
+ *   long compound or a narrow card never pushes content outside;
+ * - hyphenation is turned on for body copy in the languages whose <html lang>
+ *   WPML sets (pt, es, fr); English keeps its current line breaks;
+ * - buttons wrap their label and stay inside their parent.
+ * Layout boxes that hold text use min-height (never a fixed height), and grid
+ * and flex children are allowed to shrink (min-width: 0), see each stylesheet.
+ */
+body {
+	overflow-wrap: break-word;
+}
+
+:is(:lang(pt), :lang(es), :lang(fr)) :is(p, li, dd, blockquote, figcaption) {
+	hyphens: auto;
+}
+
+.wp-block-buttons > .wp-block-button,
+.wp-block-button__link {
+	max-width: 100%;
+	text-align: center;
+}
+
+.wp-block-button__link {
+	overflow-wrap: break-word; /* Not "anywhere": a button never shrinks below its longest word. */
+	white-space: normal;
+}
+
+:where(input, select, textarea) {
+	max-width: 100%;
+	min-width: 0;
+}
+
 .container {
 	width: 100%;
 	max-width: calc(var(--bz-container) + (2 * var(--bz-gutter)));

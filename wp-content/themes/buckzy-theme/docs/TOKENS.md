@@ -46,6 +46,36 @@ Family: **DM Sans** (self-hosted variable font, latin and latin-ext subsets for 
 
 ## Not yet defined (needs Figma review in later stages)
 - A formal spacing scale: the design uses ad-hoc values, so spacing will be taken per section.
-- Heading sizes for the product and industry pages and the smaller headings inside them.
+- Heading sizes for the industry pages. Product page sizes are recorded below as estimates.
 - Hover, focus and active states for buttons, cards and links.
 - Shadow values other than the highlighted industry card glow.
+
+## Product page (Stage 3, ESTIMATES from the view-only render)
+| Role | Value |
+|---|---|
+| Page and section headings | 40px / 500 / 52px line / -5% tracking (h1 on the product page is also 40px) |
+| Card title (network card) | 28px / 500 |
+| Selector title, Frontier card title | 20px / 600 and 20px / 500 |
+| Embedded Banking row title | 22px / 400, white |
+| Body text | 16px / 28-29px line; cards and lists 15px |
+| Check-list items | 15px / 600, 40px rhythm |
+| Body grey | #62686d (sampled; not a token, D25) |
+| Selector card | #ecf2ff fill, #d6e3fa border, 12px radius |
+| FX band / Card Issuing band | #f3f6ff / #f7fcff |
+| Icon chip | #e2efff, 8px radius |
+| Embedded Banking band | gradient #183463 to #184088 |
+| Content width | 1294px (x 72-1366) |
+
+## Industry Solutions page (Stage 4, ESTIMATES from the view-only render)
+| Role | Value |
+|---|---|
+| Hero heading (h1) | 56px / 500 / 66px line / -3% tracking (no preset; h1 preset is 48px) |
+| Hero intro | 16px / 29px, centred, max 730px |
+| Hero card | #f0f4fd fill, 24px radius, 1294px wide |
+| Section headings | 40px / 500 / 52px line / -5% tracking (same as the Product page) |
+| Section label | 14px / 500, blue-accent (#5c8ac0) |
+| Intro and feature text | 16px / 26px, body grey #62686d (D25) |
+| Feature title | 18px / 500 / 26px, navy-deep; 24px icon, 12px gap |
+| Band tints | #f7fcff (Marketplaces, Crypto, Remittances), #f3f6ff (Corporates, Why Buckzy) |
+| Why Buckzy cards | white, 1px #ececec border, 10px radius, ~310 x 85; 46px icon tile #e2efff, 6px radius; value 20px / 600 |
+| Content width | 1294px (x 72-1366) |

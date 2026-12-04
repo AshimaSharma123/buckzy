@@ -1,0 +1,490 @@
+/*
+ * FAQ page (template "FAQ page"; pattern buckzy/faq-overview).
+ *
+ * There is no Figma frame for this page. It is built from the look of the
+ * implemented pages (Contact Us, About Us, Industry): same container, heading
+ * and body colours, card radius, outlines, blue pill/button components and
+ * the global header and footer. Every value that is a choice (not taken from
+ * another page) is marked PROPOSAL.
+ *
+ * Loaded only with the FAQ template (and in the editor). Every selector is
+ * scoped to the template and every class starts with bz-faq, so other pages
+ * are not affected. Without JavaScript every answer is shown.
+ */
+
+:is(.page-template-template-faq, .editor-styles-wrapper) {
+	--bz-faq-wrap: 1294px; /* Same column as Contact Us. */
+	--bz-faq-text: #62686d; /* Body grey used on the other pages (D25). */
+	--bz-faq-line: #e3e8ef; /* Card and divider outline (Contact Us). */
+	--bz-faq-card: #f3f7ff; /* Light card fill (Stablecoins). */
+	--bz-faq-open: #f7fcff; /* PROPOSAL: open question fill (Stablecoins band tone). */
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-wrap {
+	width: min(var(--bz-faq-wrap), 100% - (2 * var(--bz-gutter)));
+	margin-inline: auto;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) :where(.bz-faq, .bz-faq-contact) :where(h1, h2, h3, h4, p, ul) {
+	margin: 0;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) :where(.bz-faq, .bz-faq-contact) {
+	margin-block: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Intro
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq {
+	padding: 89px 0 96px; /* Same top space as Contact Us. */
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq .bz-faq__title {
+	color: var(--bz-navy-deep);
+	font-size: 56px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 67px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq .bz-faq__text {
+	max-width: 640px;
+	margin-top: 14px;
+	color: var(--bz-faq-text);
+	font-size: 16px;
+	line-height: 28px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Layout: category list (left) and questions (right)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq__layout {
+	display: grid;
+	grid-template-columns: 280px minmax(0, 1fr);
+	column-gap: 64px;
+	align-items: start;
+	margin-top: 56px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav {
+	position: sticky;
+	top: calc(var(--bz-header-h) + 24px);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav .bz-faq-nav__label {
+	margin-bottom: 14px;
+	color: var(--bz-faq-text);
+	font-size: 13px;
+	font-weight: var(--bz-fw-medium);
+	letter-spacing: 0.04em;
+	line-height: 18px;
+	text-transform: uppercase;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav .bz-faq-nav__list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 0;
+	list-style: none;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav .bz-faq-nav__list li {
+	margin: 0;
+	padding: 0;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav .bz-faq-nav__list a {
+	display: block;
+	padding: 10px 14px;
+	border-left: 2px solid var(--bz-faq-line);
+	color: var(--bz-navy-deep);
+	font-size: 15px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 22px;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav .bz-faq-nav__list a:is(:hover, [aria-current="true"]) {
+	border-left-color: var(--bz-navy);
+	background: var(--bz-faq-card);
+	color: var(--bz-navy);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav .bz-faq-nav__list a:focus-visible {
+	outline: 2px solid var(--bz-sky-glow);
+	outline-offset: 2px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq__main {
+	display: flex;
+	flex-direction: column;
+	gap: 56px;
+	min-width: 0;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-cat {
+	scroll-margin-top: calc(var(--bz-header-h) + 24px);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-cat .bz-faq-cat__title {
+	margin-bottom: 20px;
+	color: var(--bz-navy-deep);
+	font-size: 26px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 34px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Accordion item
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item {
+	margin: 0 0 12px;
+	border: 1px solid var(--bz-faq-line);
+	border-radius: var(--bz-radius-panel);
+	background: var(--bz-white);
+	scroll-margin-top: calc(var(--bz-header-h) + 24px);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item:last-child {
+	margin-bottom: 0;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item .bz-faq-item__q {
+	padding: 20px 24px 8px;
+	color: var(--bz-navy-deep);
+	font-size: 18px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 28px;
+	overflow-wrap: anywhere;
+}
+
+/* The question button (added by faq.js) fills the whole heading. */
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq--js .bz-faq-item__q {
+	padding: 0;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__btn {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	width: 100%;
+	margin: 0;
+	padding: 20px 24px;
+	border: 0;
+	border-radius: var(--bz-radius-panel);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__btn:focus-visible {
+	outline: 2px solid var(--bz-sky-glow);
+	outline-offset: 2px;
+}
+
+/* Plus / minus icon drawn in CSS (no image export exists). */
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__icon {
+	position: relative;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--bz-faq-card);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__icon::before,
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__icon::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 12px;
+	height: 2px;
+	margin: -1px 0 0 -6px;
+	border-radius: 1px;
+	background: var(--bz-navy);
+	transition: transform 0.2s ease;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__icon::after {
+	transform: rotate(90deg);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__btn[aria-expanded="true"] .bz-faq-item__icon::after {
+	transform: rotate(0deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item:hover {
+		border-color: var(--bz-navy);
+	}
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item.is-open {
+	background: var(--bz-faq-open);
+	border-color: var(--bz-navy);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item .bz-faq-item__a {
+	padding: 0 24px 24px;
+	color: var(--bz-faq-text);
+	font-size: 16px;
+	line-height: 28px;
+	overflow-wrap: anywhere;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__a[hidden] {
+	display: none;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__a > * {
+	margin-block: 0;
+	max-width: 860px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__a > * + * {
+	margin-top: 14px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__a a {
+	color: var(--bz-navy);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__a a:focus-visible {
+	outline: 2px solid var(--bz-sky-glow);
+	outline-offset: 2px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__a ul {
+	padding-left: 22px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__a li + li {
+	margin-top: 6px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__a .bz-faq-item__sub {
+	margin-top: 22px;
+	color: var(--bz-navy-deep);
+	font-size: 16px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 26px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Contact Us block (offices from the source page)
+ * ------------------------------------------------------------------------- */
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-contact {
+	padding: 72px 0 80px;
+	background: var(--bz-faq-card);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-contact__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px 32px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-contact .bz-faq-contact__title {
+	color: var(--bz-navy-deep);
+	font-size: 40px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 48px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-offices {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	margin-top: 40px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office {
+	min-width: 0;
+	padding: 28px;
+	border: 1px solid var(--bz-faq-line);
+	border-radius: var(--bz-radius-card);
+	background: var(--bz-white);
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office .bz-faq-office__flag {
+	margin: 0 0 14px;
+	line-height: 0;
+}
+
+/* Round flag (existing About Us exports, 60px); fixed box because the Canada file is not square. */
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office .bz-faq-office__flag img {
+	display: block;
+	width: 36px;
+	height: 36px;
+	object-fit: contain;
+	object-position: left center;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office .bz-faq-office__country {
+	color: var(--bz-navy-deep);
+	font-size: 22px;
+	font-weight: var(--bz-fw-medium);
+	line-height: 30px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office .bz-faq-office__address {
+	margin-top: 10px;
+	color: var(--bz-faq-text);
+	font-size: 16px;
+	line-height: 26px;
+	overflow-wrap: anywhere;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office .bz-faq-office__mail {
+	margin-top: 14px;
+	font-size: 16px;
+	line-height: 26px;
+	overflow-wrap: anywhere;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office__mail a {
+	color: var(--bz-navy);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office__mail a:focus-visible {
+	outline: 2px solid var(--bz-sky-glow);
+	outline-offset: 2px;
+}
+
+/* ===========================================================================
+ * Desktop column at 1440px and wider (same fix as the other pages).
+ * ========================================================================= */
+@media (min-width: 1440px) {
+	.page-template-template-faq .bz-faq-wrap {
+		width: var(--bz-faq-wrap);
+		margin-right: auto;
+		margin-left: max(var(--bz-gutter), (100% - var(--bz-faq-wrap)) / 2);
+	}
+}
+
+/* ===========================================================================
+ * Below the desktop. PROPOSAL ONLY (no tablet or mobile frames, D5).
+ * ========================================================================= */
+@media (max-width: 1279px) {
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq {
+		padding: 64px 0 72px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq .bz-faq__title {
+		font-size: 44px;
+		line-height: 56px;
+	}
+
+	/* Category list goes above the questions as wrapping pills. */
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq__layout {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 36px;
+		margin-top: 40px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav {
+		position: static;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav .bz-faq-nav__list {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-nav .bz-faq-nav__list a {
+		padding: 8px 16px;
+		border: 1px solid var(--bz-faq-line);
+		border-radius: 999px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-contact {
+		padding: 56px 0 64px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-offices {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1023px) {
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq .bz-faq__title {
+		font-size: 36px;
+		line-height: 46px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-contact .bz-faq-contact__title {
+		font-size: 34px;
+		line-height: 42px;
+	}
+}
+
+@media (max-width: 767px) {
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq {
+		padding: 44px 0 56px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq .bz-faq__title {
+		font-size: 30px;
+		line-height: 38px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq__main {
+		gap: 40px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-cat .bz-faq-cat__title {
+		font-size: 22px;
+		line-height: 30px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item .bz-faq-item__q {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__btn {
+		gap: 14px;
+		padding: 16px 16px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item .bz-faq-item__a {
+		padding: 0 16px 20px;
+		font-size: 15px;
+		line-height: 26px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-contact .bz-faq-contact__title {
+		font-size: 30px;
+		line-height: 38px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-offices {
+		grid-template-columns: minmax(0, 1fr);
+		margin-top: 28px;
+	}
+
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-office {
+		padding: 22px 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__icon::before,
+	:is(.page-template-template-faq, .editor-styles-wrapper) .bz-faq-item__icon::after {
+		transition: none;
+	}
+}

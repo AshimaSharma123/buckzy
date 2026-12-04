@@ -1,0 +1,269 @@
+/*
+ * Developer Information popup (block buckzy/developers-popup, inc/developers-popup.php).
+ *
+ * Source: Figma "Buckzy (Copy)" file 9lr0RzDvnWeaLdpOuD2KEv > "Developers page"
+ * (2095:8006) > popup frame "Frame 1116607469" (2095:8619), 669 x 500 on the
+ * 1440px frame. Sizes and positions come from the Figma node tree; colours were
+ * read from the Figma render (design-context values were not available), and
+ * radius / font size are marked ESTIMATE (about +/-1px).
+ *
+ * Loaded only on pages that contain the block. Every class starts with
+ * bz-developers-popup-.
+ */
+
+.bz-developers-popup {
+	--bz-developers-popup-bg: #fafcff; /* Render: popup fill. */
+	--bz-developers-popup-line: #c5ced9; /* Render: popup outline. */
+	--bz-developers-popup-field-line: #e5e8ec; /* Render: field outline. */
+	--bz-developers-popup-placeholder: #647790; /* Render: placeholder text. */
+	--bz-developers-popup-star: #ee404d; /* Render: required asterisk. */
+	--bz-developers-popup-accent: #5c8ac0; /* Render: "Information". */
+	--bz-developers-popup-error: #c0392b; /* PROPOSAL: error text and outline (not in Figma). */
+	--bz-developers-popup-ok: #1d6b3d; /* PROPOSAL: success text (not in Figma). */
+
+	box-sizing: border-box;
+	width: 669px;
+	max-width: calc(100vw - 32px);
+	max-height: calc(100dvh - 32px);
+	margin: auto;
+	padding: 0;
+	overflow: auto;
+	border: 1px solid var(--bz-developers-popup-line);
+	border-radius: 12px; /* ESTIMATE from the render corner. */
+	background: var(--bz-developers-popup-bg);
+	color: var(--bz-navy);
+	font-family: var(--bz-font);
+}
+
+.bz-developers-popup:not([open]) {
+	display: none;
+}
+
+/* Overlay: Figma "Rectangle 308", navy #00224A at 60% (render over white = #667A92). */
+.bz-developers-popup::backdrop {
+	background: rgba(0, 34, 74, 0.6);
+}
+
+html.bz-developers-popup-lock {
+	overflow: hidden;
+}
+
+.bz-developers-popup *,
+.bz-developers-popup *::before,
+.bz-developers-popup *::after {
+	box-sizing: border-box;
+}
+
+.bz-developers-popup-card {
+	position: relative;
+	padding: 39px 39px 39px; /* Figma: form at x 40, heading at y 40 (the 1px outline is part of the 669 x 500 frame). */
+}
+
+/* Close (x): 22px icon at x 624, y 22 of the 669px frame (23px from the right, 22px from the top). */
+.bz-developers-popup .bz-developers-popup-close {
+	position: absolute;
+	top: 22px;
+	right: 23px;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	background: var(--bz-ink, #00224a);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 6l10 10M16 6L6 16'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 6l10 10M16 6L6 16'/%3E%3C/svg%3E") center / 22px 22px no-repeat;
+	cursor: pointer;
+}
+
+.bz-developers-popup .bz-developers-popup-close:hover {
+	background: var(--bz-navy);
+}
+
+.bz-developers-popup .bz-developers-popup-close:focus-visible,
+.bz-developers-popup .bz-developers-popup-control:focus-visible,
+.bz-developers-popup .wp-block-button__link:focus-visible {
+	outline: 2px solid var(--bz-blue-accent, #5c8ac0);
+	outline-offset: 2px;
+}
+
+/* Heading: "Developer" navy-deep + "Information" lighter blue, centred, 46px line (y 40-86). */
+.bz-developers-popup .bz-developers-popup-title {
+	margin: 0;
+	padding: 0 40px; /* Keeps long translations clear of the close button. */
+	color: var(--bz-navy-deep);
+	font-family: var(--bz-font);
+	font-size: 36px; /* Measured: heading ~375px wide in the Figma render. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 46px;
+	text-align: center;
+}
+
+.bz-developers-popup .bz-developers-popup-title span {
+	color: var(--bz-developers-popup-accent);
+}
+
+/* Form starts at y 112 (26px under the heading). */
+.bz-developers-popup .bz-developers-popup-form {
+	margin: 26px 0 0;
+}
+
+.bz-developers-popup .bz-developers-popup-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 15px; /* Figma: fields 287 + 15 + 287. */
+	row-gap: 24px; /* Figma: rows 70px high, 24px apart. */
+}
+
+.bz-developers-popup .bz-developers-popup-field {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.bz-developers-popup .bz-developers-popup-field.is-half {
+	grid-column: auto;
+}
+
+.bz-developers-popup .bz-developers-popup-label {
+	display: block;
+	margin: 0;
+	color: var(--bz-blue-band, #003069);
+	font-size: 15px; /* Measured from the render. */
+	font-weight: var(--bz-fw-medium);
+	line-height: 24px;
+}
+
+.bz-developers-popup .bz-developers-popup-star {
+	color: var(--bz-developers-popup-star);
+}
+
+.bz-developers-popup .bz-developers-popup-control {
+	display: block;
+	text-overflow: ellipsis;
+	width: 100%;
+	height: 46px;
+	margin: 0;
+	padding: 0 20px;
+	border: 1px solid var(--bz-developers-popup-field-line);
+	border-radius: 6px; /* ESTIMATE. */
+	background: var(--bz-white);
+	color: var(--bz-navy-deep);
+	font-family: var(--bz-font);
+	font-size: 15px; /* Measured from the render. */
+	line-height: 20px;
+	box-shadow: 0 2px 6px rgba(0, 34, 74, 0.05); /* ESTIMATE: faint shadow under the fields in the render. */
+}
+
+.bz-developers-popup .bz-developers-popup-control::placeholder {
+	color: var(--bz-developers-popup-placeholder);
+	opacity: 1;
+}
+
+.bz-developers-popup .bz-developers-popup-field.has-error .bz-developers-popup-control {
+	border-color: var(--bz-developers-popup-error);
+}
+
+.bz-developers-popup .bz-developers-popup-error {
+	margin: 4px 0 0;
+	color: var(--bz-developers-popup-error);
+	font-size: 13px;
+	line-height: 18px;
+}
+
+.bz-developers-popup .bz-developers-popup-error[hidden] {
+	display: none;
+}
+
+/* Honeypot: off screen, not display:none. */
+.bz-developers-popup .bz-developers-popup-hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* Button: full width, 50px high, navy #003069 (reuses the "Buckzy primary" style and arrow). */
+.bz-developers-popup .bz-developers-popup-actions {
+	display: block;
+	margin: 40px 0 0; /* Figma: button y 298, last field ends y 258. */
+}
+
+.bz-developers-popup .bz-developers-popup-actions .wp-block-button {
+	display: block;
+	width: 100%;
+}
+
+.bz-developers-popup .bz-developers-popup-actions .wp-block-button__link {
+	width: 100%;
+	min-height: 50px; /* Figma height; a longer translated label wraps and the button grows. */
+	padding: 12px 16px;
+	font-size: 15px;
+	font-weight: var(--bz-fw-medium);
+	cursor: pointer;
+}
+
+.bz-developers-popup .bz-developers-popup-actions .wp-block-button__link[aria-disabled="true"] {
+	opacity: 0.7;
+	cursor: progress;
+}
+
+/* Result messages (PROPOSAL styling, not in Figma). */
+.bz-developers-popup .bz-developers-popup-notice {
+	margin: 26px 0 0;
+	padding: 12px 16px;
+	border-radius: 6px;
+	font-size: 15px;
+	line-height: 22px;
+	text-align: center;
+}
+
+.bz-developers-popup .bz-developers-popup-notice p {
+	margin: 0;
+}
+
+.bz-developers-popup .bz-developers-popup-notice.is-success {
+	background: #ecf7f0;
+	color: var(--bz-developers-popup-ok);
+}
+
+.bz-developers-popup .bz-developers-popup-notice.is-error {
+	background: #fdf0ef;
+	color: var(--bz-developers-popup-error);
+}
+
+.bz-developers-popup .bz-developers-popup-notice + .bz-developers-popup-form {
+	margin-top: 20px;
+}
+
+/* Editor preview of the block (the dialog is closed on the front end). */
+.editor-styles-wrapper .bz-developers-popup {
+	position: static;
+	display: block;
+	margin: 0 auto;
+}
+
+/* Tablet and mobile: proposal (Figma has desktop only). Fields stack, spacing tightens. */
+@media (max-width: 767px) {
+	.bz-developers-popup .bz-developers-popup-card {
+		padding: 28px 20px 24px;
+	}
+
+	.bz-developers-popup .bz-developers-popup-title {
+		padding: 0 28px;
+		font-size: 28px;
+		line-height: 34px;
+	}
+
+	.bz-developers-popup .bz-developers-popup-close {
+		top: 16px;
+		right: 16px;
+	}
+
+	.bz-developers-popup .bz-developers-popup-grid {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 18px;
+	}
+
+	.bz-developers-popup .bz-developers-popup-field.is-half {
+		grid-column: 1 / -1;
+	}
+}
